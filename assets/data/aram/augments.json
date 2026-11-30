@@ -1,6 +1,6 @@
 {
-  "gameVersion": "7.3f",
-  "dataVersion": "7.3f-v126",
+  "gameVersion": "7.3g",
+  "dataVersion": "7.3g-v130",
   "title": "符文大亂鬥增幅裝置",
   "total": 151,
   "display": "name-effect-official-tags",
@@ -2575,7 +2575,7 @@
     }
   },
   "classificationNote": "官方分類是卡片本身顯示的標籤；同一張增幅可能同時擁有多個標籤，例如「暴擊治療」同時屬於「暴擊」與「復原」。",
-  "versionLabel": "7.3f｜151張既有卡＋官方變動專區",
+  "versionLabel": "7.3g公告差異核對；卡面內容保留逐項來源",
   "correctionNote": "既有卡片保留已核對至 7.3c 的效果；7.3d 六項增幅數值另列公告，未確認中文名稱者不強制套用。",
   "officialPatch": "7.3f",
   "official73c": {
@@ -3009,5 +3009,16 @@
     "bugfixes": [
       "戰鬥軍庫：修正多名英雄的道具傷害同時命中敵人時可能未觸發。"
     ]
+  },
+  "official73g": {
+    "date": "2026-11-30",
+    "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3g/",
+    "directAugmentNumericalChanges": [],
+    "heroConditionalChanges": [
+      "巴德攻速增幅取得限制解除",
+      "伊瑞莉雅被動可暴擊與一技魔攻／適性傷害，影響選卡前提"
+    ],
+    "note": "本版未在增幅段落公布全體151張卡的新數值；原版雄心之鋼、幻影武器按官方道具調整分類存於版本差異，不篡改同名增幅卡效果。",
+    "easterEggStatus": "靈風利刃仍標日後開放，不宣稱已上線。"
   }
 }

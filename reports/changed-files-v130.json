@@ -1,0 +1,1624 @@
+{
+  "version": "v130",
+  "patch": "7.3g",
+  "baseGitHead": "c7b3e240d5ec6958e93dd8182512a407e9c9ad7b",
+  "files": [
+    {
+      "path": "README-v130-7.3g.md",
+      "sha256": "e20669c833e35a4dc1aca9437aea6f8a557d9ba21b68ca97e3738438586c4e09"
+    },
+    {
+      "path": "aram-augments.html",
+      "sha256": "bcb7460f847377a37617cc4edfb262231f58d998b09864b65983523d78ade8b0"
+    },
+    {
+      "path": "aram-hero.html",
+      "sha256": "8d24af91ee63d2412620d94e528f954cbdc74404fddff4879898b65fddb99966"
+    },
+    {
+      "path": "aram.html",
+      "sha256": "5ae0703f8d37f0fdd6e932d723907f90427909a4d4f1c0b984aaeb63a206930a"
+    },
+    {
+      "path": "assets/css/patch126.css",
+      "sha256": "5d7dd39625adf432496c1c6ecff71f5d95973567f316c082553a3646c831ad13"
+    },
+    {
+      "path": "assets/data/aram/augments.json",
+      "sha256": "b65e41451903b13c4ee1956fb116e7aef5991ab9ea67caebee64b28f97d3bd0e"
+    },
+    {
+      "path": "assets/data/aram/heroes.json",
+      "sha256": "bdd1eae68d31b2a809a12ea7211b627cb8906f6f601bf54a52fb1d539f33a84f"
+    },
+    {
+      "path": "assets/data/content-revisions-v130.json",
+      "sha256": "593cf5fda6f13fd3446dec950fdac15eb49095e07165f8c12a1c617ce512a685"
+    },
+    {
+      "path": "assets/data/heroes.json",
+      "sha256": "37b179ef80aa3612a0fe8d36623236925deedc6cc1e0fbfc991c94f21d3321a1"
+    },
+    {
+      "path": "assets/data/hwei-profile.json",
+      "sha256": "d3483d41be30dd97e85081dbd9a3fed051b9ff0a8f22691afd4233ee0d3399ac"
+    },
+    {
+      "path": "assets/data/items-7.3.json",
+      "sha256": "cd484181b2ae6d021e530173e8e55604151f6db99b0e51d76817edf6af2e37a9"
+    },
+    {
+      "path": "assets/data/items.json",
+      "sha256": "d0681ed97854d8a4ce629f93a54c5b8d4a5fb66af8a0ff71393aa088b725d315"
+    },
+    {
+      "path": "assets/data/official-7.3g.json",
+      "sha256": "624f7bd8fe0726e137ca998e088107c109ae70a39c8aa9ba8ac851063a4127f7"
+    },
+    {
+      "path": "assets/data/patch.json",
+      "sha256": "8874e82d74d1a15dfda58752d6de24772094c82eeb4b87697e53debeba37647d"
+    },
+    {
+      "path": "assets/data/runes.json",
+      "sha256": "660c783f875339f0f9380e88cd17f0b28fca977f5a5a6d829ffc8d6132f74d58"
+    },
+    {
+      "path": "assets/data/spells.json",
+      "sha256": "e18d64b574a549b5b570382cc1f77d314dceacb0782902da1767b5e0deffc1fb"
+    },
+    {
+      "path": "assets/js/app.js",
+      "sha256": "58aa8ed5b1eeb82e34757731f743bb265fa7c9e6a6dae87319e97b15468742bf"
+    },
+    {
+      "path": "assets/js/aram-augments.js",
+      "sha256": "3663229bc69a81bfdcb28af00a05ff0dc0785cf56d4bbec057fb010b8d88ebdc"
+    },
+    {
+      "path": "assets/js/aram-hero.js",
+      "sha256": "38ecabba31986e75706a40c6920798e4bf4e085ad5b968cae0c18b4b5a145e58"
+    },
+    {
+      "path": "assets/js/aram.js",
+      "sha256": "36ccb4fa2a257f4c1acbc19529e9b19e3f4c03be5e293e3dd7a8349cc7f4b0a6"
+    },
+    {
+      "path": "assets/js/heroes.js",
+      "sha256": "5847bfeb8f2892ba01264b037889b409b512971de3fbfa12d90503e461550fc7"
+    },
+    {
+      "path": "assets/js/items-final.js",
+      "sha256": "80a03da83e2d3748c76b74a413e2fcafe41bfe5a7d964eb9193fab8fc081f10a"
+    },
+    {
+      "path": "assets/js/member.js",
+      "sha256": "590235f59a08ef9616f0b5892b4e57247d6fd0c559c7e516ac94c5c17187121d"
+    },
+    {
+      "path": "assets/js/review130.js",
+      "sha256": "01bf80fcfe664fe7aac314c9745e35a0e16eaf9fc00b739c09a80917e4b251fd"
+    },
+    {
+      "path": "assets/js/runes-v21.js",
+      "sha256": "adcf049890e367136675d56d44239c338c07ab0110b0fb43d4750a9cb6867c2b"
+    },
+    {
+      "path": "assets/js/spells-v21.js",
+      "sha256": "799f74a8f1aa7dd8625982bb9069fe7c912b5e709baa3a4d49d0e7d4cc5cf6f0"
+    },
+    {
+      "path": "assets/js/support.js",
+      "sha256": "f8b2ed799a5eb6a580e0990eb6f0b6d95b08871b050a41e8df17c7320035c757"
+    },
+    {
+      "path": "index.html",
+      "sha256": "a22c23cf1a8be44b2035e569fcb7cdc83edb5627d53563a2c768398945454624"
+    },
+    {
+      "path": "pages/aram-guides.html",
+      "sha256": "5945e01b8e5df1ad17bcb9c6caf6028198ecf580a36e2381894a7849b03caf35"
+    },
+    {
+      "path": "pages/hero-guides.html",
+      "sha256": "dc06553a63dc556a491b32f1b7cb562fb59c0b920ec49aa2c1cf9dbc20276cb2"
+    },
+    {
+      "path": "pages/heroes.html",
+      "sha256": "4860890aaaadae288e79a0c858f512d66eaff7a13ac8f3f8c3ed7fd2b667b310"
+    },
+    {
+      "path": "pages/items.html",
+      "sha256": "7463d1f3144229d4b3bf19f2eb59c0ed80e4e878c46dd61be3025648f6a90863"
+    },
+    {
+      "path": "pages/review-7-3g.html",
+      "sha256": "d38ceb1d7926a74e3abce3dc74d44330ce0253f4734def2839328dd717617a80"
+    },
+    {
+      "path": "pages/runes.html",
+      "sha256": "37951b547223201b2e68093777292ca31ec3cfada93f5e750dcf3b6839340968"
+    },
+    {
+      "path": "reports/aram-review-v130.json",
+      "sha256": "638853cffa07ec097197e6bba6f5f85108a074cc7af158e975e95ddd67710c1f"
+    },
+    {
+      "path": "reports/catalogs-v130.json",
+      "sha256": "97bf014a991dd69a48165c10bf0c35806e6946283e75ad2e3c293b3de0d88d18"
+    },
+    {
+      "path": "reports/integration-v130.json",
+      "sha256": "7ff19f2524097bc06b111e7a2086053dfa59d0db4f5f46c1ead599a1325b455c"
+    },
+    {
+      "path": "reports/review-render-v130.json",
+      "sha256": "dcf5ed6fa3f728590c7fa8aab6371556032496affce55f1229d0ae4e95be12c6"
+    },
+    {
+      "path": "reports/rift-review-v130.json",
+      "sha256": "60f61f7067e9234d74457ebbcfefe077e61c3bf34ae96b3024336c67dbc9ece0"
+    },
+    {
+      "path": "reports/summary-v130.json",
+      "sha256": "9df944c05c9bb7319149a27e378c58bb2cbc04213aff42860f8d0541684a248b"
+    },
+    {
+      "path": "reports/validation-limits-v130.json",
+      "sha256": "d264a0d0589eac596bb6ec8e0fcff137616ee81eaed355894f7b25144b01a16f"
+    },
+    {
+      "path": "reports/validation-static-v130.json",
+      "sha256": "878020e192a9b71be1dad85a504bb67ef760543895f1a7c0fff160936cfae3b6"
+    },
+    {
+      "path": "scripts/finalize-v130.py",
+      "sha256": "80955b047e56f643d9c5feb132e97052d74855c05be7302a6f8f76897110852e"
+    },
+    {
+      "path": "scripts/generate-aram-readable-v130.py",
+      "sha256": "81b96b34d267351417cde25a821530288b60d392a1417430698b8342e16a4cbe"
+    },
+    {
+      "path": "scripts/generate-rift-readable-v130.py",
+      "sha256": "c4e13a2b423fb49ddd859949c93c2607c09f0b8c8618afb2258471aa6c328528"
+    },
+    {
+      "path": "scripts/prepare-checks-v130.py",
+      "sha256": "1fe57684008ce38c987e6b3dd6117fa4644aa59d62519343cef04e8272d223a2"
+    },
+    {
+      "path": "scripts/publish-v130.py",
+      "sha256": "4b050e8e9b6eb3b9ad16831afff23281587060ac00cc08f479493bbf01081f10"
+    },
+    {
+      "path": "scripts/review-aram-v130.py",
+      "sha256": "fd79b612de8e6a753f2909f24ba58cb5333c6d6f1077e48e92b230e349c09159"
+    },
+    {
+      "path": "scripts/review-catalogs-v130.py",
+      "sha256": "a89b1cef75518ade839e282b0317c46844533956f26357c7e2ff9eae816d3b9a"
+    },
+    {
+      "path": "scripts/review-rift-v130.py",
+      "sha256": "1837959d982c2e8999bf12d176a80ea36151390f253687fe85d800c00ba9e518"
+    },
+    {
+      "path": "scripts/sync-sitemaps-v130.py",
+      "sha256": "82fda6abf0603f5c67c44b1aeed8506778bb50261a391c4ac476f3bc5ed6399d"
+    },
+    {
+      "path": "scripts/validate-release-v130.py",
+      "sha256": "afd292554a7c1587854ea64cfa442734fd1bd0258df03c33d2af75ab4546b741"
+    },
+    {
+      "path": "scripts/verify-indexing-v130.py",
+      "sha256": "edddf57e906c0bf2f3dc263b2452b34c88d1573e49d826d7975f6ed095b15dae"
+    },
+    {
+      "path": "scripts/verify-review-render-v130.cjs",
+      "sha256": "3cadd764e0277e9f509c03b674a20a08deb994726ce5f3a31fb27c6249712b7b"
+    },
+    {
+      "path": "share/aram/aatrox.html",
+      "sha256": "20c14b9d297bcc344db364611d076bcd5cf6c14f60759fd0a3fab417d2d21ec4"
+    },
+    {
+      "path": "share/aram/ahri.html",
+      "sha256": "c9f932528b1b2c86d8ffcaa7630087037c52b1eaf4ae7e7fef22733e60ed929d"
+    },
+    {
+      "path": "share/aram/akali.html",
+      "sha256": "c307cf577a67e39d403c23f517f7cf3b16bf4722d58e50d4c168f4106b775714"
+    },
+    {
+      "path": "share/aram/akshan.html",
+      "sha256": "030d00401aa0d35554ee6d2cb6cb7301abcc8465f0582ae79123c45cf58ec087"
+    },
+    {
+      "path": "share/aram/alistar.html",
+      "sha256": "377520dbf5e8117a3729411d628dbe0065cf476a8bb1f0008cc1293ee6f40562"
+    },
+    {
+      "path": "share/aram/ambessa.html",
+      "sha256": "d65201f24d6b6dfa90b90641567c994f53d2a71b5bafa1416ec8513c93090dd8"
+    },
+    {
+      "path": "share/aram/amumu.html",
+      "sha256": "ba9127bda4d54160b5ec6849e33688747a5f6863eb153d8040e6d754f2cc9b5c"
+    },
+    {
+      "path": "share/aram/annie.html",
+      "sha256": "4ab11dbfed4713819a08c00f21b539e126ba8bdc113dfe298330ffa9e0e49215"
+    },
+    {
+      "path": "share/aram/ashe.html",
+      "sha256": "4cd418b1ed65feedd85d204a6615b0da46d5922d68f2a724419b3baff81a79af"
+    },
+    {
+      "path": "share/aram/aurelion-sol.html",
+      "sha256": "be76c5e1a6f0c6edc5b65c1bd2a676249133eab762612e0cecf5eb6ccf6a7f04"
+    },
+    {
+      "path": "share/aram/aurora.html",
+      "sha256": "07a956c4d233c6eb9d7e2323c0dc21e2b6ce1bdc0afba1b8b2521a3fdf3f9044"
+    },
+    {
+      "path": "share/aram/bard.html",
+      "sha256": "9360f5248c341a72f50ba45715408146e50050fe142a500647a9d9823731b71d"
+    },
+    {
+      "path": "share/aram/blitzcrank.html",
+      "sha256": "8b68f84684b14c1e73ad1d4333877518bbd3b2db37e74c2dddd2e38494801db5"
+    },
+    {
+      "path": "share/aram/brand.html",
+      "sha256": "b05c0eed118bc65b4e2ef5a797557d2797a4bad89ac367766731d7810c5be732"
+    },
+    {
+      "path": "share/aram/braum.html",
+      "sha256": "bfea616e6bef427e93823c2de53c4fdd97813f2284a2dae0e6dce73574de8cf7"
+    },
+    {
+      "path": "share/aram/caitlyn.html",
+      "sha256": "cb08789a01cd8df9cb86fbbea874c71c9d66e726d8f1b455ab1442f8ed7e2231"
+    },
+    {
+      "path": "share/aram/camille.html",
+      "sha256": "1116807693cae0c0e813d3ef6431663552076f646737aba5940a685a67c59254"
+    },
+    {
+      "path": "share/aram/chogath.html",
+      "sha256": "39a704b9f1c920751970a755cc21287bcce0f92d2fb16217fc32ffbcbc1221f8"
+    },
+    {
+      "path": "share/aram/corki.html",
+      "sha256": "68b6c238d4d9d2ff93117b028dffa4f2cb85c6a2998c0a163adcb0795ed9f94c"
+    },
+    {
+      "path": "share/aram/darius.html",
+      "sha256": "efcaa0a950f15df1b45a87f6f0a814394ad7ac0ee94830540620c119c7adec91"
+    },
+    {
+      "path": "share/aram/diana.html",
+      "sha256": "756802d3e9d5aaf8c19b0a158d263ecea0a0cf0920da32201daea696f7f86cf4"
+    },
+    {
+      "path": "share/aram/dr-mundo.html",
+      "sha256": "cd6e0f97852dbce69bac23d7dfbfecf71ca9e926730d702adc2fc8086879c076"
+    },
+    {
+      "path": "share/aram/draven.html",
+      "sha256": "a242c0dca0c738e25b1fcd6f7ea028eba74961dc2d52e57074d8f394078e91bb"
+    },
+    {
+      "path": "share/aram/ekko.html",
+      "sha256": "437b56cbc58e226c70ca016675d443e3720f0125801a886e52cb762d9ce55a00"
+    },
+    {
+      "path": "share/aram/evelynn.html",
+      "sha256": "85a183b45397caddded203facca1f9a4d72d0349265437dfc80972dfbc561d33"
+    },
+    {
+      "path": "share/aram/ezreal.html",
+      "sha256": "bfe6aa9b05ef18301f483f181194f10a6455e3125e54c890a1b0c6276c79d96f"
+    },
+    {
+      "path": "share/aram/fiddlesticks.html",
+      "sha256": "33ba810723d3a637d84f667fb648d46db9998340ab9d1c87d808b66b3b4ab776"
+    },
+    {
+      "path": "share/aram/fiora.html",
+      "sha256": "456c459c8e0324439f55175033e368f1f53b4c903604edb16aed04e5a90c8994"
+    },
+    {
+      "path": "share/aram/fizz.html",
+      "sha256": "561b47e6892f6d2c0152d3da93fac2b5903e2abb1d55f1c6415af744fe6e9d1b"
+    },
+    {
+      "path": "share/aram/galio.html",
+      "sha256": "48c6a5041e48375d0dd9d32c1e13a869977dce88cf7eaea0bd81403a40565d60"
+    },
+    {
+      "path": "share/aram/garen.html",
+      "sha256": "bd9e160bf0727ba9b193fa4937311366a88c3ec6e79fcf80e08f714e1b951516"
+    },
+    {
+      "path": "share/aram/gnar.html",
+      "sha256": "e4ee4be1245687678ea6d851250cdfb48198de247ffc3a359062af1bc713702a"
+    },
+    {
+      "path": "share/aram/gragas.html",
+      "sha256": "ffcffb05d65035e3e47350382969d8be394af32f61a3f9c8422ff5423a2de682"
+    },
+    {
+      "path": "share/aram/graves.html",
+      "sha256": "8e2fa377a06f6150f9b9bab5987af77e3eaa6bbd2c1b19173d2bc8ac6d4f53b4"
+    },
+    {
+      "path": "share/aram/gwen.html",
+      "sha256": "65551b4c7384bfd7f9d018e6e94cb662aa94b10ee41ee5c38fa6a7f60a226fb7"
+    },
+    {
+      "path": "share/aram/hecarim.html",
+      "sha256": "b7cf92a81ad48d6fdbf8f6ae23c7f622e4e980616cc09e52f9d46b7b978bbba1"
+    },
+    {
+      "path": "share/aram/heimerdinger.html",
+      "sha256": "9248d73162c4819562d4acf90f9ced0908ebf920f0fb9aded9c829d01da95225"
+    },
+    {
+      "path": "share/aram/hwei.html",
+      "sha256": "6b53438d092b45285f91bcde34db11e5a4404da573b4d98dc75cfdcdc9eaaccf"
+    },
+    {
+      "path": "share/aram/irelia.html",
+      "sha256": "3d4d7a6188db55ed0b10e0154d003674011153c568b7d9d764a34755ad4b78f7"
+    },
+    {
+      "path": "share/aram/janna.html",
+      "sha256": "9abf358193268828854f5f48bd0e7876fceda66f45ea524c7bef4e94d79257ac"
+    },
+    {
+      "path": "share/aram/jarvan-iv.html",
+      "sha256": "9221ad86ca8bc5a6f24b141f94adc59ab9ae87456f7e606d7f508b38a840c6f6"
+    },
+    {
+      "path": "share/aram/jax.html",
+      "sha256": "0ca46142390f629db86d5b0bbe3ddeca01d7ddeb387be450a6b7e5382a710171"
+    },
+    {
+      "path": "share/aram/jayce.html",
+      "sha256": "543aea326ce50bcb30ef486f0463f74eb75a06b62b2a1744889314dcae8417e9"
+    },
+    {
+      "path": "share/aram/jhin.html",
+      "sha256": "279a2feb03f70dd54b0a952b7fc773d68e14b7051c017fe7493b2af8d9a7fc5d"
+    },
+    {
+      "path": "share/aram/jinx.html",
+      "sha256": "0a6a32700f8821a0af3513f60648ecef813a91d289510ca5e84c938e39a86fb4"
+    },
+    {
+      "path": "share/aram/kaisa.html",
+      "sha256": "ee7c10683906a4911245c9c85179ab26528c2dfda7ac3e8b7be06a47e2eb260e"
+    },
+    {
+      "path": "share/aram/kalista.html",
+      "sha256": "c1167edd14040f87c2cda42aa64ecc99229773d918707235ae499608b40d29a1"
+    },
+    {
+      "path": "share/aram/karma.html",
+      "sha256": "22a8837534ed6dedf65f0c8b801373d7060e5d497c40d4950f80e37ee235a2ff"
+    },
+    {
+      "path": "share/aram/kassadin.html",
+      "sha256": "7c4a73af7d6a78606f3970867d0ac05db472b055c7e22888f1e7246eca8dbc76"
+    },
+    {
+      "path": "share/aram/katarina.html",
+      "sha256": "69e671c9af615839478ec53f36f98c2ebf8ad0fa420f369be4ecfae6cfc2176f"
+    },
+    {
+      "path": "share/aram/kayle.html",
+      "sha256": "c4da027cf2380ec9ac8ef058104113f2ab449f460802b8e6878452ea36a9f7dc"
+    },
+    {
+      "path": "share/aram/kayn.html",
+      "sha256": "b00dc3e1c5bef2e61937f2d5c0365a8867d67dc59e067916e740ed4e9c507461"
+    },
+    {
+      "path": "share/aram/kennen.html",
+      "sha256": "219b0fa928fd745804925a9c08a2d470e89fb2694052d9f0771b1d0248c16b83"
+    },
+    {
+      "path": "share/aram/khazix.html",
+      "sha256": "e8f9446e473f546e5a5615437fe2476e110de3c720e3dfb7b094db45bc3c744c"
+    },
+    {
+      "path": "share/aram/kindred.html",
+      "sha256": "6f55844efa270a259d0319e64246852c33edd7a7e23f0df367737c945cac388e"
+    },
+    {
+      "path": "share/aram/kogmaw.html",
+      "sha256": "d006622a9e8c8a69dc1ccd382293f5e76b9657a2e3d7309157807ff20d29fd5b"
+    },
+    {
+      "path": "share/aram/ksante.html",
+      "sha256": "ce9f1894d8881d83eb216bba2fb2526ebdf614214a80f8e05fc1afcdf7875523"
+    },
+    {
+      "path": "share/aram/lee-sin.html",
+      "sha256": "6c07429c3f871d65cb3e9b757efb0f404074c3dd02476326ae16dc83a6dc2c40"
+    },
+    {
+      "path": "share/aram/leona.html",
+      "sha256": "05a1063271cbcbd1b8f1c14a8b8250888041592bb482f753f41d667490dc2039"
+    },
+    {
+      "path": "share/aram/lillia.html",
+      "sha256": "b0db3ffbc16f17778f8fedb6a179749b9fb016f0159a2af68bc95415096a6731"
+    },
+    {
+      "path": "share/aram/lissandra.html",
+      "sha256": "b8b2262d6981687303e3040e51c437325f3cce7984271de1e55ad8eeb7c1ebe4"
+    },
+    {
+      "path": "share/aram/lucian.html",
+      "sha256": "fb39256855bd8022322104e9eb906e1ccaf9f74429160f89ae6b04b703ebd431"
+    },
+    {
+      "path": "share/aram/lulu.html",
+      "sha256": "cdcdc37800150b4f2ae1484c80977aaaef509439567a064dcfbb310da6a1a9d8"
+    },
+    {
+      "path": "share/aram/lux.html",
+      "sha256": "f273577a5075c46413cb656fbf770c97742cda02b3586f5c71d56f1531b462c2"
+    },
+    {
+      "path": "share/aram/malphite.html",
+      "sha256": "05e222f2065f3cd9edeac7f22bd6a4bc24671e8f2fa94712723ea911740b8a91"
+    },
+    {
+      "path": "share/aram/maokai.html",
+      "sha256": "53c29b8a968a4c45175e0458235638a88dc872547b228cc62dc2a46fef74c86e"
+    },
+    {
+      "path": "share/aram/master-yi.html",
+      "sha256": "686a64dbed82acedc52c8a9b3764ad835e9eb61a7b76b2c843c3ddd0cbb96f0f"
+    },
+    {
+      "path": "share/aram/mel.html",
+      "sha256": "dc9a6a46508cc8c2ab04ee99f557905e9f5400ea7e5c58bd7ea400b0a2414b7e"
+    },
+    {
+      "path": "share/aram/milio.html",
+      "sha256": "c2121004a806b6f9c6a4f771edbe64d5e1097cd8a35205461f7832fb3044554a"
+    },
+    {
+      "path": "share/aram/miss-fortune.html",
+      "sha256": "47a8b08d6bca57e8f9b58cff45d6e21362f54d43a84027942b89f8a09d10516e"
+    },
+    {
+      "path": "share/aram/mordekaiser.html",
+      "sha256": "e582b49af8bca00a20f3ab7b34a7b71ec7f9d52a2bb95a76a08cf7394b6bb450"
+    },
+    {
+      "path": "share/aram/morgana.html",
+      "sha256": "f5a190c40a59949c13d57e1eab008ac5f4d9538f51deda443da96526fdbe6573"
+    },
+    {
+      "path": "share/aram/nami.html",
+      "sha256": "892c494d565966c86231619f5d10cc653959fbfdb07b0fcde5f95ffd9db1610e"
+    },
+    {
+      "path": "share/aram/nasus.html",
+      "sha256": "42f776418ee0a0f4c53925e36fc2bf1dd38ccea835a9ea731a88cf2567b9e431"
+    },
+    {
+      "path": "share/aram/nautilus.html",
+      "sha256": "9e90693b14fa5a14e3c5b6b06b1fa8630960a146e8f97e053141c50630f7191e"
+    },
+    {
+      "path": "share/aram/nidalee.html",
+      "sha256": "7da551742330b1055c7b29a6872664bd40ab5a8b89c63ea6fefba4346b53e364"
+    },
+    {
+      "path": "share/aram/nilah.html",
+      "sha256": "7ef78fcbc79d3e1ac206baaa6ef3fd571c52da8df1410f861d988940a01a5478"
+    },
+    {
+      "path": "share/aram/nocturne.html",
+      "sha256": "4a3a042c2e6b8ba2ec7da08a8d8811abc219deabb4cb38fcfc17cb5cb2322dcf"
+    },
+    {
+      "path": "share/aram/norra.html",
+      "sha256": "c5879cea65f9e62e2393b742d1357a8947e7f77c91273857a15062ad27c39ea2"
+    },
+    {
+      "path": "share/aram/nunu-and-willump.html",
+      "sha256": "08bf378391a8d60c284f84e5919c6889b4a2647a7c7130bd109e0938788170d8"
+    },
+    {
+      "path": "share/aram/olaf.html",
+      "sha256": "9faa90904f1779aabe5cbbd0f3de63287a1fc116ae5430f707b16965ce17bdf3"
+    },
+    {
+      "path": "share/aram/orianna.html",
+      "sha256": "fdb9d02585abcab9b7e78fa249d7d3dd2a80b6b363ad9173720f0f5cae528717"
+    },
+    {
+      "path": "share/aram/ornn.html",
+      "sha256": "a847d570076480feba3bff84934a9aeab65c6436f27b0f0fe17595516ff6008b"
+    },
+    {
+      "path": "share/aram/pantheon.html",
+      "sha256": "4972a032f67a8c5ccf70d85794ca0316f3d93548769cd89760e93c381cc894c6"
+    },
+    {
+      "path": "share/aram/poppy.html",
+      "sha256": "8f7d5823017bd3e9ee81554d2f729021ca2fc3e9c9b4fa2e746b641e95ba2ac8"
+    },
+    {
+      "path": "share/aram/pyke.html",
+      "sha256": "49990cb02f6ae41582301cfa52865aab9f225f4598491eb5ec61f4b5575c3832"
+    },
+    {
+      "path": "share/aram/rakan.html",
+      "sha256": "58937f17dfa548c6cbad951e02eed3cf37c040fda1c50c269b2ffcc5323c6163"
+    },
+    {
+      "path": "share/aram/rammus.html",
+      "sha256": "5495b4013aff1c91820a5a34fd1921696e2e46d300e5a4b6872ea9d340289259"
+    },
+    {
+      "path": "share/aram/rell.html",
+      "sha256": "f7960856245d71714ca3d8b9b97a62581efbdec1c18b388b40fcb139d364af57"
+    },
+    {
+      "path": "share/aram/renekton.html",
+      "sha256": "5140b743748003f33cf42a6b90f3f5551f0f186b0b0ea3c8e4caf1295630fd60"
+    },
+    {
+      "path": "share/aram/rengar.html",
+      "sha256": "5a5c5c36dc52eb3399c2816514d025a0feefed75cb030d058e22b3763b5934ba"
+    },
+    {
+      "path": "share/aram/riven.html",
+      "sha256": "dea5f38275fb3870a1e6eaefbb94c54737c59d38d9a9e176f79bc0041e23adf4"
+    },
+    {
+      "path": "share/aram/rumble.html",
+      "sha256": "69ee3fa9ba3515768f44e5673037b6c37ed685b15d58c638ee9684f812d75ca3"
+    },
+    {
+      "path": "share/aram/ryze.html",
+      "sha256": "36cbc17e0bd4fb576838612a6fa93e72ee27f5433131ed1bbb010b1bd3331cd5"
+    },
+    {
+      "path": "share/aram/samira.html",
+      "sha256": "f68e6da53c070f15d0aff825976c41bfab3c8356a6a11635a25adf79596fa9af"
+    },
+    {
+      "path": "share/aram/senna.html",
+      "sha256": "496c4bf28aa53bdd8b10053293faffac9cc9ce17910210e25a4423ea0a55d45a"
+    },
+    {
+      "path": "share/aram/seraphine.html",
+      "sha256": "9c8c90e78df52139f7a65718a45c64d59faea5c3b233b2b3eb01f566a300e43f"
+    },
+    {
+      "path": "share/aram/sett.html",
+      "sha256": "94a7239746a892e598cfd663853927cab3d275aa49fe43626ff309e61be0029e"
+    },
+    {
+      "path": "share/aram/shen.html",
+      "sha256": "874cd65ac0fb5b930c0db6b2309f3be49fc4150e29be9dfe65e38b9016abacb7"
+    },
+    {
+      "path": "share/aram/shyvana.html",
+      "sha256": "abf6b54c9436e76f4e019099ea3a474436112fdb17151757056528f771dfbe28"
+    },
+    {
+      "path": "share/aram/singed.html",
+      "sha256": "c620a16a96b6f331d4711f751e1140767396421153ee8480772e56c7a6a261ce"
+    },
+    {
+      "path": "share/aram/sion.html",
+      "sha256": "d919bc7920d30c9bfbe702a188c5d4d48053ced94d435226f89098cce46e6003"
+    },
+    {
+      "path": "share/aram/sivir.html",
+      "sha256": "b068aea3b6d7db1942cd58a7531de226a600825e7fa61cc3f99ea79dafb045f0"
+    },
+    {
+      "path": "share/aram/skarner.html",
+      "sha256": "eeb417abd35870eb5004d718655d5e231e14cb0c1e5ac6b54b27e39b445e61be"
+    },
+    {
+      "path": "share/aram/smolder.html",
+      "sha256": "adb7afc84cb80924bc2e1a1cbf8140cf9f2941d37f90b991ab451e885e58fdae"
+    },
+    {
+      "path": "share/aram/sona.html",
+      "sha256": "5d2281e6c49b27202973891f7df7d4aee2646a0bc3d753c93b3f546c8744e184"
+    },
+    {
+      "path": "share/aram/soraka.html",
+      "sha256": "8190b8ccf72925ef698648849aee60a318f80a35107f728e4b061273263e8836"
+    },
+    {
+      "path": "share/aram/swain.html",
+      "sha256": "9fe50fb070ad008fb1338e3e4f9bc5bd04b0584956608723a47efb1ca73207ca"
+    },
+    {
+      "path": "share/aram/sylas.html",
+      "sha256": "d7913558f002e1ad3c1c5b7ed37e8b78a69f0acaf986785ef7011b40a2bcb584"
+    },
+    {
+      "path": "share/aram/syndra.html",
+      "sha256": "7454a5bacfe26da8d3ef392c4bf8f27587c9381718f9fb33e26bb93b8208b83b"
+    },
+    {
+      "path": "share/aram/taliyah.html",
+      "sha256": "c233a8c70e00a75a2f4393c438f8a4fe636b9086f0f215a56a2ebf9688c66bf5"
+    },
+    {
+      "path": "share/aram/talon.html",
+      "sha256": "fef0687ffe752a268c4323795de121012fa198c59997abde2e7451926c558ccb"
+    },
+    {
+      "path": "share/aram/teemo.html",
+      "sha256": "e0caf410e670ed71c821c447cccfe970c0c7f498b4fbcaa2e40640d6460cdcbd"
+    },
+    {
+      "path": "share/aram/thresh.html",
+      "sha256": "60ef0b599199bfac0028a97568414a9bd3b7233e5612355ddff44cc5cf9feec9"
+    },
+    {
+      "path": "share/aram/tristana.html",
+      "sha256": "8ca458d3e0068cb6152a393dcdf71eac1cd4323938a23a6d30f8dab27d33ffaa"
+    },
+    {
+      "path": "share/aram/tryndamere.html",
+      "sha256": "10e330e5d080d028b7582f5ae7a486aa622412620fd34c502cd35ed4d4d9b1ef"
+    },
+    {
+      "path": "share/aram/twisted-fate.html",
+      "sha256": "f4b6fad21d5211f1a0a6c66f6f4f5d43f03d0a3bae87c3d125872142f62ec67f"
+    },
+    {
+      "path": "share/aram/twitch.html",
+      "sha256": "eda7a2ed47af0b819570024d9c53f032e678d6d13e09aca59cc12b0ce04f8b6a"
+    },
+    {
+      "path": "share/aram/urgot.html",
+      "sha256": "cb06433cd5a6d744d4a27f5186e6789b70688932487421bec59ff44143d08599"
+    },
+    {
+      "path": "share/aram/varus.html",
+      "sha256": "8948ee3691db0224b7665b611f4b2e57fb583bdbddae0976ae9b79b4d2e53f36"
+    },
+    {
+      "path": "share/aram/vayne.html",
+      "sha256": "eb993286bbaeac93da237c9dc38c73213e67545fc9087886c4769a96a20b06d1"
+    },
+    {
+      "path": "share/aram/veigar.html",
+      "sha256": "e47b6dc767f4a8f2e722f4557b1892506bf81a5a56d31f4b06584986291dadf5"
+    },
+    {
+      "path": "share/aram/velkoz.html",
+      "sha256": "fbcc253df98b47c7de06daeb3612eb8783e59d687338e24c06c4589db117600a"
+    },
+    {
+      "path": "share/aram/vex.html",
+      "sha256": "c746da70e08447a9ba1514eee44716f3bb75a4425842d774486edbde9a6efbe7"
+    },
+    {
+      "path": "share/aram/vi.html",
+      "sha256": "78007db0c7518740c46152730ba249479dcf6b6ff7732a9fa526f28b02918857"
+    },
+    {
+      "path": "share/aram/viego.html",
+      "sha256": "b4307977e47b358bc3120f6a0866dcdad19ba6bf5abe0d9ca0edcccd37c0bdd6"
+    },
+    {
+      "path": "share/aram/viktor.html",
+      "sha256": "c7d4d3372f77139a91c7bd856c5976ebb88e6c07c7a23e6252741411d006dd0a"
+    },
+    {
+      "path": "share/aram/vladimir.html",
+      "sha256": "5d507f22c7b3267a9bd6bafc072ea4bdd4daf1e7634bf033ab5897fa824cc3c7"
+    },
+    {
+      "path": "share/aram/volibear.html",
+      "sha256": "68820b832f63696af36c8243d18ee47086e78e0dd15857fb22c793f117ca2a76"
+    },
+    {
+      "path": "share/aram/warwick.html",
+      "sha256": "fc8ad999a90e9cb70b450fc1690a2659baa72f97f949d3fb41bdab720cd52cfd"
+    },
+    {
+      "path": "share/aram/wukong.html",
+      "sha256": "10b55185360b4b6f0b8f40d4f7c6a42d3d378949e135252d8568190e2b2850e2"
+    },
+    {
+      "path": "share/aram/xayah.html",
+      "sha256": "cbcbf87779c9012a67c980add61ebe31330bbf7b5df96c314e2c9398cafbd463"
+    },
+    {
+      "path": "share/aram/xin-zhao.html",
+      "sha256": "f717daa595efa0384b8674ba1bfc38be12522b5809dd58b1638f1ab3efcd469a"
+    },
+    {
+      "path": "share/aram/yasuo.html",
+      "sha256": "010c11472161dd6fad5441b78f5c4e4efd6e58898be0cbbdc86d550644af3a32"
+    },
+    {
+      "path": "share/aram/yone.html",
+      "sha256": "b8dbfa779102d2c0890ceed38cf29e6d7421546d479691828c7f9277a8be06ba"
+    },
+    {
+      "path": "share/aram/yunara.html",
+      "sha256": "229d4b4bb44d210a04a6506f15fe5f12a30c4e841eee0317eae7d01c0f46b757"
+    },
+    {
+      "path": "share/aram/yuumi.html",
+      "sha256": "f38146631bb7d486bc353e7a1c6bce73e48b5138758ea04c4c77e3d46eb919cb"
+    },
+    {
+      "path": "share/aram/zed.html",
+      "sha256": "62359b6160b14732e31272f77d4a4a3d7f28676dbb56be1d838c1219c4fbbdda"
+    },
+    {
+      "path": "share/aram/zeri.html",
+      "sha256": "26e75fd5fbfc5a3ee672593dbbb4de3093c071a9c00380643647559d019d6fe0"
+    },
+    {
+      "path": "share/aram/ziggs.html",
+      "sha256": "580d87b9ab03fb4bf7ff5e44280e97e931764f7d7976c0c60f1f913946864c64"
+    },
+    {
+      "path": "share/aram/zilean.html",
+      "sha256": "b549ef7a672df141609c39eb60b8fef40778da9367469dd7c5c212a5bd52a3e4"
+    },
+    {
+      "path": "share/aram/zoe.html",
+      "sha256": "676a45fca804bc2a168bc097b4eaf0a36aaac1b397ef3dc9401511eee7d9c487"
+    },
+    {
+      "path": "share/aram/zyra.html",
+      "sha256": "c5899b83d3d1ec91373fbb27e724f329523a1a8375a4fcb1c8124c843b4babd8"
+    },
+    {
+      "path": "share/heroes/aatrox-baron.html",
+      "sha256": "e5a985e4555836afc131d0aa938127d770a4bc452db1d0edb8e88d959ab9776e"
+    },
+    {
+      "path": "share/heroes/aatrox-jungle.html",
+      "sha256": "b3497a35a7f28d4e80a9436cab815c7b68d1a94a92b74db463f0a97544cdfac0"
+    },
+    {
+      "path": "share/heroes/ahri-mid.html",
+      "sha256": "b69459bf82a8ee193a0d34d18d304abae8c19795ab1d50376c7800d294a4cd5f"
+    },
+    {
+      "path": "share/heroes/akali-baron.html",
+      "sha256": "5cca77495ac37ddee18e1f2046a207c93d11be702080dce7fde11e019d7dd883"
+    },
+    {
+      "path": "share/heroes/akali-mid.html",
+      "sha256": "686c1935cd1eac1781206c5981412a4c24fd8fd90b58417f13e116bd5ca49b87"
+    },
+    {
+      "path": "share/heroes/akshan-mid.html",
+      "sha256": "b857106cdc1983572db72edeb8a1ef69e3b21a17b0592b5cf5d70ea8b3b73f4f"
+    },
+    {
+      "path": "share/heroes/alistar-support.html",
+      "sha256": "2067c7247875a38591cc52195b97ab312b73942da731b0c93ce970f54de8ad7c"
+    },
+    {
+      "path": "share/heroes/ambessa-baron.html",
+      "sha256": "727d0e22a97cbeb87505484bf6fd3e145ef14761e0c8f5e545deb1f65e9aa225"
+    },
+    {
+      "path": "share/heroes/ambessa-jungle.html",
+      "sha256": "02449e88a41201f4455d087cffea82e82b45c94dd271b336c3aa94ad0a47543c"
+    },
+    {
+      "path": "share/heroes/amumu-jungle.html",
+      "sha256": "fee685b43af086fa9433960bb47ad71f851a9c7807611df5841e3805bfb41907"
+    },
+    {
+      "path": "share/heroes/annie-mid.html",
+      "sha256": "1e0a9188e1c687bd3d62bbed2b2408c06f2e7e8d9d3f6e268b432a48bc5b598e"
+    },
+    {
+      "path": "share/heroes/ashe.html",
+      "sha256": "0cc8f6c39c15928a135369a9aab291a796e6175c52853207236c6d990a6fa296"
+    },
+    {
+      "path": "share/heroes/aurelion-sol-mid.html",
+      "sha256": "6596bad7a8b390176711363308480c7f15d8503fcf92ac8ca2529860bc208b75"
+    },
+    {
+      "path": "share/heroes/aurora-baron.html",
+      "sha256": "af6ac03f7cc2900941f409877f3db73eccc639ef5c22ddb4544d4dbbb3017060"
+    },
+    {
+      "path": "share/heroes/aurora-mid.html",
+      "sha256": "a75f75d30fc307db12b57246ce57175054ea47d34210a0a390938239094711f3"
+    },
+    {
+      "path": "share/heroes/bard-support.html",
+      "sha256": "956e5ca23b1b2059dcbe204d7c77ba0c921aaf40362120b292159d53d50e37d2"
+    },
+    {
+      "path": "share/heroes/blitzcrank-support.html",
+      "sha256": "44850d720e70b180a48f3e448ecac6ef6d206dd3f9e35c82a84f93370c34fadf"
+    },
+    {
+      "path": "share/heroes/brand-mid.html",
+      "sha256": "1abc79cd9ecd565b19d6bc2172b85bd81e63e74a350f56fa53d47dde653eb49d"
+    },
+    {
+      "path": "share/heroes/brand-support.html",
+      "sha256": "f638fb789741ff6765685f9b383fd87c0747eefda0a462ce9605284c6fec040b"
+    },
+    {
+      "path": "share/heroes/braum-support.html",
+      "sha256": "2e6957c916ef6406ea6d8d4fa0d2d6e8d29cc2a0a5679425a1f4ea890b2e06df"
+    },
+    {
+      "path": "share/heroes/caitlyn.html",
+      "sha256": "6e897655f48c6d57f1d4054fac87ee7b1eb24d2ec0a74c9a50bb3d2ef4b17be8"
+    },
+    {
+      "path": "share/heroes/camille-baron.html",
+      "sha256": "bdea9c3dab7b8c6f03c3ba28a692393087b969ed2e70c594982df5aa7b18509e"
+    },
+    {
+      "path": "share/heroes/camille-jungle.html",
+      "sha256": "a08ae457719cca2208fa679d1b7fa930ba64483c423482f59af0f21bcf197d85"
+    },
+    {
+      "path": "share/heroes/chogath-baron.html",
+      "sha256": "c9295f2459853ce7ef8be220025701fc268ddb9457d4e775b12e895faa57f9f7"
+    },
+    {
+      "path": "share/heroes/chogath-jungle.html",
+      "sha256": "11099d88289755cd72b6844a43cacdd341ab9649222da46a7ed81dc35ea41c49"
+    },
+    {
+      "path": "share/heroes/corki-mid.html",
+      "sha256": "15c6583ef625ee74da6d377e03edc6644cd9865742bc059d9228bc7be489cb75"
+    },
+    {
+      "path": "share/heroes/corki.html",
+      "sha256": "9c6afe0cdfd4e2e629a050dfb9896e858c7e50d2157bfcd8cf3b1fcf6e66a3dd"
+    },
+    {
+      "path": "share/heroes/darius-baron.html",
+      "sha256": "c9d6f8a90f612fc7923cca9ea572d9abffb03e0d1d267c803239da8c1f8dcfa7"
+    },
+    {
+      "path": "share/heroes/darius-jungle.html",
+      "sha256": "aa759e32b9bfd2553b69ecd1b80e400060dc714ce2e73b7e7c900cfd8fb43a41"
+    },
+    {
+      "path": "share/heroes/diana-jungle.html",
+      "sha256": "745f724ae9b6dc96131b62dba01d1d9e50417ac3db5cebcc0c343031d977cd6c"
+    },
+    {
+      "path": "share/heroes/diana-mid.html",
+      "sha256": "f1454e559fe0e1ebc54ff49663b8a38cba7cd0dc4bea3839750c67be3ac2e7a8"
+    },
+    {
+      "path": "share/heroes/dr-mundo-baron.html",
+      "sha256": "53c561c40ea72cce7cef5761e11ee16653f19ba68e582d0815a45eb1f4b7ad74"
+    },
+    {
+      "path": "share/heroes/dr-mundo-jungle.html",
+      "sha256": "4883144dd4865445240ed932e545b16b78af596bfdc50558f8e2634a19fcde12"
+    },
+    {
+      "path": "share/heroes/draven.html",
+      "sha256": "be51fa9e4b7a0d8979c6039954af18cad3715a15d0c9f5fa95b87be39b0f12d3"
+    },
+    {
+      "path": "share/heroes/ekko-jungle.html",
+      "sha256": "35a1b92c8baeaae608ceff22e0eb94c088ec6ba8f8c2f9ae1e7e693d864be940"
+    },
+    {
+      "path": "share/heroes/ekko-mid.html",
+      "sha256": "bff96bccf41a28f4bb9c65c4319ca4d00972393264c2a5aef513d960666c11ae"
+    },
+    {
+      "path": "share/heroes/evelynn-jungle.html",
+      "sha256": "5b98030a2a1601737c40921a60fc32a86da16672369837e89566f4b086985640"
+    },
+    {
+      "path": "share/heroes/ezreal.html",
+      "sha256": "9e184dc19272ad6a25fd483ebb88bafce5fc1e24e271d5001ea9b2824c73d1c6"
+    },
+    {
+      "path": "share/heroes/fiddlesticks-jungle.html",
+      "sha256": "de935e4ca8a14ce8b4053c99b5c7166798e4e65210568b637f560fb1b12ee3cc"
+    },
+    {
+      "path": "share/heroes/fiora-baron.html",
+      "sha256": "03c31ad2a5bb1a2ae37ad75d7d0161a95078c19b5430960c6559e703bfe1b7f5"
+    },
+    {
+      "path": "share/heroes/fizz-jungle.html",
+      "sha256": "4f4d89d36ea70379a8a0db70c0d4e2ee16f69e8acffd4e956b50785603702e4a"
+    },
+    {
+      "path": "share/heroes/fizz-mid.html",
+      "sha256": "6668850c10cf99cf2fa11965c58f87b0a2b690739e52058b902718c6d993fa0a"
+    },
+    {
+      "path": "share/heroes/galio-mid.html",
+      "sha256": "145fb1dc74a18600a26982da6574a4cf19b2c8f79b76e777ce8ad46cecd46a16"
+    },
+    {
+      "path": "share/heroes/galio-support.html",
+      "sha256": "7b811f13712a01ad5e4503376d0bd00adb1d5032338d719190fcfefa9b1dbc6e"
+    },
+    {
+      "path": "share/heroes/garen-baron.html",
+      "sha256": "6c19dc904575ef2ac54ee5ef04e812d10911e661226c7bd42cfbcdd5f528a6cf"
+    },
+    {
+      "path": "share/heroes/gnar-baron.html",
+      "sha256": "d70c6494e88bffb53fb76ea29b92ad0503b5f10c81455a5afe5bb27425987b91"
+    },
+    {
+      "path": "share/heroes/gragas-baron.html",
+      "sha256": "ed65edb92153f0680a644001fc0f360a9b44feded0c81a51a4f41018d387d2d1"
+    },
+    {
+      "path": "share/heroes/gragas-jungle.html",
+      "sha256": "88e07eb34bfcdf35e2c6f0fe029239ecc56e32ee9a7c2b1b67f9f3e6b88a0aa3"
+    },
+    {
+      "path": "share/heroes/graves-jungle.html",
+      "sha256": "e102fcf28e6d129a1e37eddaa4cdbb2a6b939680da855a5f8f8e17daf675bd34"
+    },
+    {
+      "path": "share/heroes/gwen-baron.html",
+      "sha256": "8dcac96ca071de56526774acd536ddb7af5d845ea8b2c1735a18b47172d881b6"
+    },
+    {
+      "path": "share/heroes/gwen-jungle.html",
+      "sha256": "1b13f520db97b500594473cb4f5bb3c6ee0dcbe1bd21fa21e1ffcea14f3b57f4"
+    },
+    {
+      "path": "share/heroes/hecarim-jungle.html",
+      "sha256": "5e1fa5a463558d9faa27cde387b3ece5af1428ebbf5b35b867241f783bfdd79a"
+    },
+    {
+      "path": "share/heroes/heimerdinger-mid.html",
+      "sha256": "a62d6c6d9b732dba391aacf012d8ed36858034f5855f28fce5c0275fbf38cd46"
+    },
+    {
+      "path": "share/heroes/hwei-mid.html",
+      "sha256": "6326d0b27dbd385a35ccd43990879bf8eaf946290bd7473a774c62efa68e1b64"
+    },
+    {
+      "path": "share/heroes/irelia-baron.html",
+      "sha256": "9024e1c6f6a7e5027510b35959be3c0513af486eb6098738d07af793071200d5"
+    },
+    {
+      "path": "share/heroes/irelia-mid.html",
+      "sha256": "0c6c9b67937742ed8c09d2b894803de57f4eb37f5180fa8a527a4c85186125ab"
+    },
+    {
+      "path": "share/heroes/janna-support.html",
+      "sha256": "20bb31cfaa13ec30f1183b76e027cd101836ceb76fa62d562da0e96b31ecc70e"
+    },
+    {
+      "path": "share/heroes/jarvan-iv-baron.html",
+      "sha256": "a15d2de3fdc0f642c4ba8b78b6a7422bee2c5503bd7c6c59520369fe0e2d425a"
+    },
+    {
+      "path": "share/heroes/jarvan-iv-jungle.html",
+      "sha256": "424474e42f97ac6ba459001af976418af08e06adb73c820efd5887af6c72c7a2"
+    },
+    {
+      "path": "share/heroes/jax-baron.html",
+      "sha256": "bb0ed61f8df23b979672f0617473f5415a4e3c148b0d43d2b1cd966242dd799e"
+    },
+    {
+      "path": "share/heroes/jax-jungle.html",
+      "sha256": "51c7646bd6f658d2eb49314265715e2ea14714b8ffbe55f3074ff8b8b0d1aa67"
+    },
+    {
+      "path": "share/heroes/jayce-baron.html",
+      "sha256": "cdaf7cb25312a3bdc0423169f306feb4d6445614f97cf0466cda8063bdeb9868"
+    },
+    {
+      "path": "share/heroes/jayce-mid.html",
+      "sha256": "f39eb7393e45bca38e1149781294ae4403f4dfdce879cc4ddc47c63a5e2ac979"
+    },
+    {
+      "path": "share/heroes/jhin.html",
+      "sha256": "5440944d540099198b562e78fe5e01f7f713d77ce5ef5c98e90db464b5fe8710"
+    },
+    {
+      "path": "share/heroes/jinx.html",
+      "sha256": "c76e731d45073ba04207a7653d2227cbd1bab72f62c5b71f1975e2e69cedf4c4"
+    },
+    {
+      "path": "share/heroes/kaisa.html",
+      "sha256": "4e30f98f8f0df8bfa99f1fda323bb14319a6aff4f804387474d8dda006fad531"
+    },
+    {
+      "path": "share/heroes/kalista.html",
+      "sha256": "427ce53bfba5d82143b941476535878ce98195ed5c8d893645e62bb43700ecf6"
+    },
+    {
+      "path": "share/heroes/karma-mid.html",
+      "sha256": "a7bfbb5ca9ed4a626dc0c7cece0f963e88aa6851847ad340791af4cbaa85421b"
+    },
+    {
+      "path": "share/heroes/karma-support.html",
+      "sha256": "f30e9651846802edc91d0ed33cb17fbc8b272d6b19d5e36177ba863e5b5db87e"
+    },
+    {
+      "path": "share/heroes/kassadin-mid.html",
+      "sha256": "69ffdc5bcbb9df4b99c6734b43cc596c0da9393795523e66288cb6ba50179fa7"
+    },
+    {
+      "path": "share/heroes/katarina-mid.html",
+      "sha256": "b7e190a2330e9aac51abf46c76a27df105d65d9155da08d0aff4103557c0e820"
+    },
+    {
+      "path": "share/heroes/kayle-baron.html",
+      "sha256": "b16436ac01478c75adf086a3c0c9c10f563983d169c1417f9ec0455129a0ab08"
+    },
+    {
+      "path": "share/heroes/kayle-mid.html",
+      "sha256": "7c1fd0576f99abb3ab132496caa8f28b13654764057ce7178653110fdb4f77e5"
+    },
+    {
+      "path": "share/heroes/kayn-jungle.html",
+      "sha256": "9d80e7a703698ece0cab425344035ff3ca26791795118691ea512a694393bc3e"
+    },
+    {
+      "path": "share/heroes/kennen-baron.html",
+      "sha256": "51165f1597ba758abe1f5926f8a9ecc4fcbc922b149c44b5071a37ec829898a6"
+    },
+    {
+      "path": "share/heroes/kennen-mid.html",
+      "sha256": "b5197edc01f4470d68dc344ef65def1861dbeca83bfb0729e5e5c9930d4da39d"
+    },
+    {
+      "path": "share/heroes/khazix-jungle.html",
+      "sha256": "f591d06300acb2c1562b65c8cfb6dae328baa47a12ac66bd2418349db5244676"
+    },
+    {
+      "path": "share/heroes/kindred-jungle.html",
+      "sha256": "e48f9bb9fdb53009efc1082964a1e766813aed9dc10854291aeaf47af05b2eef"
+    },
+    {
+      "path": "share/heroes/kogmaw.html",
+      "sha256": "ee53bcc5671cf941539b4b41b73e4be938233eb3bc7ceac758a491a898c1fed5"
+    },
+    {
+      "path": "share/heroes/ksante-baron.html",
+      "sha256": "7248aafdae61b870a1ab7b1b5352c91f98e058b27f00dc8f3edc3235f7da99cf"
+    },
+    {
+      "path": "share/heroes/lee-sin-jungle.html",
+      "sha256": "19269b3576162d00dc456e1159ea17aac7bda84e659df96f39970fb391aee21e"
+    },
+    {
+      "path": "share/heroes/leona-support.html",
+      "sha256": "0d194bf095b14ffa4976e086cc029663709ecb84a77f141ad9af5c6a748587e4"
+    },
+    {
+      "path": "share/heroes/lillia-jungle.html",
+      "sha256": "d7aeca337f032e1baf46b5d6f7c2ce14abddd75e10b4b2fe8be949cc664d6b8b"
+    },
+    {
+      "path": "share/heroes/lissandra-mid.html",
+      "sha256": "30c1766be317d6b5f9354e5f38c983d9742cba70affd3deb3af23bcdd8558df8"
+    },
+    {
+      "path": "share/heroes/lucian.html",
+      "sha256": "f51c529033fe506638ec2ea3396aaf538cf4319d9d8d0624705e55a53b3a5bcc"
+    },
+    {
+      "path": "share/heroes/lulu-support.html",
+      "sha256": "d20ae544bafb3157f9e6027ebed117ea6544e12c6c3dbff99257cadb57e2f56b"
+    },
+    {
+      "path": "share/heroes/lux-mid.html",
+      "sha256": "de37eea68483161ea80e87ed55917762e0a4295fb1717b9227dfe25d120f8c41"
+    },
+    {
+      "path": "share/heroes/lux-support.html",
+      "sha256": "349bbd6faec764ee2c87c035fd6b054777bf4ada297c8815b02c32c42178467d"
+    },
+    {
+      "path": "share/heroes/malphite-baron.html",
+      "sha256": "dc9c263db9e41173273ba0c107ac1892d13055eef4047faf3134e89ff4177716"
+    },
+    {
+      "path": "share/heroes/malphite-support.html",
+      "sha256": "68059af04f3f29f0068c6d8aaa5b722cab04b87d30763e4a3dca2e6de1c1e80c"
+    },
+    {
+      "path": "share/heroes/maokai-baron.html",
+      "sha256": "1ebf1fb321a033fc6647950ac9ca4c7250f5893473cd50a67d46867c424896a5"
+    },
+    {
+      "path": "share/heroes/maokai-jungle.html",
+      "sha256": "fd84711cdd247c36695968cae8a2a49e09720898defea506c6fe77c1be08a8b0"
+    },
+    {
+      "path": "share/heroes/maokai-support.html",
+      "sha256": "5d46d1be5495ec23eb692bcc0ffec2f51150519fd9b6cf46b5d9b567bbae443f"
+    },
+    {
+      "path": "share/heroes/master-yi-jungle.html",
+      "sha256": "97551ab5d23811cc8101a9d07affd400763ec367055459035252920ad894b2d5"
+    },
+    {
+      "path": "share/heroes/mel-mid.html",
+      "sha256": "98650762643c61274894290986357546079b3d85f74bd96068799806c769091d"
+    },
+    {
+      "path": "share/heroes/milio-support.html",
+      "sha256": "5eefa3ca9e845aa2f3a0237435216ea70749515de060cf61b17878806b90b5f0"
+    },
+    {
+      "path": "share/heroes/miss-fortune.html",
+      "sha256": "c68bd3fa5cf88a2e2897f00de5d3b7abfc485208eb82c9a6859a9a1e07a6f2f3"
+    },
+    {
+      "path": "share/heroes/mordekaiser-baron.html",
+      "sha256": "79b6ab9212128a5ab64f3ce5416c31da4f2e52006d06ee3a4e761b7e14b4d0c7"
+    },
+    {
+      "path": "share/heroes/morgana-jungle.html",
+      "sha256": "3a846bd3cc7fdccf3450380308385ce530faef7d79cbbd4afcc7ddf59ad787f6"
+    },
+    {
+      "path": "share/heroes/morgana-mid.html",
+      "sha256": "946d03d03db171eb153acc92812d8a8412e1eb6be06cf5bfe1704c7b10eb1975"
+    },
+    {
+      "path": "share/heroes/morgana-support.html",
+      "sha256": "a9ab08ce68ac862a4674b0e954a49b6207048522d21b57c491014782c7bb0de7"
+    },
+    {
+      "path": "share/heroes/nami-support.html",
+      "sha256": "908738022bfb2cb8511a9e3c816da3181324260f18b22f0dfbf8288378e670e1"
+    },
+    {
+      "path": "share/heroes/nasus-baron.html",
+      "sha256": "320169daf4573f721a4e33d066afca8d1e9968e7a9b71b1c805b682ca8874e38"
+    },
+    {
+      "path": "share/heroes/nautilus-baron.html",
+      "sha256": "44e8e8e39b1c7906282739608828ffcf7cd912bdab5411765d912a6ad500c1d6"
+    },
+    {
+      "path": "share/heroes/nautilus-jungle.html",
+      "sha256": "50715018c233a326610e2096f1d54c5ecece789ef5679f19d094e4f85794c62e"
+    },
+    {
+      "path": "share/heroes/nautilus-support.html",
+      "sha256": "0d8393dc932507582913cb60a2f12795639f232b9ad7559aca48298f647b0cb5"
+    },
+    {
+      "path": "share/heroes/nidalee-baron.html",
+      "sha256": "2782eea74f941a4a75860e667a913bb52aa672e3db4dc578138e91cf8c7eac66"
+    },
+    {
+      "path": "share/heroes/nidalee-jungle.html",
+      "sha256": "696e2721102826222d5b5f83de8107aa9c5ff297f82d0e724d0047d84a732412"
+    },
+    {
+      "path": "share/heroes/nilah-jungle.html",
+      "sha256": "b2cb5ae83febbd4fb2048501c67121410046822e3fd39bc40bb40cb243b20e57"
+    },
+    {
+      "path": "share/heroes/nocturne-jungle.html",
+      "sha256": "4ba6f93d5807b198075ee47057a4860b316c7dd9a30717ccf24c2dae7110ff40"
+    },
+    {
+      "path": "share/heroes/norra-mid.html",
+      "sha256": "2e44bef673da067dcbeb29c27b7b658e513591296b49f6955ccd53c1104baa2c"
+    },
+    {
+      "path": "share/heroes/nunu-and-willump-jungle.html",
+      "sha256": "9845e0a40a9644147d3a7d476068e6af4d07c5c4983e27cf82ba35eb16f779ab"
+    },
+    {
+      "path": "share/heroes/olaf-baron.html",
+      "sha256": "a1a4e0d22526c4478664ef84013caac4953314db0b3332ce316e9be507e03e25"
+    },
+    {
+      "path": "share/heroes/olaf-jungle.html",
+      "sha256": "6cfcb2f391ad25ccb578d92dc78975b0e62cd1ea871ac4c0979a729ad0450edb"
+    },
+    {
+      "path": "share/heroes/orianna-mid.html",
+      "sha256": "454fbfd10d1d64f8ab211eec3c658180eeead8ecd224886d1e37f7c0140e8d38"
+    },
+    {
+      "path": "share/heroes/ornn-baron.html",
+      "sha256": "293221906b144c3edce0903e3b3e2fad29b6629932687f22e2a59bac7d9e7e8e"
+    },
+    {
+      "path": "share/heroes/ornn-support.html",
+      "sha256": "10c55fb3d7a5b1b6e67ea7e35f4119811ccf116bd0277cf384b82830b702e628"
+    },
+    {
+      "path": "share/heroes/pantheon-baron.html",
+      "sha256": "eeff0c873fbdb527b4862b90b29dda57fe7ccc006db518fe153abc623ad1ee07"
+    },
+    {
+      "path": "share/heroes/pantheon-jungle.html",
+      "sha256": "4c79b6bde7f20a4a8cb9ecc1810881e7cfbfa904bfb4ffdeb80f674bb93d82c7"
+    },
+    {
+      "path": "share/heroes/poppy-baron.html",
+      "sha256": "8341d7ac6f7c0fc68a9ee35cdd01e9951db289f14bbed632acf3f767cf3d3331"
+    },
+    {
+      "path": "share/heroes/poppy-jungle.html",
+      "sha256": "b39b37d01d675a6cd16329fd07f0b9b9413c1c0947efd78c006b0d14785e92ea"
+    },
+    {
+      "path": "share/heroes/pyke-support.html",
+      "sha256": "fb6c4b16b4c74e6db9989011a79f086785cc04e6419ec217d04cfc1633ca25c7"
+    },
+    {
+      "path": "share/heroes/rakan-support.html",
+      "sha256": "9802c569ba650b3ced9cf271c189982cccf24d9b4e102450b79d6a831560dabb"
+    },
+    {
+      "path": "share/heroes/rammus-jungle.html",
+      "sha256": "6314fc4f7b35f490a8193bc1b5350640e1fa470d6c5aa4747c5b5087b3958fce"
+    },
+    {
+      "path": "share/heroes/rell-support.html",
+      "sha256": "4d6dea57799e72093ed8ef71d3b7b366d1f723c5e01212dff7f57224743b1c2c"
+    },
+    {
+      "path": "share/heroes/renekton-baron.html",
+      "sha256": "c9e7421a3d46b3be542baaa50edddc569322e13498e923cf329c60573171ca86"
+    },
+    {
+      "path": "share/heroes/rengar-jungle.html",
+      "sha256": "58ba08ac0745b9ff0729e4e96b456ac44ea107304b5dbcf00fdec842487d11b1"
+    },
+    {
+      "path": "share/heroes/riven-baron.html",
+      "sha256": "72d1009a2583dc3ec7fa5b243cf65fb1d13de391d08976186939293a7b4f89da"
+    },
+    {
+      "path": "share/heroes/riven-jungle.html",
+      "sha256": "e223e18cfcf3aaaf1b5eb12a2f5b63b211706629f3d9d39cdba537439644d96c"
+    },
+    {
+      "path": "share/heroes/rumble-baron.html",
+      "sha256": "5bfdc02e1e41b42108122ef371d2df231b32d417e930ea3eecfa349b868759b5"
+    },
+    {
+      "path": "share/heroes/rumble-mid.html",
+      "sha256": "44a9aab2dc00568727c03eebea1af7fcce547a5b8e41035b5728c923745270d9"
+    },
+    {
+      "path": "share/heroes/ryze-baron.html",
+      "sha256": "872af1202309d96afcc450dbba2fdf9232554fd5233b7c6cb1ad70ef43d17308"
+    },
+    {
+      "path": "share/heroes/ryze-mid.html",
+      "sha256": "34b11874148f31a8430eb2fcf99427ff62886081cf5c7a16a5ea266499bc6c3c"
+    },
+    {
+      "path": "share/heroes/samira.html",
+      "sha256": "55f2effbc003dcd8df3e6254caaa3a46ca2228c79c408b9565750ead3757f160"
+    },
+    {
+      "path": "share/heroes/senna-support.html",
+      "sha256": "39c1a2bbd2929303df3c1e1fc15441f5de50fc294c5532e46284b4fcf39b2513"
+    },
+    {
+      "path": "share/heroes/senna.html",
+      "sha256": "06afad12c3330b0f2abcaac341d695ae8de24a160a482a6e2f183f6c1d04cdfe"
+    },
+    {
+      "path": "share/heroes/seraphine-mid.html",
+      "sha256": "90308424e713d5689de1bcad9f588f2dd75b4702f43dac16a155e905e1a3fa03"
+    },
+    {
+      "path": "share/heroes/seraphine-support.html",
+      "sha256": "54e7346acd76f3f7c112af31e4565d02396c80be15071b74ffac970e8e444cd5"
+    },
+    {
+      "path": "share/heroes/sett-baron.html",
+      "sha256": "595989d823fcd59c1dd09136d4d92d36b5733c0c41fef159746f674123d1558f"
+    },
+    {
+      "path": "share/heroes/shen-baron.html",
+      "sha256": "a8d751443c0634a9a3673bb55099324de1f88841dc3296504d212e20b4c9110f"
+    },
+    {
+      "path": "share/heroes/shen-jungle.html",
+      "sha256": "b5751e84fad09239e4c077f8f43ac3ab11aa47ce7e570eeb1b9d0db02203630c"
+    },
+    {
+      "path": "share/heroes/shyvana-jungle.html",
+      "sha256": "7ad8598a55467fc1ca0383b41b048020293f0089ad64d7669a2de5c2dfa8d00d"
+    },
+    {
+      "path": "share/heroes/singed-baron.html",
+      "sha256": "63bc3e03654e90d2ef719f30f27cefd529b3b2dc141e54e1df419d679f4a879d"
+    },
+    {
+      "path": "share/heroes/sion-baron.html",
+      "sha256": "c3ea7df5b483db9dec542938de523792a779cab286727c585ff47a29970cba67"
+    },
+    {
+      "path": "share/heroes/sivir.html",
+      "sha256": "b984fb3416e4f722d9507bd5d7da7a3ff158a0ad7a6ec0c0791675a597fa4a28"
+    },
+    {
+      "path": "share/heroes/skarner-baron.html",
+      "sha256": "fb77d2af151806a1b0ea2c65648367bfd5ae33f1fe392aecf71904badc72ec1f"
+    },
+    {
+      "path": "share/heroes/skarner-jungle.html",
+      "sha256": "554458944f004f98e5ae9e1efaefae6850f112ca203376ebfa2cdcbc90f9fddf"
+    },
+    {
+      "path": "share/heroes/smolder.html",
+      "sha256": "219058fe911208d74816e19276be42ad5e7ae8858898c9e9c045a9b8387dcee1"
+    },
+    {
+      "path": "share/heroes/sona-support.html",
+      "sha256": "ccf480eca3c9d38aa27cb531508576dc5d367e0698ad8b1d7c1d999962eb6a62"
+    },
+    {
+      "path": "share/heroes/soraka-support.html",
+      "sha256": "80a817bf0d3fb6db3bb32157b5826c7e9bf90d9edadbfecb520fc4a9a0225105"
+    },
+    {
+      "path": "share/heroes/swain-baron.html",
+      "sha256": "db84e4ff894748d56acf76c86a1fba743dfc0bccee04ed3f1c9637e98c8c481b"
+    },
+    {
+      "path": "share/heroes/swain-mid.html",
+      "sha256": "8abb5c0ed926fb63f1390f07b629d5067cf37515bd3bb5236feeb88329faf335"
+    },
+    {
+      "path": "share/heroes/swain-support.html",
+      "sha256": "3ec13ca96a714f3f54a44807e8f53780379305f6de81cc568b66b67703c3a93a"
+    },
+    {
+      "path": "share/heroes/sylas-mid.html",
+      "sha256": "35023a955ab49cb2804cf072eea2017cc8e1cdb17715656a82a9207c3ea4ac91"
+    },
+    {
+      "path": "share/heroes/syndra-mid.html",
+      "sha256": "211246e71af97a8e8112ee6175ebcaa33e69d03c2835caa45a4987248d368a01"
+    },
+    {
+      "path": "share/heroes/taliyah-jungle.html",
+      "sha256": "e032e16cd37fe9682a252555028dbcff9bd2cf9ef5e30beb7de63fe03a4bfc4b"
+    },
+    {
+      "path": "share/heroes/taliyah-mid.html",
+      "sha256": "a9a8eeb137382af1cb82f9ad3cb770ef33046aeeb2dac0e8b0001b1fe09ba606"
+    },
+    {
+      "path": "share/heroes/talon-jungle.html",
+      "sha256": "bf5b5b0d2302719f8f681ac88698caa24f8601140401fcc0cde68ef033303772"
+    },
+    {
+      "path": "share/heroes/talon-mid.html",
+      "sha256": "cb8cc161b3ef2fb22469229185c7cefb8f544a91e64aa866852c1e1871dc1c27"
+    },
+    {
+      "path": "share/heroes/teemo-baron.html",
+      "sha256": "cd1b0513498dd926654af220a783c1f99038a70be61e48e389dd46347902af9e"
+    },
+    {
+      "path": "share/heroes/teemo-mid.html",
+      "sha256": "a5ff56e26346f5d2f07bf860e2c9d34adba974b5229740e640e1a1cf757e5dcb"
+    },
+    {
+      "path": "share/heroes/thresh-support.html",
+      "sha256": "2c1da21be2094c185f736222a29b8924bf1e584b157e4de56a69d84975a55a4f"
+    },
+    {
+      "path": "share/heroes/tristana.html",
+      "sha256": "1e68c2bf90516403827dd04a95d659b597c1b50ae9fe36fbbb848ceecb5ed874"
+    },
+    {
+      "path": "share/heroes/tryndamere-baron.html",
+      "sha256": "3c09e7890922a917abd2c9ba01e2b3795bbc577a8d10cf40485fc11d06346d3c"
+    },
+    {
+      "path": "share/heroes/tryndamere-jungle.html",
+      "sha256": "9658797d34ba1762a24c60c357a2c31ed0fda783faac066394d841077c7fa207"
+    },
+    {
+      "path": "share/heroes/twisted-fate-mid.html",
+      "sha256": "bd0beb30f04055fe1f9bc74dc8d450165b1116623dee1c4144854c3c45ce13ca"
+    },
+    {
+      "path": "share/heroes/twitch.html",
+      "sha256": "c0d59f6a9ae2058090f5d52e8a7b65dc44e953b4345a9742ad41f39e597b7cc5"
+    },
+    {
+      "path": "share/heroes/urgot-baron.html",
+      "sha256": "1757b76adc3f0700ffdbcf0da744a7a1d3c4e810f1bc6fdac1bec16729eb8b56"
+    },
+    {
+      "path": "share/heroes/varus.html",
+      "sha256": "e16dab2a4a3967b735d91bbb11f47e199e64c87e5075e176f73bf1540cb3d0c0"
+    },
+    {
+      "path": "share/heroes/vayne.html",
+      "sha256": "c3e0a4ddf33586dc84b7a4df14f5853aaa312ea925a77b5cf6944c849222f5d0"
+    },
+    {
+      "path": "share/heroes/veigar-mid.html",
+      "sha256": "c785ea0bec5e85a8f97c7b12e313084a77b9ada683cd8831518ab391f41712b8"
+    },
+    {
+      "path": "share/heroes/veigar-support.html",
+      "sha256": "8f255663497b4b8dac922de5637c6ea32a9e1bd6f714984d1ad70bd353ee8969"
+    },
+    {
+      "path": "share/heroes/velkoz-mid.html",
+      "sha256": "6cb75af39eabef530a6eba6b35ef0670cb71b26fd03a0b5ccc06d613b2cfbbb0"
+    },
+    {
+      "path": "share/heroes/velkoz-support.html",
+      "sha256": "fe8aa35a2ece496b23c057d60fa4cd293503718be1446a9d962c106fbb3d478a"
+    },
+    {
+      "path": "share/heroes/vex-mid.html",
+      "sha256": "30b168eef5a6055929c1d746140f1d8b635a0b3f79e1707ef057a7df17fe4738"
+    },
+    {
+      "path": "share/heroes/vi-jungle.html",
+      "sha256": "5e12a683b4fc7c8f7292be5aa23cf4d61e6135e2d9d90f76a0c477dbcbeb4562"
+    },
+    {
+      "path": "share/heroes/viego-baron.html",
+      "sha256": "cef120c9f516734ad53f22593c7826c6739df34332d04082dbe75c3ed0b0757d"
+    },
+    {
+      "path": "share/heroes/viego-jungle.html",
+      "sha256": "fb0e06a310f8b10482aed9c02aa3aae54542c22f557f291ab2af0bdc8794f8ba"
+    },
+    {
+      "path": "share/heroes/viktor-mid.html",
+      "sha256": "3fc12d38b0facf65b1ef81b8ba0991e0274a01135dab64cef1bd595103ecb81e"
+    },
+    {
+      "path": "share/heroes/vladimir-baron.html",
+      "sha256": "b6340f150b94b509213723229a5b58113918cd81c532dd1af92fa6ed4f9bef2f"
+    },
+    {
+      "path": "share/heroes/vladimir-mid.html",
+      "sha256": "39d70985fcdb353a49e7dce00a5e571344120812b0d4f1b8de3d025d1188818e"
+    },
+    {
+      "path": "share/heroes/volibear-baron.html",
+      "sha256": "1ed7daa2a69bbb268e5d2718fb6659895d016a648c704aa950bba195e54e5048"
+    },
+    {
+      "path": "share/heroes/volibear-jungle.html",
+      "sha256": "8350cd724c03a9e2836a11c7f341dea403358aa2093cbea2464629fe303d1450"
+    },
+    {
+      "path": "share/heroes/warwick-baron.html",
+      "sha256": "909a71d1728eb09a3b5f0dcdc8fb119275dfceec0d1a02dfcba07851c53161d4"
+    },
+    {
+      "path": "share/heroes/warwick-jungle.html",
+      "sha256": "88aa37d1a8a6fa2d7c2e6201fa059e30063e3b143281dc789cf134ff9ac1d5ae"
+    },
+    {
+      "path": "share/heroes/wukong-baron.html",
+      "sha256": "755d1c2c31a556ee2f89af19d793ead93ba8055a53b1bf47ccf3a4a764cdd4fb"
+    },
+    {
+      "path": "share/heroes/wukong-jungle.html",
+      "sha256": "4885881c66fe7428fce67d5a7874c1a3e9f6ace53d6e7b07a2c10df0b8675325"
+    },
+    {
+      "path": "share/heroes/xayah.html",
+      "sha256": "d43944deb3e678616bca882e8366fa47e79974f57fa614eb6c218719470c2499"
+    },
+    {
+      "path": "share/heroes/xin-zhao-jungle.html",
+      "sha256": "2d8a46f845845be6a57a198e00173de876b01d3be26cec88bdd664be759c2bc0"
+    },
+    {
+      "path": "share/heroes/yasuo-baron.html",
+      "sha256": "eb1d01ec62c74d88849de1f64d61739528f89693a321831130cf4c23c955d30e"
+    },
+    {
+      "path": "share/heroes/yasuo-mid.html",
+      "sha256": "b4465ec77c837dda41baf3459e845ade6d7a1d5a72f49c4b140e17ef173b44f2"
+    },
+    {
+      "path": "share/heroes/yone-baron.html",
+      "sha256": "4a0c24dc188bbbe824676b58c62965c3fc71ffcaf4183a539a73016c3837800b"
+    },
+    {
+      "path": "share/heroes/yone-jungle.html",
+      "sha256": "9ae467d2a921438f584f0aa235b6c2334a458fab886fdc17853c0cd927f9f3a8"
+    },
+    {
+      "path": "share/heroes/yone-mid.html",
+      "sha256": "f9a686a1445b4e3ce97a797a85ff92eb23bf6ba500c974ae916ca850a74ce93c"
+    },
+    {
+      "path": "share/heroes/yunara.html",
+      "sha256": "0f1db8bfb1dfb167d7ea7e4509fcbc814b321d524a369a1e21234401374a628b"
+    },
+    {
+      "path": "share/heroes/yuumi-support.html",
+      "sha256": "3bcf116761d7a39cfa06e954f24cc1a313bbbe3a7078ead757b43dff489180db"
+    },
+    {
+      "path": "share/heroes/zed-jungle.html",
+      "sha256": "ba6f318dc66d2591b60cb64d717c3139b925e9f1b7781323e54b0e72337312a7"
+    },
+    {
+      "path": "share/heroes/zed-mid.html",
+      "sha256": "0cb0636028acdb61b80c1404c13ad2ab370fe8352066eccb40baf23e8ca6e1a3"
+    },
+    {
+      "path": "share/heroes/zeri.html",
+      "sha256": "eec0afa162dbfc5f8c3c0a29a284341fa8484b5ea500d9ee9ccc6cc200dca1ba"
+    },
+    {
+      "path": "share/heroes/ziggs-mid.html",
+      "sha256": "c67d11614f64d075790c3fbe04eb87bb03debafccd81b43d026c8a374861f1c1"
+    },
+    {
+      "path": "share/heroes/zilean-support.html",
+      "sha256": "8d477f0e98ce28baa92be6986c32b86116756c876ef2a18edfd7f09181c2b2e8"
+    },
+    {
+      "path": "share/heroes/zoe-mid.html",
+      "sha256": "4f37f7a29dd27a80007369914969b687c42d91a7bae7f1dbff2f50405bca699d"
+    },
+    {
+      "path": "share/heroes/zyra-mid.html",
+      "sha256": "e1edf80de9897b822ef481862e8b40b40d1bacefb8759ab2bf52fb06559fea8e"
+    },
+    {
+      "path": "share/heroes/zyra-support.html",
+      "sha256": "fd544ba4b129269f25684299a168f8f6c2b1c39fb8251957d533c6ff4625d57e"
+    },
+    {
+      "path": "sitemap-editorial.xml",
+      "sha256": "1971b2281dc1101b9d4fb1f3ece850ab0476237821cb7d8877d0143eb8ae59fb"
+    },
+    {
+      "path": "sitemap.xml",
+      "sha256": "2a1f805213074b073d60522f97d5c1e7594ba0a896495a8b7049cfed7d88885b"
+    },
+    {
+      "path": "summoners-rift.html",
+      "sha256": "66d7b90a95c93f14d4a6a365afbbf6777475051b44b8acddc113d89b4fe97e90"
+    }
+  ],
+  "deletedFiles": []
+}

@@ -56,8 +56,8 @@
 
   try{
     const [res,augmentRes]=await Promise.all([
-      fetch('assets/data/aram/heroes.json?v=127.0.0',{cache:'no-store'}),
-      fetch('assets/data/aram/augments.json?v=127.0.0',{cache:'no-store'})
+      fetch('assets/data/aram/heroes.json?v=130.0.0',{cache:'no-store'}),
+      fetch('assets/data/aram/augments.json?v=130.0.0',{cache:'no-store'})
     ]);
     if(!res.ok)throw new Error('ARAM data load failed');
     const data=await res.json();
@@ -111,7 +111,7 @@
       </section>`;
     };
 
-    const render73f=()=>{const r=hero.review73f;if(!r)return '';const groups=(r.officialDeltas||[]).map(g=>`<h4>${esc(g.title)}</h4>${g.rows.map(x=>`<p>${esc(x.label)}：${esc(x.before)} → <strong>${esc(x.after)}</strong></p>`).join('')}`).join('');return `<details class="aram-detail-section" open><summary><strong>7.3f 本站邏輯複核</strong></summary><p>${esc(r.tierReason)}</p>${groups}${(r.logicNotes||[]).map(t=>`<p>${esc(t)}</p>`).join('')}${(r.buildNotes||[]).map(t=>`<p>${esc(t)}</p>`).join('')}<p>${esc(r.scope)}</p><p>符文大亂鬥另有增幅調整，請於模式內查看。</p><a href="pages/review-7-3f.html">全英雄紀錄</a></details>`;};
+    const render73f=()=>{const r=hero.review73f;if(!r)return '';const groups=(r.officialDeltas||[]).map(g=>`<h4>${esc(g.title)}</h4>${g.rows.map(x=>`<p>${esc(x.label)}：${esc(x.before)} → <strong>${esc(x.after)}</strong></p>`).join('')}`).join('');return `<details class="aram-detail-section"><summary><strong>7.3f 歷史複核</strong></summary><p>${esc(r.tierReason)}</p>${groups}${(r.logicNotes||[]).map(t=>`<p>${esc(t)}</p>`).join('')}${(r.buildNotes||[]).map(t=>`<p>${esc(t)}</p>`).join('')}<p>${esc(r.scope)}</p><p>符文大亂鬥另有增幅調整，請於模式內查看。</p><a href="pages/review-7-3f.html">全英雄紀錄</a></details>`;};
     const render73e=()=>{const r=hero.review73e;if(!r)return '';return `<details class="aram-detail-section"><summary><strong>7.3e 攻略校正（點開查看）</strong></summary><p>${esc(r.tierReason)}</p>${(r.buildNotes||[]).map(x=>`<p>${esc(x)}</p>`).join('')}<p>${esc(hero.aaaAram?.patch73eNote||'')}</p><a href="pages/review-7-3e.html">本輪紀錄</a></details>`;};
     const render73d=()=>{
       const r=hero.review73d;if(!r)return '';
@@ -185,7 +185,7 @@
           <div class="aaa-fit-card-body">
             <p class="aaa-fit-effect"><b>效果：</b>${esc(augment.effect||'效果資料載入失敗')}</p>
             ${augment.correction?`<p><small>${esc(augment.correction.patch)} 已校正：${esc(augment.correction.fields)}；其他效果與推薦評級仍待複核。</small></p>`:''}
-            <p><small>分類評級沿用既有評估，7.3f效果以本卡新值為準。</small></p><p class="aaa-fit-reason"><b>推薦判斷：</b>${esc(rating.reason||'')}</p>
+            <p><small>卡片強度為條件式推論、未逐卡實測；效果依本卡標示的來源版本。</small></p><p class="aaa-fit-reason"><b>推薦判斷：</b>${esc(rating.reason||'')}</p>
           </div>
         </details>`;
       }).join('');
@@ -199,7 +199,7 @@
         </div>
       </details>`).join('');
       const aaaRunes=renderRunes(aaa.runeReuse?.runes||hero.runes||[]);
-      return `<section class="aram-detail-section"><h2>7.3f 增幅選用提醒</h2><p>${esc(aaa.patch73fNote||'')}</p></section>${aaa.officialBalanceUpdate?`<section class="aram-detail-section"><h2>7.3f適用｜7.3c公告的符文大亂鬥官方倍率</h2>${aaa.officialBalanceUpdate.rows.map(r=>`<p>${esc(r.label)}：${esc(r.before)} → <strong>${esc(r.after)}</strong></p>`).join('')}<p>${esc(aaa.officialBalanceUpdate.note)}</p><a href="${esc(aaa.officialBalanceUpdate.source)}" target="_blank" rel="noopener noreferrer">官方來源</a></section>`:''}<section class="aram-detail-section aaa-overview-section">
+      return `${window.WRGReview130?.render(aaa.patch73gReview,aaa.patch73gNumbers,'')||''}<section class="aram-detail-section"><h2>7.3f 歷史增幅選用提醒</h2><p>${esc(aaa.patch73fNote||'')}</p></section>${aaa.officialBalanceUpdate?`<section class="aram-detail-section"><h2>最近官方符文大亂鬥調整（依來源版本）</h2>${aaa.officialBalanceUpdate.rows.map(r=>`<p>${esc(r.label)}：${esc(r.before)} → <strong>${esc(r.after)}</strong></p>`).join('')}<p>${esc(aaa.officialBalanceUpdate.note)}</p><a href="${esc(aaa.officialBalanceUpdate.source)}" target="_blank" rel="noopener noreferrer">官方來源</a></section>`:''}<section class="aram-detail-section aaa-overview-section">
         <details class="aaa-shared-disclosure">
           <summary>
             <div class="aram-detail-section-head"><div><span>AAA ARAM</span><h2>哪些資料可以共用？</h2></div><small>標準 ARAM 為基底</small></div>
@@ -392,7 +392,7 @@
         robots:'noindex,follow'
       });
       renderHeader(currentMode);
-      contentRoot.innerHTML=render73f()+render73e()+render73d()+(isAaa?renderAaa():renderStandard());
+      contentRoot.innerHTML=isAaa?renderAaa():((window.WRGReview130?.render(hero.patch73gReview,hero.patch73gNumbers,'')||'')+render73f()+render73e()+render73d()+renderStandard());
       if(isAaa){bindAaaSectionJumps();bindAugmentCompatibility();}
     };
 

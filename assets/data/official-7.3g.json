@@ -1,0 +1,613 @@
+{
+  "patch": "7.3g",
+  "published": "2026-11-25",
+  "reviewedAt": "2026-11-30",
+  "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3g/",
+  "sourceLanguage": "zh-tw",
+  "crossCheckSource": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+  "newHeroes": [],
+  "heroes": [
+    {
+      "id": "vayne",
+      "name": "汎",
+      "groups": [
+        {
+          "title": "二技｜神聖銀箭",
+          "rows": [
+            {
+              "label": "被動傷害",
+              "before": "6/7/8/9%",
+              "after": "5.5/7/8.5/10%"
+            }
+          ]
+        },
+        {
+          "title": "大絕｜死亡通緝",
+          "rows": [
+            {
+              "label": "額外物攻",
+              "before": "30/40/50",
+              "after": "40/50/60"
+            }
+          ]
+        }
+      ],
+      "siteImpact": "二技一級稍降、三級後提高；大絕增強，但攻速鞋與鬼索削弱需一起評估。"
+    },
+    {
+      "id": "irelia",
+      "name": "伊瑞莉雅",
+      "groups": [
+        {
+          "title": "基礎能力值",
+          "rows": [
+            {
+              "label": "物攻",
+              "before": "58",
+              "after": "62"
+            }
+          ]
+        },
+        {
+          "title": "一技｜利刃衝擊",
+          "rows": [
+            {
+              "label": "冷卻時間",
+              "before": "9/8/7/6秒",
+              "after": "8/7/6/5秒"
+            },
+            {
+              "label": "治療效果",
+              "before": "9/11/13/15%",
+              "after": "11/13/15/17%"
+            }
+          ]
+        }
+      ],
+      "siteImpact": "補刀重置、對線換血與續戰更有餘裕；未命中標記時仍要承擔進場成本。"
+    },
+    {
+      "id": "garen",
+      "name": "蓋倫",
+      "groups": [
+        {
+          "title": "三技｜審判",
+          "rows": [
+            {
+              "label": "每次旋轉傷害",
+              "before": "13/17/21/25 + 25/30/35/40%物攻",
+              "after": "10/13/16/19 + 30/36/42/48%物攻"
+            },
+            {
+              "label": "物防削減",
+              "before": "10%",
+              "after": "15%"
+            }
+          ]
+        }
+      ],
+      "siteImpact": "基礎傷害降低而物攻係數提高，攻擊裝收益增加；不是所有坦裝情況都無條件增傷。"
+    },
+    {
+      "id": "aurora",
+      "name": "歐羅拉",
+      "groups": [
+        {
+          "title": "一技｜二重靈咒",
+          "rows": [
+            {
+              "label": "射彈寬度",
+              "before": "原寬度",
+              "after": "初次施放變窄；重施返還變寬（官方未公布數值）"
+            }
+          ]
+        }
+      ],
+      "siteImpact": "初次命中更需要預判，回收仍可透過移動調整角度。"
+    },
+    {
+      "id": "smolder",
+      "name": "史矛德",
+      "groups": [
+        {
+          "title": "二技｜悶燃黏嚏",
+          "rows": [
+            {
+              "label": "冷卻時間",
+              "before": "12/11/10/9秒",
+              "after": "13/12/11/10秒"
+            }
+          ]
+        },
+        {
+          "title": "三技｜振翼高飛",
+          "rows": [
+            {
+              "label": "冷卻時間",
+              "before": "18/16/14/12秒",
+              "after": "22/19/16/13秒"
+            }
+          ]
+        }
+      ],
+      "siteImpact": "二技堆層機會與三技撤退頻率下降；公告未直接更改每次取得的層數。"
+    },
+    {
+      "id": "sylas",
+      "name": "賽勒斯",
+      "groups": [
+        {
+          "title": "一技｜鍊斬",
+          "rows": [
+            {
+              "label": "對士兵爆炸傷害",
+              "before": "30%",
+              "after": "35%"
+            }
+          ]
+        },
+        {
+          "title": "二技｜弒君之道",
+          "rows": [
+            {
+              "label": "額外生命治療係數",
+              "before": "5%",
+              "after": "6.5%"
+            }
+          ]
+        }
+      ],
+      "siteImpact": "清兵與額外生命續戰收益提高，可支持半肉法鬥配置；仍依可偷大絕、控制與重創決定容錯。"
+    }
+  ],
+  "items": [
+    {
+      "id": "wr73-9078",
+      "name": "不朽盾弓",
+      "rows": [
+        {
+          "label": "命脈護盾（近戰）",
+          "before": "350–650",
+          "after": "380–700"
+        },
+        {
+          "label": "命脈護盾（遠程）",
+          "before": "300–550",
+          "after": "320–550"
+        }
+      ],
+      "siteImpact": "近戰暴擊路線與遠程前期保命改善；不與同類命脈裝備重複預設。"
+    },
+    {
+      "id": "wr73-9472",
+      "name": "狂戰士護脛",
+      "rows": [
+        {
+          "label": "攻速",
+          "before": "35%",
+          "after": "30%"
+        },
+        {
+          "label": "護佑之鋒｜命中治療",
+          "before": "10",
+          "after": "5"
+        }
+      ],
+      "siteImpact": "攻速與普攻續航降低；保留於依賴普攻者，防守鞋視對手傷害選擇。"
+    },
+    {
+      "id": "wr73-9474",
+      "name": "槍銅護脛",
+      "rows": [
+        {
+          "label": "攻速",
+          "before": "50%",
+          "after": "45%"
+        },
+        {
+          "label": "護佑之鋒｜命中治療",
+          "before": "12",
+          "after": "5"
+        }
+      ],
+      "siteImpact": "升級的攻速仍較高，命中治療不再比二級鞋高。"
+    },
+    {
+      "id": "wr73-9393",
+      "name": "熾灼魔器",
+      "rows": [
+        {
+          "label": "魔器｜攻速增益",
+          "before": "30%",
+          "after": "25%"
+        }
+      ],
+      "siteImpact": "普攻型隊友仍可受益；不為純技能隊伍固定首出。"
+    },
+    {
+      "id": "wr73-9408",
+      "name": "和諧回音",
+      "rows": [
+        {
+          "label": "魔攻",
+          "before": "40",
+          "after": "25"
+        }
+      ],
+      "siteImpact": "直接魔攻降低；鏈接治療護盾功能仍是選擇依據。"
+    },
+    {
+      "id": "wr73-9070",
+      "name": "鬼索的狂暴之刃",
+      "rows": [
+        {
+          "label": "攻速",
+          "before": "30%",
+          "after": "25%"
+        }
+      ],
+      "siteImpact": "減少基礎攻速，不代表重複命中特效機制移除。"
+    }
+  ],
+  "runes": [
+    {
+      "id": "absolute-focus",
+      "name": "絕對專注",
+      "title": "絕對專注",
+      "rows": [
+        {
+          "label": "生命門檻",
+          "before": "65%",
+          "after": "70%"
+        },
+        {
+          "label": "物攻（隨等級）",
+          "before": "2–20",
+          "after": "2–18"
+        },
+        {
+          "label": "魔攻（隨等級）",
+          "before": "4–40",
+          "after": "3.3–30"
+        }
+      ]
+    }
+  ],
+  "spells": [],
+  "standardAramBalance": [
+    {
+      "id": "sylas",
+      "name": "賽勒斯",
+      "rows": [
+        {
+          "label": "承受傷害",
+          "before": "90%",
+          "after": "80%"
+        }
+      ]
+    }
+  ],
+  "aaa": {
+    "seasonalBuffs": [
+      {
+        "id": "bard",
+        "name": "巴德",
+        "rows": [
+          {
+            "label": "攻擊距離",
+            "before": "原距離",
+            "after": "增加100"
+          },
+          {
+            "label": "米普充能",
+            "before": "原機制",
+            "after": "每次普攻減少充能冷卻2秒"
+          },
+          {
+            "label": "攻速增幅",
+            "before": "限制取得",
+            "after": "解除取得限制"
+          }
+        ]
+      },
+      {
+        "id": "irelia",
+        "name": "伊瑞莉雅",
+        "rows": [
+          {
+            "label": "被動",
+            "before": "原機制",
+            "after": "可以造成暴擊"
+          },
+          {
+            "label": "一技",
+            "before": "原係數與傷害類型",
+            "after": "新增60%魔攻係數，改為適性傷害"
+          }
+        ]
+      }
+    ],
+    "champions": [
+      {
+        "id": "akali",
+        "name": "阿卡莉",
+        "rows": [
+          {
+            "label": "承受傷害",
+            "before": "70%",
+            "after": "80%"
+          },
+          {
+            "label": "技能冷卻時間",
+            "before": "100%",
+            "after": "90%"
+          }
+        ],
+        "alsoStandardAram": false
+      },
+      {
+        "id": "blitzcrank",
+        "name": "布里茨",
+        "rows": [
+          {
+            "label": "造成傷害",
+            "before": "100%",
+            "after": "110%"
+          },
+          {
+            "label": "承受傷害",
+            "before": "95%",
+            "after": "90%"
+          }
+        ],
+        "alsoStandardAram": false
+      },
+      {
+        "id": "mordekaiser",
+        "name": "魔鬥凱薩",
+        "rows": [
+          {
+            "label": "承受傷害",
+            "before": "90%",
+            "after": "100%"
+          }
+        ],
+        "alsoStandardAram": false
+      },
+      {
+        "id": "yasuo",
+        "name": "犽宿",
+        "rows": [
+          {
+            "label": "造成傷害",
+            "before": "85%",
+            "after": "80%"
+          }
+        ],
+        "alsoStandardAram": false
+      },
+      {
+        "id": "miss-fortune",
+        "name": "好運姐",
+        "rows": [
+          {
+            "label": "造成傷害",
+            "before": "100%",
+            "after": "105%"
+          },
+          {
+            "label": "承受傷害",
+            "before": "100%",
+            "after": "95%"
+          }
+        ],
+        "alsoStandardAram": false
+      },
+      {
+        "id": "sett",
+        "name": "賽特",
+        "rows": [
+          {
+            "label": "承受傷害",
+            "before": "95%",
+            "after": "100%"
+          }
+        ],
+        "alsoStandardAram": false
+      },
+      {
+        "id": "master-yi",
+        "name": "易大師",
+        "rows": [
+          {
+            "label": "承受傷害",
+            "before": "105%",
+            "after": "100%"
+          }
+        ],
+        "alsoStandardAram": false
+      },
+      {
+        "id": "singed",
+        "name": "辛吉德",
+        "rows": [
+          {
+            "label": "承受傷害",
+            "before": "105%",
+            "after": "100%"
+          }
+        ],
+        "alsoStandardAram": false
+      },
+      {
+        "id": "ezreal",
+        "name": "伊澤瑞爾",
+        "rows": [
+          {
+            "label": "造成傷害",
+            "before": "100%",
+            "after": "105%"
+          },
+          {
+            "label": "承受傷害",
+            "before": "100%",
+            "after": "95%"
+          }
+        ],
+        "alsoStandardAram": false
+      },
+      {
+        "id": "kogmaw",
+        "name": "寇格魔",
+        "rows": [
+          {
+            "label": "攻速係數",
+            "before": "100%",
+            "after": "90%"
+          }
+        ],
+        "alsoStandardAram": false
+      },
+      {
+        "id": "sylas",
+        "name": "賽勒斯",
+        "rows": [
+          {
+            "label": "承受傷害",
+            "before": "90%",
+            "after": "80%"
+          }
+        ],
+        "alsoStandardAram": true
+      },
+      {
+        "id": "vi",
+        "name": "菲艾",
+        "rows": [
+          {
+            "label": "承受傷害",
+            "before": "90%",
+            "after": "80%"
+          }
+        ],
+        "alsoStandardAram": false
+      },
+      {
+        "id": "nasus",
+        "name": "納瑟斯",
+        "rows": [
+          {
+            "label": "一技冷卻時間",
+            "before": "7/6/5/4秒",
+            "after": "4.5/4/3.5/3秒"
+          }
+        ],
+        "alsoStandardAram": false
+      }
+    ],
+    "items": [
+      {
+        "id": "wr73-9159",
+        "name": "低語之環",
+        "rows": [
+          {
+            "label": "最大魔力轉治療與護盾比例",
+            "before": "0.25%",
+            "after": "0.18%"
+          }
+        ],
+        "siteImpact": "僅符文大亂鬥；標準模式資料不覆蓋。"
+      },
+      {
+        "id": "wr73-9159-evolved",
+        "name": "歌謠之冠",
+        "rows": [
+          {
+            "label": "最大魔力轉治療與護盾比例",
+            "before": "0.25%",
+            "after": "0.18%"
+          }
+        ],
+        "siteImpact": "僅符文大亂鬥。"
+      },
+      {
+        "id": "edge-of-durand",
+        "name": "杜蘭德之鋒",
+        "rows": [
+          {
+            "label": "物攻",
+            "before": "25",
+            "after": "40"
+          }
+        ],
+        "siteImpact": "僅符文大亂鬥。"
+      },
+      {
+        "id": "wr73-9311",
+        "name": "好戰者鎧甲",
+        "rows": [
+          {
+            "label": "最大生命",
+            "before": "900",
+            "after": "1200"
+          },
+          {
+            "label": "好戰之心冷卻",
+            "before": "15秒",
+            "after": "10秒"
+          }
+        ],
+        "siteImpact": "僅符文大亂鬥，不覆蓋標準道具的700生命與其觸發條件。"
+      },
+      {
+        "id": "atmas-reckoning",
+        "name": "終末戰戟",
+        "rows": [
+          {
+            "label": "每100生命暴擊率",
+            "before": "1%",
+            "after": "1.5%"
+          },
+          {
+            "label": "暴擊率加成上限",
+            "before": "30%",
+            "after": "45%"
+          }
+        ],
+        "siteImpact": "僅符文大亂鬥。"
+      },
+      {
+        "id": "original-heartsteel",
+        "name": "原版雄心之鋼",
+        "rows": [
+          {
+            "label": "衝刺傷害",
+            "before": "140 + 3.5%最大生命",
+            "after": "140 + 5%最大生命"
+          }
+        ],
+        "siteImpact": "僅符文大亂鬥。"
+      },
+      {
+        "id": "ethereal-weapon",
+        "name": "幻影武器",
+        "rows": [
+          {
+            "label": "停用距離",
+            "before": "15",
+            "after": "25"
+          }
+        ],
+        "siteImpact": "官方置於符文大亂鬥道具調整段落；保留公告分類，不推定其他模式生效。"
+      }
+    ],
+    "augments": [],
+    "qualityOfLife": [],
+    "bugfixes": [],
+    "easterEggs": [
+      "神祕復活節彩蛋限時登場，從商店購買特殊道具觸發。",
+      "靈風利刃彩蛋官方仍標示日後開放；觸發時首次卡牌選擇多一次重抽，尚不標成已上線。"
+    ]
+  },
+  "note": "一般英雄、道具與符文差異同步評估各適用模式；AAA專屬修改不套用一般ARAM。賽勒斯承受傷害80%是本篇唯一明示同時適用一般ARAM的模式倍率改動。未列項目沿用有來源的舊資料，不代表本輪已重新實測完整數值。"
+}

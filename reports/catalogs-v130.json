@@ -1,0 +1,3401 @@
+{
+  "patch": "7.3g",
+  "date": "2026-11-30",
+  "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3g/",
+  "currentItems": 177,
+  "legacyItems": 169,
+  "runes": 54,
+  "spells": 9,
+  "changedItemIds": [
+    "wr73-9078",
+    "wr73-9472",
+    "wr73-9474",
+    "wr73-9393",
+    "wr73-9408",
+    "wr73-9070"
+  ],
+  "changedRuneIds": [
+    "absolute-focus"
+  ],
+  "aaaScopedOverrides": [
+    "wr73-9159",
+    "wr73-9159-evolved",
+    "wr73-9311"
+  ],
+  "records": [
+    {
+      "catalog": "items.json",
+      "id": "basic-sapphire",
+      "name": "藍水晶",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": [
+        "legacy-icon-not-preserved"
+      ]
+    },
+    {
+      "catalog": "items.json",
+      "id": "basic-long-sword",
+      "name": "長劍",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "basic-iron-whip",
+      "name": "鐵刺鞭",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": [
+        "legacy-icon-not-preserved"
+      ]
+    },
+    {
+      "catalog": "items.json",
+      "id": "basic-dagger",
+      "name": "短劍",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "basic-ruby",
+      "name": "紅水晶",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "basic-amp-tome",
+      "name": "增幅典籍",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "basic-mana-ring",
+      "name": "魔力戒指",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": [
+        "legacy-icon-not-preserved"
+      ]
+    },
+    {
+      "catalog": "items.json",
+      "id": "basic-cloth-armor",
+      "name": "布甲",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "basic-null-cloak",
+      "name": "抗魔斗篷",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "basic-glowing-spark",
+      "name": "光輝火花",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": [
+        "legacy-icon-not-preserved"
+      ]
+    },
+    {
+      "catalog": "items.json",
+      "id": "support-spectral-sickle",
+      "name": "幽魂鐮刀",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": [
+        "legacy-icon-not-preserved"
+      ]
+    },
+    {
+      "catalog": "items.json",
+      "id": "support-relic-shield",
+      "name": "聖物之盾",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": [
+        "legacy-icon-not-preserved"
+      ]
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-01",
+      "name": "閃耀劍",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-02",
+      "name": "吸血鬼權杖",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-03",
+      "name": "狂熱雙刀",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-04",
+      "name": "科奇碎片",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-05",
+      "name": "正午箭筒",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-06",
+      "name": "納什之爪",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": [
+        "legacy-icon-not-preserved"
+      ]
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-07",
+      "name": "殘暴之力",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-08",
+      "name": "反曲弓",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-09",
+      "name": "暴風之劍",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-10",
+      "name": "靈巧披風",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": [
+        "legacy-icon-not-preserved"
+      ]
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-11",
+      "name": "最後耳語",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-12",
+      "name": "死刑宣告",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-13",
+      "name": "淨蝕之槌",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-14",
+      "name": "刺針劍",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": [
+        "legacy-icon-not-preserved"
+      ]
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-15",
+      "name": "吸魔劍",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-16",
+      "name": "考菲爾德的戰槌",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-17",
+      "name": "燃燒寶石",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-18",
+      "name": "約瑞姆之拳",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-19",
+      "name": "蒼翠屏障",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-20",
+      "name": "命定灰燼",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-21",
+      "name": "靈魂竊取者",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-22",
+      "name": "蒼穹神火",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-23",
+      "name": "失落之章",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-24",
+      "name": "惡魔法典",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-25",
+      "name": "爆裂魔杖",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-26",
+      "name": "巨型魔棒",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-27",
+      "name": "幽魂面具",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-28",
+      "name": "催化魔方",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-29",
+      "name": "遺忘寶珠",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-30",
+      "name": "虛空紫晶",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-31",
+      "name": "海克斯科技發電機",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-32",
+      "name": "禁忌之像",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-33",
+      "name": "巴米灰燼",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-34",
+      "name": "亡靈斗篷",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-35",
+      "name": "巨人腰帶",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-36",
+      "name": "守望者鎧甲",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-37",
+      "name": "鎖子甲",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-38",
+      "name": "刺藤胸甲",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-39",
+      "name": "飛翼月甲",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-40",
+      "name": "負極斗篷",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-41",
+      "name": "冰川護甲",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-42",
+      "name": "波濤鱗甲",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": [
+        "legacy-icon-not-preserved"
+      ]
+    },
+    {
+      "catalog": "items.json",
+      "id": "boots-of-speed",
+      "name": "速度之靴",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "gluttonous-greaves",
+      "name": "貪婪護脛",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "berserkers-greaves",
+      "name": "狂戰士護脛",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "mercurys-treads",
+      "name": "水星之靴",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "plated-steelcaps",
+      "name": "鍍板鋼蓋",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "ionian-boots",
+      "name": "愛歐尼亞之靴",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "mana-boots",
+      "name": "魔力之靴",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "burst-boots",
+      "name": "爆發之靴",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "immortal-boots",
+      "name": "不朽之靴",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "gunsteel-greaves",
+      "name": "槍鋼護脛",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "chain-army-boots",
+      "name": "鎖鏈軍靴",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "armored-warboots",
+      "name": "裝甲戰靴",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "blood-mage-boots",
+      "name": "血色法靴",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "sorcerers-shoes",
+      "name": "魔法使之鞋",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "armorbreaker-boots",
+      "name": "碎甲者之靴",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-quicksilver-sash",
+      "name": "水銀飾帶",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-seekers-armguard",
+      "name": "探索者護腕",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-01",
+      "name": "步履破壞者",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-02",
+      "name": "飲血戰錘",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-03",
+      "name": "狂風之力",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-04",
+      "name": "水星彎刀",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-05",
+      "name": "多明尼克的問候",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-43",
+      "name": "實驗型海克斯板甲",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-06",
+      "name": "狂霸血甲",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-07",
+      "name": "鬼索的狂暴之刃",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-08",
+      "name": "海妖殺手",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-09",
+      "name": "納什之牙",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-10",
+      "name": "守護天使",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-11",
+      "name": "嗜血者",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-12",
+      "name": "殞落王者之劍",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-13",
+      "name": "芮蘭颶風箭",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-14",
+      "name": "妖夢鬼刀",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-15",
+      "name": "暮色黑刃",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-16",
+      "name": "史特拉克手套",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-17",
+      "name": "無盡之刃",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-18",
+      "name": "致死宣告",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-19",
+      "name": "魔劍正宗",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-21",
+      "name": "三相之力",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-22",
+      "name": "魔提斯深淵",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-23",
+      "name": "磁性雷射槍",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-24",
+      "name": "幻影之舞",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-25",
+      "name": "智慧末刃",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-26",
+      "name": "奪魄之鐮",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-27",
+      "name": "席利妲咒怨",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-28",
+      "name": "那歐疾刃",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-29",
+      "name": "夜色緣界",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-30",
+      "name": "聖裂之杖",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-31",
+      "name": "巨蛇鋒牙",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-32",
+      "name": "蒐集者",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-33",
+      "name": "生化龐克鏈鋸之劍",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-34",
+      "name": "精進之矛",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-35",
+      "name": "臨界點",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-36",
+      "name": "星蝕",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-37",
+      "name": "突破天際",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-38",
+      "name": "黑色切割者",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-39",
+      "name": "移魂奪舍",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": [
+        "legacy-icon-not-preserved"
+      ]
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-40",
+      "name": "泰坦九頭蛇",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-41",
+      "name": "破船戰斧",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-42",
+      "name": "死亡之舞",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "magic-high-01",
+      "name": "海克斯科技火箭腰帶",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "magic-high-02",
+      "name": "中婭沙漏",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "magic-high-03",
+      "name": "贖罪神石",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "magic-high-04",
+      "name": "暮夜與黎明",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "magic-high-05",
+      "name": "女妖面紗",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "magic-high-06",
+      "name": "死靈之花",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "magic-high-07",
+      "name": "血書詛咒",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "magic-high-08",
+      "name": "虛空之杖",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "magic-high-09",
+      "name": "雷霆風暴",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "magic-high-10",
+      "name": "黑焰火炬",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "magic-high-11",
+      "name": "鬼索的狂暴之刃",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "magic-high-12",
+      "name": "盧登回音",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "magic-high-13",
+      "name": "黑魔禁書",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "magic-high-14",
+      "name": "死亡之帽",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "magic-high-15",
+      "name": "瑞萊的冰晶節杖",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "magic-high-16",
+      "name": "黎安卓的折磨",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "magic-high-17",
+      "name": "時光之杖",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "magic-high-18",
+      "name": "巫妖之禍",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "magic-high-19",
+      "name": "大天使之杖",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "magic-high-20",
+      "name": "納什之牙",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "magic-high-21",
+      "name": "無限寶珠",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "magic-high-22",
+      "name": "星河馳騁",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "magic-high-23",
+      "name": "峽谷製造者",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "magic-high-24",
+      "name": "水仙三叉戟",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "magic-high-25",
+      "name": "視界專注",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "magic-high-26",
+      "name": "惡意",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "defense-high-01",
+      "name": "石像鬼磐核",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "defense-high-02",
+      "name": "深淵面具",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "defense-high-03",
+      "name": "無盡絕望",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "defense-high-04",
+      "name": "虛偽光彩",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "defense-high-05",
+      "name": "騎士誓願",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "defense-high-06",
+      "name": "日炎聖盾",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "defense-high-07",
+      "name": "蘭頓之兆",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "defense-high-08",
+      "name": "荊棘之甲",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "defense-high-09",
+      "name": "好戰者鎧甲",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "defense-high-10",
+      "name": "死者肩甲",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "defense-high-11",
+      "name": "寒冰霸拳",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "defense-high-12",
+      "name": "冬之降臨",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "defense-high-13",
+      "name": "冰霜之心",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "defense-high-14",
+      "name": "自然之力",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "defense-high-15",
+      "name": "黎明法衣",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "defense-high-16",
+      "name": "雅瑪蘭守護像",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "defense-high-17",
+      "name": "午時斗篷",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "defense-high-18",
+      "name": "熾灼之冠",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "defense-high-19",
+      "name": "雄心之鋼",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "defense-high-20",
+      "name": "錫柯的聚合之力",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "defense-high-21",
+      "name": "凱尼克欺瞞者",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "defense-high-22",
+      "name": "約德爾陷阱",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "defense-high-23",
+      "name": "聖光美德",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "support-high-01",
+      "name": "米凱的祝福",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "support-high-02",
+      "name": "日輪的加冕",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "support-high-03",
+      "name": "蘇瑞亞的戰歌",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "support-high-04",
+      "name": "熾灼魔器",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "support-high-05",
+      "name": "和諧回音",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "support-high-06",
+      "name": "流水之杖",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items.json",
+      "id": "support-high-07",
+      "name": "帝王命令",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8894",
+      "name": "女神之淚",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8895",
+      "name": "短劍",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8896",
+      "name": "長劍",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8897",
+      "name": "格鬥手套",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8898",
+      "name": "十字鎬",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8900",
+      "name": "閃耀劍",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8902",
+      "name": "死刑宣告",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8904",
+      "name": "淨蝕之槌",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8906",
+      "name": "爐縛之斧",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8908",
+      "name": "吸血鬼權杖",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8910",
+      "name": "最後耳語",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8912",
+      "name": "吸魔劍",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8914",
+      "name": "考菲爾德的戰槌",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8916",
+      "name": "水銀飾帶",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8918",
+      "name": "步履破壞者",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8920",
+      "name": "飲血戰錘",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8922",
+      "name": "水星彎刀",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8924",
+      "name": "生化龐克鏈鋸之劍",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8926",
+      "name": "魔劍正宗",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8930",
+      "name": "星蝕",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8932",
+      "name": "突破天際",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8934",
+      "name": "實驗型海克斯板甲",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8936",
+      "name": "魔提斯深淵",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8938",
+      "name": "黑色切割者",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8940",
+      "name": "泰坦九頭蛇",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8942",
+      "name": "殞落王者之劍",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8945",
+      "name": "席利妲咒怨",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8947",
+      "name": "精進之矛",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8949",
+      "name": "破船戰斧",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8952",
+      "name": "狂霸血甲",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8954",
+      "name": "守護天使",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8956",
+      "name": "嗜血者",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8958",
+      "name": "史特拉克手套",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8961",
+      "name": "死亡之舞",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8963",
+      "name": "三相之力",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8966",
+      "name": "聖裂之杖",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8978",
+      "name": "殘暴之力",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8988",
+      "name": "巨蛇鋒牙",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8995",
+      "name": "妖夢鬼刀",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8997",
+      "name": "暮色黑刃",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9002",
+      "name": "夜色緣界",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9004",
+      "name": "蒐集者",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9022",
+      "name": "科奇碎片",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9026",
+      "name": "反曲弓",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9036",
+      "name": "正午箭筒",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9038",
+      "name": "狂熱雙刀",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9040",
+      "name": "暴風大劍",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9044",
+      "name": "狂風之力",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9048",
+      "name": "獵魔弩箭",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9050",
+      "name": "衝擊火炮",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9052",
+      "name": "芮蘭颶風箭",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9054",
+      "name": "幻影之舞",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9056",
+      "name": "那歐疾刃",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9058",
+      "name": "智慧末刃",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9060",
+      "name": "海克斯光學C44",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9062",
+      "name": "海妖殺手",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9064",
+      "name": "納什之牙",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9068",
+      "name": "史提克彈簧刀",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9070",
+      "name": "鬼索的狂暴之刃",
+      "status": "structure-checked",
+      "numericStatus": "official-delta-applied",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9072",
+      "name": "致死宣告",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9076",
+      "name": "奪魄之鐮",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9078",
+      "name": "不朽盾弓",
+      "status": "structure-checked",
+      "numericStatus": "official-delta-applied",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9082",
+      "name": "臨界點",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9085",
+      "name": "狂暴利刃",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9087",
+      "name": "雲陶狂箭",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9096",
+      "name": "多明尼克的問候",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9101",
+      "name": "無盡之刃",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9104",
+      "name": "天啟戒指",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9108",
+      "name": "紅水晶",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9110",
+      "name": "增幅典籍",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9112",
+      "name": "禁忌之像",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9114",
+      "name": "爆裂魔杖",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9118",
+      "name": "班德爾玻璃之鏡",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9120",
+      "name": "命定灰燼",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9122",
+      "name": "惡魔法典",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9124",
+      "name": "遺忘寶珠",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9126",
+      "name": "蒼穹神火",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9128",
+      "name": "虛空紫晶",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9130",
+      "name": "燃燒寶石",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9132",
+      "name": "催化魔方",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9134",
+      "name": "海克斯科技發電機",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9136",
+      "name": "失落之章",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9138",
+      "name": "幽魂面具",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9140",
+      "name": "巨型魔棒",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9142",
+      "name": "蒼翠屏障",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9144",
+      "name": "靈魂竊取者",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9147",
+      "name": "探索者護腕",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9149",
+      "name": "贖罪神石",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9155",
+      "name": "海克斯科技火箭腰帶",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9157",
+      "name": "中婭沙漏",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9159",
+      "name": "低語之環",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9163",
+      "name": "帝王命令",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9165",
+      "name": "水仙三叉戟",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9168",
+      "name": "黑魔禁書",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9170",
+      "name": "瑞萊的冰晶節杖",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9172",
+      "name": "時光之杖",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9175",
+      "name": "視界專注",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9177",
+      "name": "惡意",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9179",
+      "name": "雷霆風暴",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9182",
+      "name": "黑焰火炬",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9185",
+      "name": "盧登回音",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9187",
+      "name": "巫妖之禍",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9189",
+      "name": "血書詛咒",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9196",
+      "name": "女妖面紗",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9198",
+      "name": "死墓之花",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9200",
+      "name": "虛空之杖",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9204",
+      "name": "黎安卓的折磨",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9206",
+      "name": "大天使之杖",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9210",
+      "name": "星河馳騁",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9212",
+      "name": "暮夜與黎明",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9215",
+      "name": "無限寶珠",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9217",
+      "name": "峽谷製造者",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9219",
+      "name": "死亡之帽",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9225",
+      "name": "布甲",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9227",
+      "name": "抗魔斗篷",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9231",
+      "name": "鎖子甲",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9233",
+      "name": "飛翼月甲",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9235",
+      "name": "負極斗篷",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9239",
+      "name": "巨人腰帶",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9241",
+      "name": "刺藤胸甲",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9243",
+      "name": "冰川護甲",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9245",
+      "name": "守望者鎧甲",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9249",
+      "name": "亡靈斗篷",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9251",
+      "name": "巴米灰燼",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9253",
+      "name": "約瑞姆之拳",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9261",
+      "name": "日輪的加冕",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9264",
+      "name": "石像鬼磐核",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9268",
+      "name": "深淵面具",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9270",
+      "name": "錫柯的聚合之力",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9275",
+      "name": "約德爾陷阱",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9278",
+      "name": "騎士誓願",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9280",
+      "name": "冰霜之心",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9282",
+      "name": "午時斗篷",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9284",
+      "name": "冬之降臨",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9288",
+      "name": "聖光美德",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9291",
+      "name": "荊棘之甲",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9293",
+      "name": "黎明法衣",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9296",
+      "name": "虛偽光彩",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9299",
+      "name": "蘭頓之兆",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9301",
+      "name": "死者肩甲",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9304",
+      "name": "自然之力",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9306",
+      "name": "雄心之鋼",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9309",
+      "name": "凱尼克欺瞞者",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9311",
+      "name": "好戰者鎧甲",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9313",
+      "name": "日炎聖盾",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9317",
+      "name": "無盡絕望",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9319",
+      "name": "寒冰霸拳",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9331",
+      "name": "雅瑪蘭守護像",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9335",
+      "name": "幽魂之鐮",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9340",
+      "name": "遺跡之盾",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9378",
+      "name": "米凱的祝福",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9380",
+      "name": "蘇瑞亞的戰歌",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9385",
+      "name": "希利亞的迴響",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9393",
+      "name": "熾灼魔器",
+      "status": "structure-checked",
+      "numericStatus": "official-delta-applied",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9395",
+      "name": "流水之杖",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9408",
+      "name": "和諧回音",
+      "status": "structure-checked",
+      "numericStatus": "official-delta-applied",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9461",
+      "name": "速度之靴",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9463",
+      "name": "貪婪護脛",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9465",
+      "name": "不朽之靴",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9467",
+      "name": "愛歐尼亞之靴",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9469",
+      "name": "血色法靴",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9472",
+      "name": "狂戰士護脛",
+      "status": "structure-checked",
+      "numericStatus": "official-delta-applied",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9474",
+      "name": "槍銅護脛",
+      "status": "structure-checked",
+      "numericStatus": "official-delta-applied",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9476",
+      "name": "水星之靴",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9478",
+      "name": "鎖鏈軍靴",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9480",
+      "name": "鍍板鋼蓋",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9482",
+      "name": "裝甲戰靴",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9484",
+      "name": "魔力之靴",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9486",
+      "name": "魔法使之鞋",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9488",
+      "name": "爆發之靴",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9490",
+      "name": "碎甲者之靴",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-8926-evolved",
+      "name": "終極魔劍",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9159-evolved",
+      "name": "歌謠之冠",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9206-evolved",
+      "name": "熾天使的擁抱",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9284-evolved",
+      "name": "芬布爾之冬",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9335-evolved",
+      "name": "黯霧之鐮",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "items-7.3.json",
+      "id": "wr73-9340-evolved",
+      "name": "群山堡壘",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "electrocute",
+      "name": "死亡電刑",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "dark-harvest",
+      "name": "黑暗收割",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "first-strike",
+      "name": "遇強則強",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "lethal-tempo",
+      "name": "致命節奏",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "fleet-footwork",
+      "name": "瞬疾步法",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "conqueror",
+      "name": "征服者",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "grasp",
+      "name": "不死之握",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "guardian",
+      "name": "守護者",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "aery",
+      "name": "艾莉",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "arcane-comet",
+      "name": "奧術彗星",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "phase-rush",
+      "name": "相位衝擊",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "empowerment",
+      "name": "先發制人",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "glacial-augment",
+      "name": "冰霜霸主",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "cheap-shot",
+      "name": "凌虐",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "sudden-impact",
+      "name": "即刻衝擊",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "empowered-attack",
+      "name": "強化普攻",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "chain-assault",
+      "name": "鎖鏈突擊",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "tyrant",
+      "name": "暴君",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "arrogance",
+      "name": "傲慢",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "eyeball-collector",
+      "name": "眼球收集器",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "ingenious-hunter",
+      "name": "狡詐獵人",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "relentless-hunter",
+      "name": "殘虐獵人",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "zombie-ward",
+      "name": "殭屍守衛",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "brutal",
+      "name": "兇蠻",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "triumph",
+      "name": "凱旋",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "battle-fervor",
+      "name": "熱忱戰鬥",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "last-stand",
+      "name": "背水一戰",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "cut-down",
+      "name": "斷切",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "coup-de-grace",
+      "name": "致命一擊",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "legend-alacrity",
+      "name": "傳奇：敏捷",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "legend-tenacity",
+      "name": "傳奇：韌性",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "legend-bloodline",
+      "name": "傳奇：血脈",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "legend-haste",
+      "name": "傳奇：疾速",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "demolish",
+      "name": "爆破",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "font-of-life",
+      "name": "生命之泉",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "courage-of-colossus",
+      "name": "巨像勇氣",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "steadfast-bulwark",
+      "name": "堅定壁壘",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "second-wind",
+      "name": "回春",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "nullifying-orb",
+      "name": "除魔晶球",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "bone-plating",
+      "name": "骨甲",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "overgrowth",
+      "name": "過度生長",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "revitalize",
+      "name": "甦醒",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "perseverance",
+      "name": "堅毅",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "axiom-arcanist",
+      "name": "公理奧術大師",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "manaflow-band",
+      "name": "附魔之帶",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "botanist",
+      "name": "植物學家",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "hextech-flashtraption",
+      "name": "海克斯閃現",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "transcendence",
+      "name": "卓越",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "celerity",
+      "name": "迅捷",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "absolute-focus",
+      "name": "絕對專注",
+      "status": "structure-checked",
+      "numericStatus": "official-delta-applied",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "scorch",
+      "name": "燒灼",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "nimbus-cloak",
+      "name": "光輝披風",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "gathering-storm",
+      "name": "天寒地凍",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "runes.json",
+      "id": "ixthal-seedjar",
+      "name": "伊克斯塔爾種子罐",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "spells.json",
+      "id": "ghost",
+      "name": "鬼步",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "spells.json",
+      "id": "heal",
+      "name": "治療",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "spells.json",
+      "id": "barrier",
+      "name": "光盾",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "spells.json",
+      "id": "exhaust",
+      "name": "虛弱",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "spells.json",
+      "id": "cleanse",
+      "name": "淨化",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "spells.json",
+      "id": "flash",
+      "name": "閃現",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "spells.json",
+      "id": "ignite",
+      "name": "點燃",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "spells.json",
+      "id": "smite",
+      "name": "重擊",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    },
+    {
+      "catalog": "spells.json",
+      "id": "teleport",
+      "name": "傳送",
+      "status": "structure-checked",
+      "numericStatus": "retained-source-values",
+      "issues": []
+    }
+  ],
+  "issues": [
+    {
+      "catalog": "items.json",
+      "id": "basic-sapphire",
+      "issues": [
+        "legacy-icon-not-preserved"
+      ]
+    },
+    {
+      "catalog": "items.json",
+      "id": "basic-iron-whip",
+      "issues": [
+        "legacy-icon-not-preserved"
+      ]
+    },
+    {
+      "catalog": "items.json",
+      "id": "basic-mana-ring",
+      "issues": [
+        "legacy-icon-not-preserved"
+      ]
+    },
+    {
+      "catalog": "items.json",
+      "id": "basic-glowing-spark",
+      "issues": [
+        "legacy-icon-not-preserved"
+      ]
+    },
+    {
+      "catalog": "items.json",
+      "id": "support-spectral-sickle",
+      "issues": [
+        "legacy-icon-not-preserved"
+      ]
+    },
+    {
+      "catalog": "items.json",
+      "id": "support-relic-shield",
+      "issues": [
+        "legacy-icon-not-preserved"
+      ]
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-06",
+      "issues": [
+        "legacy-icon-not-preserved"
+      ]
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-10",
+      "issues": [
+        "legacy-icon-not-preserved"
+      ]
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-14",
+      "issues": [
+        "legacy-icon-not-preserved"
+      ]
+    },
+    {
+      "catalog": "items.json",
+      "id": "intermediate-42",
+      "issues": [
+        "legacy-icon-not-preserved"
+      ]
+    },
+    {
+      "catalog": "items.json",
+      "id": "physical-high-39",
+      "issues": [
+        "legacy-icon-not-preserved"
+      ]
+    }
+  ],
+  "scope": "逐筆結構、ID、資產、合成引用核對及7.3g差異套用；未把未改數值標為新版實測。"
+}

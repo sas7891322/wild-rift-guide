@@ -1486,11 +1486,11 @@
       "order": 3,
       "icon": "../assets/images/items/official-v108/wr73-9472.webp",
       "stats": [
-        "+35% 攻擊速度",
+        "+30% 攻擊速度",
         "+45 跑速"
       ],
       "passives": [
-        "護佑之鋒：普攻命中時，回復10生命。"
+        "護佑之鋒：普攻命中時回復 5 生命。"
       ],
       "buildFrom": [
         "boots-of-speed",
@@ -1503,7 +1503,25 @@
       "categories": [
         "鞋子"
       ],
-      "price": 1200
+      "price": 1200,
+      "currentCatalogId": "wr73-9472",
+      "dataVersion": "7.3g",
+      "patch73g": {
+        "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3g/",
+        "rows": [
+          {
+            "label": "攻速",
+            "before": "35%",
+            "after": "30%"
+          },
+          {
+            "label": "護佑之鋒｜命中治療",
+            "before": "10",
+            "after": "5"
+          }
+        ],
+        "note": "攻速與普攻續航降低；保留於依賴普攻者，防守鞋視對手傷害選擇。"
+      }
     },
     {
       "id": "mercurys-treads",
@@ -2068,14 +2086,15 @@
       "categories": [
         "物理"
       ],
-      "price": 3100,
+      "price": 3000,
       "stats": [
-        "+30% 攻擊速度",
-        "+5% 跑速"
+        "+35 物理攻擊",
+        "+25% 攻擊速度",
+        "+30 魔法攻擊"
       ],
       "passives": [
-        "適性：獲得物理攻擊或魔法攻擊（適性）。",
-        "狂怒：普攻提供攻速層數；滿層後週期性額外觸發一次命中效果。"
+        "怒火：普攻命中時造成 30 額外魔法傷害。",
+        "沸騰打擊：普攻賦予 8% 攻速，最多 4 層，共 32%；滿層後每 3 下普攻額外附加一次命中效果。"
       ],
       "icon": "../assets/images/items/official-v107/wr73-9070.webp",
       "buildFrom": [
@@ -2084,7 +2103,20 @@
         "basic-dagger"
       ],
       "upgrades": [],
-      "order": 207
+      "order": 207,
+      "currentCatalogId": "wr73-9070",
+      "dataVersion": "7.3g",
+      "patch73g": {
+        "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3g/",
+        "rows": [
+          {
+            "label": "攻速",
+            "before": "30%",
+            "after": "25%"
+          }
+        ],
+        "note": "減少基礎攻速，不代表重複命中特效機制移除。"
+      }
     },
     {
       "id": "physical-high-08",
@@ -3195,15 +3227,15 @@
       "categories": [
         "魔法"
       ],
-      "price": 3100,
+      "price": 3000,
       "stats": [
-        "+30% 攻擊速度",
-        "+5% 跑速"
+        "+35 物理攻擊",
+        "+25% 攻擊速度",
+        "+30 魔法攻擊"
       ],
       "passives": [
-        "混沌：增加物理攻擊或魔法攻擊（適性）。",
-        "憤怒：普攻造成額外魔法傷害；暴擊率可轉換為額外魔法傷害。",
-        "沸騰打擊：普攻累積攻速，滿層後定期額外附加命中效果。"
+        "怒火：普攻命中時造成 30 額外魔法傷害。",
+        "沸騰打擊：普攻賦予 8% 攻速，最多 4 層，共 32%；滿層後每 3 下普攻額外附加一次命中效果。"
       ],
       "icon": "../assets/images/items/official-v107/wr73-9070.webp",
       "buildFrom": [
@@ -3212,7 +3244,20 @@
         "basic-dagger"
       ],
       "upgrades": [],
-      "order": 11
+      "order": 11,
+      "currentCatalogId": "wr73-9070",
+      "dataVersion": "7.3g",
+      "patch73g": {
+        "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3g/",
+        "rows": [
+          {
+            "label": "攻速",
+            "before": "30%",
+            "after": "25%"
+          }
+        ],
+        "note": "減少基礎攻速，不代表重複命中特效機制移除。"
+      }
     },
     {
       "id": "magic-high-12",
@@ -4317,17 +4362,15 @@
       "categories": [
         "輔助"
       ],
-      "price": 2700,
+      "price": 2400,
       "stats": [
-        "+250 最大生命",
-        "+45 魔法攻擊",
+        "+50 魔法攻擊",
         "+50% 魔力回復",
-        "+10 技能加速",
-        "+5% 治療和護盾量",
-        "+5% 跑速"
+        "+8% 治療和護盾量",
+        "+4% 跑速"
       ],
       "passives": [
-        "魔器：每當治療自己以外的友方英雄或者賦予其護盾時，該友軍將增加 15%－34% 攻速，且普攻可造成 16－22 額外魔法傷害，持續 6 秒。該傷害可暴擊。"
+        "魔器：為自身以外的友方英雄治療或提供護盾時，自身與該友軍增加 25% 攻速，且每次普攻額外造成 25 魔法傷害，持續 6 秒。"
       ],
       "icon": "../assets/images/items/official-v107/wr73-9393.webp",
       "buildFrom": [
@@ -4339,7 +4382,20 @@
       ],
       "upgrades": [],
       "order": 208,
-      "supportOrder": 8
+      "supportOrder": 8,
+      "currentCatalogId": "wr73-9393",
+      "dataVersion": "7.3g",
+      "patch73g": {
+        "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3g/",
+        "rows": [
+          {
+            "label": "魔器｜攻速增益",
+            "before": "30%",
+            "after": "25%"
+          }
+        ],
+        "note": "普攻型隊友仍可受益；不為純技能隊伍固定首出。"
+      }
     },
     {
       "id": "support-high-05",
@@ -4348,17 +4404,15 @@
       "categories": [
         "輔助"
       ],
-      "price": 2800,
+      "price": 2500,
       "stats": [
-        "+100 最大生命",
-        "+50 魔法攻擊",
-        "+300 最大魔力",
+        "+200 最大生命",
+        "+25 魔法攻擊",
         "+50% 魔力回復",
-        "+15 技能加速",
-        "+5% 治療和護盾量"
+        "+20 技能加速"
       ],
       "passives": [
-        "和諧回音：移動和施放技能會累積和音。達 100 層和音時，下一個施放在友軍身上的治療或賦予護盾的技能，將為目標額外回復 100－160 + 15% 魔法攻擊的生命。如果目標的生命低於 30%，治療效果會提升至原來的 130%。"
+        "和諧回音：為隊友治療或提供護盾時，連接至 800 距離單位內最靠近且生命百分比最低的隊友，賦予本次治療量 30% 或本次護盾量 35% 的效果。範圍內沒有其他友方英雄時，將此額外效果賦予原始目標。"
       ],
       "icon": "../assets/images/items/official-v107/wr73-9408.webp",
       "buildFrom": [
@@ -4370,7 +4424,20 @@
       ],
       "upgrades": [],
       "order": 209,
-      "supportOrder": 9
+      "supportOrder": 9,
+      "currentCatalogId": "wr73-9408",
+      "dataVersion": "7.3g",
+      "patch73g": {
+        "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3g/",
+        "rows": [
+          {
+            "label": "魔攻",
+            "before": "40",
+            "after": "25"
+          }
+        ],
+        "note": "直接魔攻降低；鏈接治療護盾功能仍是選擇依據。"
+      }
     },
     {
       "id": "support-high-06",
