@@ -56,7 +56,7 @@
 
   try{
     const [res,augmentRes]=await Promise.all([
-      fetch('assets/data/aram/heroes.json?v=130.0.0',{cache:'no-store'}),
+      fetch('assets/data/aram/heroes.json?v=131.0.0',{cache:'no-store'}),
       fetch('assets/data/aram/augments.json?v=130.0.0',{cache:'no-store'})
     ]);
     if(!res.ok)throw new Error('ARAM data load failed');
@@ -91,7 +91,7 @@
       const summary=isAaa?aaa.summary:hero.summary;
       const kicker=isAaa?`AAA ARAM · ${esc(aaaVersion)} 分類與配置`:`ARAM HERO GUIDE · ${esc(standardVersion)} 資料`;
       const versionBoundary=isAaa
-        ?`符文大亂鬥 ${esc(aaaVersion)} · 2026/11/13複核英雄路線；單卡分級保留原版本。分類、條件式出裝與標準ARAM分開；官方模式倍率另列。未核實的新卡效果不推算。`
+        ?`符文大亂鬥 ${esc(aaaVersion)} · 路線複核 ${esc(aaa.reviewedAt || hero.reviewedAt)}。單卡依各自證據日期列示。分類、條件式出裝與標準ARAM分開；官方模式倍率另列。未核實的新卡效果不推算。`
         :`標準 ARAM ${esc(standardVersion)} · 校正 ${esc(hero.reviewedAt||data.updated)}。本站Tier與出裝為編輯建議；模式倍率保留來源界線，不冒稱官方勝率或逐項實機測試。`;
       const badgeMain=isAaa?(hero.id==='sylas'?'暫定':'條件式'):hero.tier;
       const badgeSub=isAaa?'符文大亂鬥':hero.tierLabel;
@@ -199,7 +199,7 @@
         </div>
       </details>`).join('');
       const aaaRunes=renderRunes(aaa.runeReuse?.runes||hero.runes||[]);
-      return `${window.WRGReview130?.render(aaa.patch73gReview,aaa.patch73gNumbers,'')||''}<section class="aram-detail-section"><h2>7.3f 歷史增幅選用提醒</h2><p>${esc(aaa.patch73fNote||'')}</p></section>${aaa.officialBalanceUpdate?`<section class="aram-detail-section"><h2>最近官方符文大亂鬥調整（依來源版本）</h2>${aaa.officialBalanceUpdate.rows.map(r=>`<p>${esc(r.label)}：${esc(r.before)} → <strong>${esc(r.after)}</strong></p>`).join('')}<p>${esc(aaa.officialBalanceUpdate.note)}</p><a href="${esc(aaa.officialBalanceUpdate.source)}" target="_blank" rel="noopener noreferrer">官方來源</a></section>`:''}<section class="aram-detail-section aaa-overview-section">
+      return `${window.WRGReview130?.render(aaa.patch73gReview,aaa.patch73gNumbers,'')||''}${aaa.patch73fNote ? '<section class="aram-detail-section"><h2>7.3f 歷史增幅選用提醒</h2><p>' + esc(aaa.patch73fNote) + '</p></section>' : ''}${aaa.officialBalanceUpdate?`<section class="aram-detail-section"><h2>最近官方符文大亂鬥調整（依來源版本）</h2>${aaa.officialBalanceUpdate.rows.map(r=>`<p>${esc(r.label)}：${esc(r.before)} → <strong>${esc(r.after)}</strong></p>`).join('')}<p>${esc(aaa.officialBalanceUpdate.note)}</p><a href="${esc(aaa.officialBalanceUpdate.source)}" target="_blank" rel="noopener noreferrer">官方來源</a></section>`:''}<section class="aram-detail-section aaa-overview-section">
         <details class="aaa-shared-disclosure">
           <summary>
             <div class="aram-detail-section-head"><div><span>AAA ARAM</span><h2>哪些資料可以共用？</h2></div><small>標準 ARAM 為基底</small></div>
@@ -411,6 +411,6 @@
     console.error(err);
     // Missing heroes or failed data loads should not index an error shell.
     document.querySelector('meta[name="robots"]')?.setAttribute('content','noindex,follow');
-    root.innerHTML='<section class="aram-detail-error"><h1>攻略資料暫時無法載入</h1><p>可能是連線失敗或英雄網址有誤。你仍可從直接閱讀版查閱完整 ARAM 配置。</p><a href="pages/aram-guides.html">查看 143 位 ARAM 英雄攻略</a><p><a href="aram.html">← 回 ARAM 專區</a></p></section>';
+    root.innerHTML='<section class="aram-detail-error"><h1>攻略資料暫時無法載入</h1><p>可能是連線失敗或英雄網址有誤。你仍可從直接閱讀版查閱完整 ARAM 配置。</p><a href="pages/aram-guides.html">查看 144 位 ARAM 英雄攻略</a><p><a href="aram.html">← 回 ARAM 專區</a></p></section>';
   }
 })();

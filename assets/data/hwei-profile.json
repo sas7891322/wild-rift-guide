@@ -577,6 +577,14 @@
             "toId": "wr73-9476",
             "condition": "魔法傷害與可被韌性縮短的控制占主導時，整條鞋線改水星之靴→鎖鏈軍靴；韌性不縮短擊飛。",
             "reason": "魔法傷害與可被韌性縮短的控制占主導時，整條鞋線改水星之靴→鎖鏈軍靴；韌性不縮短擊飛。"
+          },
+          {
+            "type": "item",
+            "fromId": "wr73-9486",
+            "toId": "wr73-9478",
+            "title": "對應的三級鞋",
+            "condition": "魔法傷害與可被韌性縮短的控制占主導時，整條鞋線改水星之靴→鎖鏈軍靴；韌性不縮短擊飛。",
+            "reason": "這套情境由水星之靴升為鎖鏈軍靴。"
           }
         ],
         "keepTitle": "配置取捨",
@@ -599,10 +607,10 @@
     "scope": "配裝、符文、召喚師技能、15級建議加點、機制對局；勝率與部分完整技能成長值尚待實機資料"
   },
   "reviewStatus": "7.3g-patch-diff-and-field-review",
-  "reviewedAt": "2026-11-30",
+  "reviewedAt": "2026-12-06",
   "guideContentAudit": {
-    "version": "v130",
-    "date": "2026-11-30",
+    "version": "v131",
+    "date": "2026-12-06",
     "status": "patch-diff-and-field-review",
     "sourcePatch": "7.3g"
   },
@@ -629,6 +637,10 @@
     {
       "title": "星朵拉｜應對窗口",
       "text": "斜向離開暗黑法球與推球直線，E交出後才接近；不要追過既有球的位置。"
+    },
+    {
+      "title": "遇到雷珂煞",
+      "text": "以苦惱筆法留控制守住側翼，再用災厄筆法追傷。剛選定筆法時要看清第二個按鍵，別把保排機會花在清兵。"
     }
   ],
   "skillDataCaveats": [
@@ -875,11 +887,12 @@
   },
   "tierLabel": "本站評級",
   "editorialReview": {
-    "version": "v130",
-    "date": "2026-11-30",
+    "version": "v131",
+    "date": "2026-12-06",
     "status": "patch-diff-and-field-review",
     "sourcePatch": "7.3g",
     "sources": [
+      "https://wildrift.leagueoflegends.com/zh-tw/champions/hwei/",
       "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3g/"
     ],
     "checks": [
@@ -1517,8 +1530,8 @@
   "patch73gNumbers": [],
   "patch73gReview": {
     "patch": "7.3g",
-    "version": "v130",
-    "date": "2026-11-30",
+    "version": "v131",
+    "date": "2026-12-06",
     "scope": "逐份檢查召喚峽谷定位、評級、五件出裝、鞋線、符文、召喚師技能、技能、加點、連招、對局、前中後期與情境替換；本輪以7.3g官方差異更新數值，並用本站獨立邏輯重審配置。未變動的完整技能數值沿用既有來源，未重新逐級實測；不採外站Tier或勝率。",
     "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3g/",
     "officialSource": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3g/",
@@ -1600,8 +1613,20 @@
       {
         "key": "situational",
         "label": "情境替換",
-        "status": "structural-checked",
-        "reason": "逐筆檢查本頁6種情境的原裝備／符文／召喚師技能引用、替換目標與觸發條件；對應目前五件成裝加獨立鞋線，同格候選擇一。"
+        "status": "editorial-updated",
+        "reason": "逐筆檢查本頁6種情境的原裝備／符文／召喚師技能引用、替換目標與觸發條件；對應目前五件成裝加獨立鞋線，同格候選擇一。 情境換鞋已配對二級與三級鞋，現在能直接查看整條升級路線。"
+      },
+      {
+        "key": "roster131",
+        "label": "12 月 6 日技能與配置核對",
+        "status": "reference-checked",
+        "reason": "五個技能名稱及所屬欄位已比對 Riot 台灣英雄資料。 本分路的技能優先為 主題：厄禍筆法 → 主題：苦惱筆法 → 主題：靜謐筆法。"
+      },
+      {
+        "key": "reksaiMatchup",
+        "label": "遇到雷珂煞",
+        "status": "editorial",
+        "reason": "以苦惱筆法留控制守住側翼，再用災厄筆法追傷。剛選定筆法時要看清第二個按鍵，別把保排機會花在清兵。"
       }
     ],
     "itemNotes": [],
@@ -1622,7 +1647,10 @@
       "unlistedNumbers": "historical-baseline-not-reverified",
       "strategy": "independent-editorial",
       "matchupWinRates": "not-claimed"
-    }
+    },
+    "kitSources": [
+      "https://wildrift.leagueoflegends.com/zh-tw/champions/hwei/"
+    ]
   },
   "editorialReviewBefore130": {
     "version": "v127",

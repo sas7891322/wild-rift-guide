@@ -21,7 +21,9 @@
       const pending = review.pending?.length ? `<div class="sg-warning" data-review-pending="true"><strong>待確認明細</strong><ul>${review.pending.map(t=>`<li>${esc(detail(t))}</li>`).join('')}</ul></div>` : '';
       const limitation = review.limitation ? `<p class="sg-warning"><strong>資料限制：</strong>${esc(review.limitation)}</p>` : '';
       const confidence = review.confidence ? `<p><strong>判斷依據：</strong>${esc(confidenceLabels[review.confidence] || review.confidence)}</p>` : '';
-      return `<details class="hero-section aram-detail-section" open data-review-patch="7.3g"><summary><strong>7.3g 逐項複核</strong></summary><p>${esc(review.tierReason || review.summary || '')}</p>${impact}${changes}${rows}${(review.itemNotes || []).map(t=>`<p>${esc(t)}</p>`).join('')}${pending}${limitation}${confidence}${review.scope ? `<p>${esc(review.scope)}</p>` : ''}<a href="${prefix}pages/review-7-3g.html">全英雄分項紀錄與待確認項目</a></details>`;
+      const labelsForLinks = ['Riot 英雄頁', 'Riot 重製公告', 'Riot 後續平衡'];
+      const sources = (review.kitSources || []).map((url, index) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(labelsForLinks[index] || 'Riot 資料')}</a>`).join(' · ');
+      return `<details class="hero-section aram-detail-section" open data-review-patch="7.3g"><summary><strong>7.3g 逐項複核</strong></summary><p>${esc(review.tierReason || review.summary || '')}</p>${impact}${changes}${rows}${(review.itemNotes || []).map(t=>`<p>${esc(t)}</p>`).join('')}${pending}${limitation}${confidence}${review.scope ? `<p>${esc(review.scope)}</p>` : ''}${sources ? `<p>${sources}</p>` : ''}<a href="${prefix}pages/review-7-3g.html">全英雄分項紀錄與待確認項目</a></details>`;
     }
   };
 })();

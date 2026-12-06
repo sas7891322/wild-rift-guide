@@ -45,13 +45,13 @@
       current.count=`7.3g 初檢 ${count} 份 · 本站評級`;
     }
     const title=current?.title||'激鬥峽谷英雄攻略與 Tier List｜Wild Rift Guide';
-    const description=current?.description||'激鬥峽谷 7.3g：143 位英雄、204 份分路攻略，提供本站評級、出裝、符文、召喚師技能、加點與對局建議。待確認項目與來源版本分別註明；本站評級並非官方排名或勝率排行。';
+    const description=current?.description||'激鬥峽谷 7.3g：144 位英雄、205 份分路攻略，提供本站評級、出裝、符文、召喚師技能、加點與對局建議。待確認項目與來源版本分別註明；本站評級並非官方排名或勝率排行。';
     const heading=current?.heading||'英雄攻略與 Tier List';
     const path=state.role==='all'?'/pages/heroes.html':`/pages/heroes.html?role=${encodeURIComponent(state.role)}`;
     updateHeroPageHeading({
       eyebrow:'激鬥峽谷 · PATCH 7.3g · 邏輯複核',title:heading,description,
       badgeLabel:state.role==='all'?'繁體中文英雄攻略':`${roleLabel}攻略資料`,
-      badgeText:current?.count||'143 位英雄 · 204 份英雄位置配置'
+      badgeText:current?.count||'144 位英雄 · 205 份英雄位置配置'
     });
     window.WRGSeo.set({
       title,description,path,
@@ -803,6 +803,7 @@
   }
   function renderPatchReview(hero){
     const r=hero.editorialReview;
+    if (r?.version==='v131') return hero.patch73bReview ? renderPatch73bFirstPassReview(hero) : '';
     if(['v126','v127'].includes(r?.version))return '';
     if(!r)return renderPatch73bFirstPassReview(hero);
     const officialUrl='https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3b/';
@@ -956,7 +957,7 @@
       <section class="hero-profile">
         <section class="hero-profile-hero">
           ${hero.avatar ? `<img class="hero-avatar hero-avatar-image" src="${hero.avatar}" alt="${hero.name}" loading="lazy" data-hero-fallback data-fallback-letter="${hero.name.slice(0,1)}" data-fallback-class="hero-avatar hero-avatar-placeholder">` : `<div class="hero-avatar hero-avatar-placeholder"><span>${hero.name.slice(0,1)}</span></div>`}
-          <div class="hero-title-block"><div class="hero-title-row"><h2>${hero.name}</h2><span class="tier-badge-large" title="本站評級，非官方排名${tierEvidencePending(hero)?'；此分路評級依據待補':''}">${hero.tier}</span>${hero.logicReview127?.confidence==='low'?'<span class="tier-evidence-note">保守暫定</span>':''}${tierEvidencePending(hero)?'<span class="tier-evidence-note" data-review-field="tier" data-review-status="pending" title="此分路評級依據待補，詳細理由見校正重點">評級依據待補</span>':''}</div><div class="hero-en">${hero.enName} · ${hero.role} · ${hero.editorialReview?`${hero.patch||'7.3g'} 校正／本站評級`:'本站評級／最新校正紀錄尚未載入'}</div><div class="hero-position">${hero.position}</div><div class="hero-tags">${tags}</div></div>
+          <div class="hero-title-block"><div class="hero-title-row"><h2>${hero.name}</h2><span class="tier-badge-large" title="本站評級，非官方排名${tierEvidencePending(hero)?'；此分路評級依據待補':''}">${hero.tier}</span>${(hero.provisional || hero.patch73gReview?.confidence==='low')?'<span class="tier-evidence-note">保守暫定</span>':''}${tierEvidencePending(hero)?'<span class="tier-evidence-note" data-review-field="tier" data-review-status="pending" title="此分路評級依據待補，詳細理由見校正重點">評級依據待補</span>':''}</div><div class="hero-en">${hero.enName} · ${hero.role} · ${hero.editorialReview?`${hero.patch||'7.3g'} 校正／本站評級`:'本站評級／最新校正紀錄尚未載入'}</div><div class="hero-position">${hero.position}</div><div class="hero-tags">${tags}</div></div>
         </section>
         <section class="hero-summary-box"><span>一句話玩法</span><p>${hero.summary}</p></section>
         <details class="hero-section hero-rating-details"><summary><span><b>綜合評分</b><small>${safeText(hero.patch||'7.3g')} · 本站評估 · 點擊展開</small></span><i>⌄</i></summary><div class="hero-ratings rating-details-body">${!Object.keys(hero.ratings||{}).length?'<p>目前提供保守暫定Tier與理由，細分星等尚未評定。</p>':renderRatings(hero)}</div></details>
@@ -996,7 +997,7 @@
     window.WRGAuth?.subscribe(()=>syncFavoriteButtons(document));
     try{
       const [heroData,runeData,itemData,spellData,hweiProfile,currentItems]=await Promise.all([
-        getJSON('../assets/data/heroes.json?v=130.0.0'), getJSON('../assets/data/runes.json?v=130.0.0'), getJSON('../assets/data/items.json?v=130.0.0'), getJSON('../assets/data/spells.json?v=130.0.0'), getJSON('../assets/data/hwei-profile.json?v=130.0.0'), getJSON('../assets/data/items-7.3.json?v=130.0.0')
+        getJSON('../assets/data/heroes.json?v=131.0.0'), getJSON('../assets/data/runes.json?v=130.0.0'), getJSON('../assets/data/items.json?v=130.0.0'), getJSON('../assets/data/spells.json?v=130.0.0'), getJSON('../assets/data/hwei-profile.json?v=131.0.0'), getJSON('../assets/data/items-7.3.json?v=130.0.0')
       ]);
       state.heroes=heroData.heroes||heroData||[]; state.heroCatalog=Array.isArray(heroData.heroCatalog)?heroData.heroCatalog:catalogFromLegacyLaneTiers(heroData.laneTiers||{}); state.laneMeta=heroData.laneMeta||{}; state.runes=flattenRunes(runeData); state.items=[...normalizeItems(itemData),...normalizeItems(currentItems)]; state.spells=spellData;
       // Include Hwei's standalone guide with the same editorial review UI.
