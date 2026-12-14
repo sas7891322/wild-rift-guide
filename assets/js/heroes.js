@@ -435,6 +435,7 @@
   }
 
   function renderOverview(){
+    $('.hero-page')?.setAttribute('data-view','list');
     setHeroListSeo();
     const heroes = roleHeroes();
     const content = $('#heroContent');
@@ -572,8 +573,8 @@
           ${renderEditorialWarnings(hero,`ability:${key}`)}
           ${ability.patch73gValues?.length?`<details class="ability-patch-values" open><summary>7.3g 最新官方調整</summary><dl>${ability.patch73gValues.map(row=>`<dt>${safeText(row.label)}</dt><dd>${safeText(row.value)}</dd>`).join('')}</dl></details>`:''}
           ${ability.patch73fValues?.length?`<details class="ability-patch-values"><summary>7.3f 歷史調整（以較新數值為準）</summary><dl>${ability.patch73fValues.map(row=>`<dt>${safeText(row.label)}</dt><dd>${safeText(row.value)}</dd>`).join('')}</dl></details>`:''}
-          ${ability.patch73dValues?.length?`<details class="ability-patch-values" open><summary>7.3d 歷史調整（以較新數值為準）</summary><dl>${ability.patch73dValues.map(row=>`<dt>${safeText(row.label)}</dt><dd>${safeText(row.value??row.after)}</dd>`).join('')}</dl></details>`:''}
-          ${ability.patch73bValues?.length?`<details class="ability-patch-values patch73b-values" open><summary>7.3b 歷史調整（以較新數值為準）</summary><dl>${ability.patch73bValues.map(row=>`<dt>${safeText(row.label)}</dt><dd>${safeText(row.value)}</dd>`).join('')}</dl><p><small>完整前後對照見「7.3b 校正重點」；未列項目沿用先前數值。</small></p></details>`:''}
+          ${ability.patch73dValues?.length?`<details class="ability-patch-values"><summary>7.3d 歷史調整（以較新數值為準）</summary><dl>${ability.patch73dValues.map(row=>`<dt>${safeText(row.label)}</dt><dd>${safeText(row.value??row.after)}</dd>`).join('')}</dl></details>`:''}
+          ${ability.patch73bValues?.length?`<details class="ability-patch-values patch73b-values"><summary>7.3b 歷史調整（以較新數值為準）</summary><dl>${ability.patch73bValues.map(row=>`<dt>${safeText(row.label)}</dt><dd>${safeText(row.value)}</dd>`).join('')}</dl><p><small>完整前後對照見「7.3b 校正重點」；未列項目沿用先前數值。</small></p></details>`:''}
           ${ability.patch73aValues?.length?`<details class="ability-patch-values"><summary>7.3a 公告數值（歷史基準）</summary><dl>${ability.patch73aValues.map(row=>`<dt>${safeText(row.label)}</dt><dd>${safeText(row.value)}</dd>`).join('')}</dl><p><small>與 7.3b 重疊的項目以新值為準；未變動項目沿用。</small></p></details>`:''}
           ${ability.patch73Values?.length?`<details class="ability-patch-values"><summary>7.3 公告數值（歷史基準）</summary><dl>${ability.patch73Values.map(row=>`<dt>${safeText(row.label)}</dt><dd>${safeText(row.value)}</dd>`).join('')}</dl><p><small>本區保留7.3歷史值；有後續版本變動的項目以上方新值為準，未變動項目沿用。不是完整技能成長表。</small></p></details>`:''}
         </div>
@@ -627,8 +628,6 @@
       <div class="hero-section-title"><h3>技能</h3><span>Skills</span></div>
       <div class="yone-subheading">技能說明</div>
       ${renderStructuredSkillInfo(hero)}
-      ${hero.skillSequence?.length?renderStructuredSkillGrid(hero):`<p>${safeText(hero.skillOrder)}；大絕可升時優先。逐級加點待確認。</p>`}
-      ${hero.skillSequenceNote?`<p>${safeText(hero.skillSequenceNote)}</p>`:''}
       ${hero.skillDataCaveats?.length?`<details><summary>技能數值來源與待確認項目</summary>${hero.skillDataCaveats.map(n=>`<p>${safeText(n)}</p>`).join('')}</details>`:''}
       ${renderStructuredCombos(hero)}
     </section>`;
@@ -907,6 +906,7 @@
     if(resolvedHeroId && resolvedHeroId!==state.heroId){ state.heroId=resolvedHeroId; syncUrl('detail',0); }
     const hero=state.heroes.find(h=>h.id===state.heroId);
     if(!hero){ state.heroId=''; syncUrl('list',0); renderOverview(); return; }
+    $('.hero-page')?.setAttribute('data-view','detail');
     setHeroDetailSeo(hero);
     const runes=(hero.runes||[]).map(id=>byId(state.runes,id));
     const items=(hero.items||[]).map(id=>byId(state.items,id));
@@ -932,9 +932,11 @@
 
     const defaultBuildSection=`<section class="hero-section"><div class="hero-section-title"><h3>裝備配置</h3><span>Build Path</span></div><div class="build-groups">${buildSet('起手裝備','開局優先',starterHTML,'starter-group')}${buildSet('三件核心裝備','核心成形',coreHTML,'core-group')}${buildSet('鞋子','二級 → 三級',`<div class="hero-boot-path">${bootHTML}</div>`,'boots-group')}${buildSet('完整成裝','5 件裝備＋三級鞋',finalHTML,'final-group')}</div></section>`;
 
+    const quickSkillSection=useStructuredYone
+      ? `<section class="hero-section yone-structured-skills" id="hero-skill-order"><div class="hero-section-title"><h3>技能加點</h3><span>Lv.1 ～ Lv.15</span></div>${hero.skillSequence?.length?renderStructuredSkillGrid(hero):`<p>${safeText(hero.skillOrder)}；大絕可升時優先。逐級加點待確認。</p>`}${hero.skillSequenceNote?`<p>${safeText(hero.skillSequenceNote)}</p>`:''}</section>`
+      : `<section class="hero-section" id="hero-skill-order"><div class="hero-section-title"><h3>技能優先級</h3><span>Skill Priority</span></div>${renderSkillPriority(hero)}<div class="hero-section-title"><h3>技能加點</h3><span>Lv.1 ～ Lv.15</span></div>${renderSkillGrid(hero)}</section>`;
+
     const defaultSkillSection=`
-      <section class="hero-section"><div class="hero-section-title"><h3>技能優先級</h3><span>Skill Priority</span></div>${renderSkillPriority(hero)}</section>
-      <section class="hero-section"><div class="hero-section-title"><h3>技能加點</h3><span>Lv.1 ～ Lv.15</span></div>${renderSkillGrid(hero)}</section>
       ${passive?`<section class="hero-section"><div class="hero-section-title"><h3>被動</h3><span>Passive</span></div><div class="passive-feature">${abilityMedia(passive,'passive-icon-placeholder')}<div><small>${safeText(passive.label)}</small><strong>${safeText(passive.title)}</strong>${abilityVariants(passive)}<p>${safeText(passive.summary)}</p>${renderEditorialWarnings(hero,'ability:P')}</div></div></section>`:''}
       <section class="hero-section"><div class="hero-section-title"><h3>技能介紹</h3><span>Q / W / E / R</span></div><div class="ability-grid">${abilityHTML}</div></section>`;
 
@@ -951,6 +953,7 @@
       : defaultMatchupSection;
     const suitableSupportSection=renderSuitableSupports(hero);
     const matchupAdjustmentSection=renderMatchupAdjustments(hero);
+    const reviewHistory=[(window.WRGReview130?.render(hero.patch73gReview,hero.patch73gNumbers)||'').replace(' open data-review-patch=', ' data-review-patch='),renderPatch73fReview(hero),renderPatch73eReview(hero),renderPatch73dReview(hero),renderPatchReview(hero)].join('');
 
     $('#heroContent').innerHTML=`
       <div class="hero-detail-toolbar"><button id="backToTier" class="hero-back-button">← 返回 ${state.role==='all'?'ALL 英雄列表':roleNames[state.role]+' Tier 總覽'}</button><div class="hero-detail-actions">${laneSwitch}${favoriteButtonHTML(baseIdOf(hero),hero.name,true)}<button id="shareHeroGuide" class="hero-share-button" type="button">分享攻略</button></div></div>
@@ -963,14 +966,15 @@
         <details class="hero-section hero-rating-details"><summary><span><b>綜合評分</b><small>${safeText(hero.patch||'7.3g')} · 本站評估 · 點擊展開</small></span><i>⌄</i></summary><div class="hero-ratings rating-details-body">${!Object.keys(hero.ratings||{}).length?'<p>目前提供保守暫定Tier與理由，細分星等尚未評定。</p>':renderRatings(hero)}</div></details>
         <section class="hero-section"><div class="hero-section-title"><h3>召喚師技能＋符文</h3><span>Summoner / Runes</span></div><div class="summoner-rune-layout"><div class="summoner-box"><div class="subsection-label">召喚師技能</div><div class="hero-spells">${spellHTML}</div></div><div class="rune-box"><div class="subsection-label">符文</div><div class="hero-runes">${runeHTML}</div></div></div></section>
         ${buildSection}
-        ${window.WRGReview130?.render(hero.patch73gReview,hero.patch73gNumbers)||''}${renderPatch73fReview(hero)}${renderPatch73eReview(hero)}${renderPatch73dReview(hero)}${renderPatchReview(hero)}
-        ${renderBuildVariants(hero)}
-        ${matchupAdjustmentSection}
-        ${skillSection}
+        ${quickSkillSection}
         ${matchupSection}
         ${suitableSupportSection}
+        <details class="hero-section hero-extra-details"><summary><strong>完整技能說明${useStructuredYone?'與連招':''}</strong></summary>${skillSection}</details>
+        ${renderBuildVariants(hero)}
+        ${matchupAdjustmentSection}
         ${Array.isArray(hero.mechanics)&&hero.mechanics.length?`<section class="hero-section"><div class="hero-section-title"><h3>${hero.mechanicsTitle||'特殊機制'}</h3><span>Champion Mechanic</span></div><div class="stack-grid">${hero.mechanics.map(x=>`<div class="stack-card">${x.icon?`<img src="${x.icon}" alt="${x.title}" loading="lazy">`:''}${x.stacks!=null?`<strong>${x.stacks}</strong>`:''}<span>${x.title}</span><p>${x.text}</p></div>`).join('')}</div></section>`:''}
         <section class="hero-section"><div class="hero-section-title"><h3>實戰節奏</h3></div><div class="playstyle-timeline">${Object.entries(hero.playstyle).map(([k,v])=>`<div class="playstyle-step"><b>${k}</b><p>${v}</p></div>`).join('')}</div></section>
+        ${reviewHistory?`<details class="hero-section hero-review-history"><summary><strong>版本校正與歷史紀錄</strong> <small>點擊展開</small></summary>${reviewHistory}</details>`:''}
         <div class="hero-source-note">${hero.sourceNote}</div>
       </section>`;
 
@@ -994,6 +998,14 @@
   function render(){ renderRoleTabs(); if(state.heroId){ renderFilterBar(); renderDetail(); } else renderOverview(); }
 
   async function init(){
+    const intro=$('#heroPageIntro');
+    if(intro){
+      const compact=window.matchMedia('(max-width:800px)');
+      const syncIntro=()=>{intro.open=!compact.matches;};
+      syncIntro();
+      if(compact.addEventListener) compact.addEventListener('change',syncIntro);
+      else if(compact.addListener) compact.addListener(syncIntro);
+    }
     window.WRGAuth?.subscribe(()=>syncFavoriteButtons(document));
     try{
       const [heroData,runeData,itemData,spellData,hweiProfile,currentItems]=await Promise.all([
