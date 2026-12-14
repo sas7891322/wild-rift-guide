@@ -5,9 +5,9 @@
   "enName": "Hwei",
   "roleId": "mid",
   "role": "中路",
-  "tier": "S",
+  "tier": "A",
   "provisional": false,
-  "patch": "7.3g",
+  "patch": "7.3h",
   "position": "遠距法師／三主題施法",
   "tags": [
     "本站評級",
@@ -84,12 +84,12 @@
     "ban": "犽宿"
   },
   "playstyle": {
-    "前期": "用一技清線與消耗，三技保留應付突進；二級可依控制或續航需求先學三技或二技。",
+    "前期": "用一技清線與消耗，三技保留應付突進；二級可依控制或續航需求先學三技或二技。 基礎生命及回魔下降，前期容錯和連續施法資源縮減；保留回魔及技能循環路線，選位優先，不過度消耗魔力。",
     "中期": "黑焰火炬 → 無限寶珠 → 黎安卓的折磨為預設前三件。黑焰與寶珠後第三件黎安卓，幽魂之花補穿透，帽子末件；全部情境配置同步五件基準，不再重複建議買已裝備的黎安卓。",
     "後期": "先看敵方控制與進場技能，再選傷害、增益或控制主題；不要急著交掉自保。"
   },
-  "summary": "先選主題再選施法，以遠距清線與控制建立輸出空間；主一技、副三技，保留控制防突進。",
-  "sourceNote": "逐份檢查召喚峽谷定位、評級、五件出裝、鞋線、符文、召喚師技能、技能、加點、連招、對局、前中後期與情境替換；本輪以7.3g官方差異更新數值，並用本站獨立邏輯重審配置。未變動的完整技能數值沿用既有來源，未重新逐級實測；不採外站Tier或勝率。 官方差異確認不等於所有英雄全級數值或特殊互動已驗證；既有六項缺證問題保留，策略判斷不表示統計勝率。",
+  "summary": "先選主題再選施法，以遠距清線與控制建立輸出空間；主一技、副三技，保留控制防突進。 基礎生命及回魔下降，前期容錯和連續施法資源縮減；保留回魔及技能循環路線，選位優先，不過度消耗魔力。",
+  "sourceNote": "7.3h：本輪核對官方差異與配置引用；完整逐級數值、連招互動及對局勝率未全部實機驗證。歷史版本紀錄保留。",
   "avatar": "../assets/images/heroes/hwei/portrait.webp",
   "abilities": [
     {
@@ -458,7 +458,7 @@
     }
   ],
   "matchupAdjustments": {
-    "intro": "依本頁目前五件成裝與鞋線替換；同一格多個建議擇一。先看實際傷害和控制，再決定是否犧牲輸出或保命。",
+    "intro": "以下情境以本頁現行五件成裝為基準。同一格多項建議擇一；換鞋須同步二級與三級，不額外購買兩雙鞋。",
     "logicVersion": "v123-7.3c",
     "roleId": "mid",
     "archetype": "mage",
@@ -607,7 +607,7 @@
     "scope": "配裝、符文、召喚師技能、15級建議加點、機制對局；勝率與部分完整技能成長值尚待實機資料"
   },
   "reviewStatus": "7.3g-patch-diff-and-field-review",
-  "reviewedAt": "2026-12-06",
+  "reviewedAt": "2026-12-14",
   "guideContentAudit": {
     "version": "v131",
     "date": "2026-12-06",
@@ -887,13 +887,14 @@
   },
   "tierLabel": "本站評級",
   "editorialReview": {
-    "version": "v131",
-    "date": "2026-12-06",
+    "version": "v133",
+    "date": "2026-12-14",
     "status": "patch-diff-and-field-review",
-    "sourcePatch": "7.3g",
+    "sourcePatch": "7.3h",
     "sources": [
       "https://wildrift.leagueoflegends.com/zh-tw/champions/hwei/",
-      "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3g/"
+      "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3g/",
+      "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3h/"
     ],
     "checks": [
       {
@@ -990,11 +991,12 @@
     "limitation": "官方差異確認不等於所有英雄全級數值或特殊互動已驗證；既有六項缺證問題保留，策略判斷不表示統計勝率。",
     "tier": {
       "status": "editorial",
-      "reason": "維持S。多種範圍技能兼顧清線、封路與反開；沒有可靠位移，技能選擇與站位錯誤的代價高。"
+      "reason": "生命與回魔同時下降，前期壓制與站位容錯降低；保留技能範圍與控場優勢，暫下調一級。",
+      "tier": "A"
     },
     "build": {
       "status": "editorial",
-      "reason": "保留起手增幅典籍；五件順序為黑焰火炬 → 無限寶珠 → 黎安卓的折磨 → 死墓之花 → 死亡之帽。黑焰火炬 → 無限寶珠：前者提供技能消耗與魔力循環，後者補壓低血線後的收尾。保留五件成裝與獨立鞋線；核心未成形時不把最後一格的保命／穿透能力當成已有。 7.3g未直接改動這五件裝備，沿用機制相容的核心；不宣稱已計算所有配裝傷害極值。"
+      "reason": "保留起手增幅典籍；五件順序為黑焰火炬 → 無限寶珠 → 黎安卓的折磨 → 死墓之花 → 死亡之帽。黑焰火炬 → 無限寶珠：前者提供技能消耗與魔力循環，後者補壓低血線後的收尾。保留五件成裝與獨立鞋線；核心未成形時不把最後一格的保命／穿透能力當成已有。 7.3g未直接改動這五件裝備，沿用機制相容的核心；不宣稱已計算所有配裝傷害極值。 命定灰燼800金／30魔攻；若走黑焰火炬或黎安卓路線，調整回城預算，成裝數值與總價未公告改動。"
     },
     "runes": {
       "status": "editorial",
@@ -1006,7 +1008,7 @@
     },
     "skills": {
       "status": "editorial",
-      "reason": "Q > E > W；優先 Q > E > W，以主題：厄禍筆法承擔主要循環；初級取點仍依15級表保留完整基本技能，不把主升順序誤認成開局必須連點同一招。 預設1至15級主Q、副E、W最後，7級點滿Q；大絕在5／9／13級優先。升級的是主題，九個子技能不各自花技能點。"
+      "reason": "Q > E > W；優先 Q > E > W，以主題：厄禍筆法承擔主要循環；初級取點仍依15級表保留完整基本技能，不把主升順序誤認成開局必須連點同一招。 預設1至15級主Q、副E、W最後，7級點滿Q；大絕在5／9／13級優先。升級的是主題，九個子技能不各自花技能點。 基礎生命及回魔下降，前期容錯和連續施法資源縮減；保留回魔及技能循環路線，選位優先，不過度消耗魔力。"
     },
     "mechanics": {
       "status": "editorial",
@@ -1765,5 +1767,123 @@
     "skills": "Q > E > W；優先 Q > E > W，以主題：厄禍筆法承擔主要循環；初級取點仍依15級表保留完整基本技能，不把主升順序誤認成開局必須連點同一招。 預設1至15級主Q、副E、W最後，7級點滿Q；大絕在5／9／13級優先。升級的是主題，九個子技能不各自花技能點。",
     "matchups": "多種範圍技能兼顧清線、封路與反開；沒有可靠位移，技能選擇與站位錯誤的代價高。 名單僅作機制對位提示；優先看控制是否交掉、兵線／地形與隊友跟進，不宣稱勝率剋制榜。 既有對位名單僅沿用機制提示，本輪未取得每一組對線的7.3g勝率證據。",
     "scope": "官方差異確認不等於所有英雄全級數值或特殊互動已驗證；既有六項缺證問題保留，策略判斷不表示統計勝率。"
-  }
+  },
+  "patch73hNumbers": [
+    {
+      "key": "base",
+      "title": "基礎能力值",
+      "rows": [
+        {
+          "label": "基礎生命",
+          "before": "630",
+          "after": "600"
+        },
+        {
+          "label": "基礎魔力回復",
+          "before": "12",
+          "after": "10"
+        }
+      ]
+    }
+  ],
+  "patch73hReview": {
+    "patch": "7.3h",
+    "version": "v133",
+    "date": "2026-12-14",
+    "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3h/",
+    "officialSource": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3h/",
+    "externalRankingsUsed": false,
+    "directChange": true,
+    "tierBefore": "S",
+    "tierAfter": "A",
+    "tierReason": "生命與回魔同時下降，前期壓制與站位容錯降低；保留技能範圍與控場優勢，暫下調一級。",
+    "impact": "基礎生命及回魔下降，前期容錯和連續施法資源縮減；保留回魔及技能循環路線，選位優先，不過度消耗魔力。",
+    "fields": [
+      {
+        "key": "role",
+        "label": "定位與分路",
+        "reason": "中路｜遠距法師／三主題施法；依既有英雄定位名單保留。",
+        "status": "structural-checked"
+      },
+      {
+        "key": "tier",
+        "label": "本站Tier",
+        "reason": "生命與回魔同時下降，前期壓制與站位容錯降低；保留技能範圍與控場優勢，暫下調一級。",
+        "status": "editorial-updated"
+      },
+      {
+        "key": "items",
+        "label": "起手／核心／五件出裝",
+        "reason": "起手 增幅典籍；成裝 黑焰火炬、無限寶珠、黎安卓的折磨、死墓之花、死亡之帽。命定灰燼800金／30魔攻；若走黑焰火炬或黎安卓路線，調整回城預算，成裝數值與總價未公告改動。",
+        "status": "structural-checked"
+      },
+      {
+        "key": "boots",
+        "label": "鞋線",
+        "reason": "魔力之靴、魔法使之鞋；已檢查二三級引用。",
+        "status": "structural-checked"
+      },
+      {
+        "key": "runes",
+        "label": "符文",
+        "reason": "奧術彗星、附魔之帶、卓越、燒灼、傳奇：疾速；本版未公告一般符文改值。",
+        "status": "structural-checked"
+      },
+      {
+        "key": "spells",
+        "label": "召喚師技能",
+        "reason": "閃現、光盾；原召喚師技能保留。",
+        "status": "structural-checked"
+      },
+      {
+        "key": "abilities",
+        "label": "技能與公告差異",
+        "reason": "基礎生命及回魔下降，前期容錯和連續施法資源縮減；保留回魔及技能循環路線，選位優先，不過度消耗魔力。",
+        "status": "official-updated"
+      },
+      {
+        "key": "skillOrder",
+        "label": "技能優先／1–15級",
+        "reason": "Q > E > W；現有逐級序列已檢查。",
+        "status": "structural-checked"
+      },
+      {
+        "key": "combos",
+        "label": "連招",
+        "reason": "3組名稱、技能鍵與用途欄位已查；未逐招實測。",
+        "status": "structural-checked"
+      },
+      {
+        "key": "matchups",
+        "label": "對局與Ban",
+        "reason": "有利：維迦、斯溫、雷茲；注意：犽宿、犽凝、星朵拉。僅機制提示，不是勝率。",
+        "status": "structural-checked"
+      },
+      {
+        "key": "playstyle",
+        "label": "實戰節奏",
+        "reason": "保留前中後期策略；基礎生命及回魔下降，前期容錯和連續施法資源縮減；保留回魔及技能循環路線，選位優先，不過度消耗魔力。",
+        "status": "structural-checked"
+      },
+      {
+        "key": "situational",
+        "label": "情境替換",
+        "reason": "6種情境的來源與目標引用已檢查；同格替換擇一。",
+        "status": "structural-checked"
+      }
+    ],
+    "itemNotes": [
+      "命定灰燼800金／30魔攻；若走黑焰火炬或黎安卓路線，調整回城預算，成裝數值與總價未公告改動。"
+    ],
+    "pending": [
+      "五項技能與數值來源"
+    ],
+    "confidence": "low",
+    "limitation": "本輪為官方公告差異、全部攻略的結構與引用檢查，加上受改動英雄的編輯判斷；不等同逐級技能實測、全英雄勝率統計、全部對線／連招及增幅互動的驗證。",
+    "scope": "模式專屬數值不得跨模式套用；保留歷史來源、既有待確認與未經測試的項目。",
+    "kitSources": [
+      "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3h/"
+    ]
+  },
+  "sourceNoteBefore133": "逐份檢查召喚峽谷定位、評級、五件出裝、鞋線、符文、召喚師技能、技能、加點、連招、對局、前中後期與情境替換；本輪以7.3g官方差異更新數值，並用本站獨立邏輯重審配置。未變動的完整技能數值沿用既有來源，未重新逐級實測；不採外站Tier或勝率。 官方差異確認不等於所有英雄全級數值或特殊互動已驗證；既有六項缺證問題保留，策略判斷不表示統計勝率。"
 }

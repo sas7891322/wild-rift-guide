@@ -886,9 +886,9 @@
       "categories": [
         "魔法"
       ],
-      "price": 900,
+      "price": 800,
       "stats": [
-        "+40 魔法攻擊"
+        "+30 魔法攻擊"
       ],
       "passives": [
         "傷害性技能在 3 秒內造成額外魔法傷害；對野怪造成額外傷害。"
@@ -898,7 +898,23 @@
       "upgrades": [
         "magic-high-10"
       ],
-      "order": 20
+      "order": 20,
+      "patch73h": {
+        "rows": [
+          {
+            "label": "價格",
+            "before": "900",
+            "after": "800"
+          },
+          {
+            "label": "魔攻",
+            "before": "40",
+            "after": "30"
+          }
+        ],
+        "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3h/",
+        "note": "過渡件更便宜、魔攻少10；合成費依總價與組件重算，不假定成裝總價或魔攻也改變。"
+      }
     },
     {
       "id": "intermediate-21",
@@ -2227,7 +2243,7 @@
       ],
       "passives": [
         "+10% 物理吸血。",
-        "殞落之擊：普攻造成目標目前生命一定比例的額外物理傷害，近戰效果較高。",
+        "殞落之擊：普攻造成目標目前生命一定比例的額外物理傷害，近戰當前生命9%，遠程沿用既有6%。",
         "汲取：連續普攻敵方英雄 3 次會造成額外魔法傷害並偷取跑速。"
       ],
       "icon": "../assets/images/items/official-v107/wr73-8942.webp",
@@ -2236,7 +2252,18 @@
         "intermediate-08"
       ],
       "upgrades": [],
-      "order": 212
+      "order": 212,
+      "patch73h": {
+        "rows": [
+          {
+            "label": "殞落打擊｜近戰傷害",
+            "before": "8%",
+            "after": "9%"
+          }
+        ],
+        "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3h/",
+        "note": "只提高近戰當前生命傷害，遠程維持原值。依英雄實際攻擊型態取值；不與其他殞落效果混算。"
+      }
     },
     {
       "id": "physical-high-13",

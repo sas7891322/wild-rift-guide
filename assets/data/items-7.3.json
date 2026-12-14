@@ -2512,14 +2512,14 @@
       "passives": [
         {
           "name": "殞落打擊",
-          "description": "普攻命中時造成目標當前生命 6%（近戰 8%）的額外物理傷害。至少 15 傷害；對野怪上限 100。"
+          "description": "普攻命中時造成目標當前生命 6%（近戰 9%）的額外物理傷害。至少 15 傷害；對野怪上限 100。"
         },
         {
           "name": "汲取",
           "description": "普攻或技能命中英雄 3 次時，使其緩速 30%，持續 1.5 秒。冷卻 30 秒。"
         }
       ],
-      "dataVersion": "7.3c",
+      "dataVersion": "7.3h",
       "buildFrom": [
         "wr73-8898",
         "wr73-8908",
@@ -2531,14 +2531,25 @@
         "IMG_8942.PNG",
         "IMG_8943.PNG"
       ],
-      "lastReviewedPatch": "7.3c",
-      "lastReviewedAt": "2026-10-25",
+      "lastReviewedPatch": "7.3h",
+      "lastReviewedAt": "2026-12-14",
       "sourceDataVersion": "7.3",
       "review73g": {
         "date": "2026-11-30",
         "status": "no-general-change-announced",
         "scope": "核對本版公告差異與資料結構；其他數值沿用既有來源，非重新逐件遊戲內實測。",
         "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3g/"
+      },
+      "patch73h": {
+        "rows": [
+          {
+            "label": "殞落打擊｜近戰傷害",
+            "before": "8%",
+            "after": "9%"
+          }
+        ],
+        "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3h/",
+        "note": "只提高近戰當前生命傷害，遠程維持原值。依英雄實際攻擊型態取值；不與其他殞落效果混算。"
       }
     },
     {
@@ -6602,7 +6613,7 @@
         "法師"
       ],
       "stage": "中階",
-      "price": 900,
+      "price": 800,
       "orderByCategory": {
         "法師": 9
       },
@@ -6637,7 +6648,7 @@
         }
       ],
       "stats": [
-        "+40 魔法攻擊"
+        "+30 魔法攻擊"
       ],
       "passives": [
         {
@@ -6645,7 +6656,7 @@
           "description": "傷害性技能在 3 秒內造成 5 額外魔法傷害；對野怪額外造成 15 魔法傷害。"
         }
       ],
-      "dataVersion": "7.3c",
+      "dataVersion": "7.3h",
       "buildFrom": [
         "wr73-9110"
       ],
@@ -6657,14 +6668,30 @@
       "descriptionSources": [
         "IMG_9120.PNG"
       ],
-      "lastReviewedPatch": "7.3c",
-      "lastReviewedAt": "2026-10-25",
+      "lastReviewedPatch": "7.3h",
+      "lastReviewedAt": "2026-12-14",
       "sourceDataVersion": "7.3",
       "review73g": {
         "date": "2026-11-30",
         "status": "no-general-change-announced",
         "scope": "核對本版公告差異與資料結構；其他數值沿用既有來源，非重新逐件遊戲內實測。",
         "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3g/"
+      },
+      "patch73h": {
+        "rows": [
+          {
+            "label": "價格",
+            "before": "900",
+            "after": "800"
+          },
+          {
+            "label": "魔攻",
+            "before": "40",
+            "after": "30"
+          }
+        ],
+        "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3h/",
+        "note": "過渡件更便宜、魔攻少10；合成費依總價與組件重算，不假定成裝總價或魔攻也改變。"
       }
     },
     {
@@ -15459,11 +15486,16 @@
   ],
   "purchaseItemCount": 171,
   "evolvedItemCount": 6,
-  "updated": "2026-11-30",
+  "updated": "2026-12-14",
   "patch73eReview": {
     "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3e/",
     "date": "2026-11-11",
     "directChanges": 0,
     "reason": "7.3e公告未列一般裝備修改，延續7.3d現行值。"
+  },
+  "review73h": {
+    "date": "2026-12-14",
+    "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3h/",
+    "scope": "2件官方差異；其餘沿用原始資料，不冒稱重新逐件實測。"
   }
 }

@@ -259,18 +259,24 @@
     "order": 9,
     "name": "傳送",
     "icon": "../assets/images/spells/v110/teleport.webp",
-    "cooldown": 150,
+    "cooldown": 180,
     "maps": [
       "激鬥峽谷"
     ],
     "category": "戰略",
     "description": "詠唱 3.5 秒後，將自身傳送至友方建物、英雄或偵察守衛旁，不包括敵方水晶兵營範圍內的區域。",
-    "dataVersion": "7.3",
+    "dataVersion": "7.3h",
     "details": [
       {
         "title": "對戰前期限制",
         "paragraphs": [
           "對戰前 6 分鐘只能傳送至建築物。"
+        ]
+      },
+      {
+        "title": "7.3h 官方調整",
+        "paragraphs": [
+          "冷卻時間由150秒改為180秒。"
         ]
       }
     ],
@@ -278,12 +284,13 @@
       "IMG_9447.PNG",
       "IMG_9448.PNG"
     ],
-    "reviewedThrough": "7.3g",
-    "reviewedAt": "2026-11-30",
+    "reviewedThrough": "7.3h",
+    "reviewedAt": "2026-12-14",
     "patch73gReview": {
       "status": "no-change-announced",
       "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3g/",
       "scope": "7.3g未公告召喚師技能改值，沿用原始dataVersion。"
-    }
+    },
+    "patch73hSource": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3h/"
   }
 ]
