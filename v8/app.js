@@ -7,17 +7,17 @@ try{stars=JSON.parse(localStorage.wrStars||'[]')}catch{}
 const get=async path=>{let r=await fetch('/'+path+'.json');if(!r.ok)throw Error(path);return r.json()}
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const fmt=s=>Array.isArray(s)?s.map(fmt).join('、'):s&&typeof s==='object'?Object.values(s).map(fmt).join(' '):esc(s)
-const pic=src=>src?`<img src="/${src}" loading="lazy" alt="">`:''
+const pic=(src,load='lazy')=>src?`<img src="/${src}" loading="${load}" alt="">`:''
 const button=(key,id,label,on=false,cl='')=>`<button data-${key}="${id}" class="${cl} ${on?'on':''}" aria-pressed="${on}">${label}</button>`
 const map=(o,f)=>Object.entries(o||{}).map(([k,v])=>f(k,v)).join('')
 const bar=()=>'<div class="modes row">'+map(modes,(k,v)=>button('mode',k,v,k===mode))+'</div>'
 const search=()=>'<label class="search">'+svg(4)+'<input type="search" aria-label="搜尋" placeholder="搜尋英雄、裝備、符文、技能、文章"></label>'
-const nav=()=>{$('nav').innerHTML=['首頁','英雄','資料庫','收藏','搜尋'].map((v,i)=>button('page',i,svg(i)+v,i===page)).join('')}
+const nav=()=>{$('nav').classList.remove('guideNav');$('nav').innerHTML=['首頁','英雄','資料庫','收藏','搜尋'].map((v,i)=>button('page',i,svg(i)+v,i===page)).join('')}
 const group=(t,s)=>s?`<h3>${t}</h3>${s}`:''
 const norm=s=>s.toLowerCase().replace(/[\s'.・’\-]/g,'')
 const tier=h=>mode==='standard'?h.aram:mode==='rift'&&lane?h.roles[lane]:''
 const ref=(id,v)=>button('ref',id,pic(v.icon)+esc(v.name)+'<small>'+v.group+'</small>',false,'result')
-let tag='',stage='',order='',task='baron',trail=[],originLane='',originMode=''
+let tag='',stage='',order='',task='baron',trail=[]
 const shortcuts=()=>'<div class="quick">'+button('page',5,'<strong>Tier</strong> 英雄排行')+button('page',6,'<strong>8.0</strong> 玩法專區')+'</div>'
 const laneBar=selected=>'<div class="row roles">'+map(lanes,(k,v)=>button('lane',k,pic('assets/images/roles/'+k+'.png')+v,selected===k))+'</div>'
 const rankTabs=()=>'<div class="row modes">'+map(modes,(k,v)=>button('mode',k,v,k===mode))+'</div>'
@@ -61,7 +61,7 @@ function openRoute(){
  query=p.get('q')||''
  if(key){
   let h=list.find(x=>aram?x.id===key:Object.values(x.legacy).includes(key))||list.find(x=>x.id===key)
-  if(h){hero=h;role=Object.keys(h.legacy).find(r=>h.legacy[r]===key)||lane||Object.keys(h.roles)[0];originMode=mode;originLane=lane;nav();detail();return}
+  if(h){hero=h;role=Object.keys(h.legacy).find(r=>h.legacy[r]===key)||lane||Object.keys(h.roles)[0];nav();detail();return}
  }
  home()
 }
@@ -69,7 +69,7 @@ function guideAddress(){
  if(!hero)return
  let path=mode==='rift'?'/pages/heroes.html?hero='+encodeURIComponent(hero.legacy[role]):'/aram-hero.html?id='+encodeURIComponent(hero.id)+(mode==='augment'?'&mode=aaa':'')
  if(location.search.includes('ads=preview'))path+='&ads=preview'
- history.replaceState({hero:hero.id,fromList:history.state?.fromList||false},'',path)
+ history.replaceState({...history.state,hero:hero.id,fromList:history.state?.fromList||false},'',path)
  document.title=hero.name+'｜'+(mode==='rift'?lanes[role]:modes[mode])+'攻略｜WRGuide'
 }
 
@@ -97,7 +97,7 @@ function dbRows(){
 }
 function info(id){
  let v=book[id];if(!v)return
- $('#info').innerHTML=(trail.length>1?button('prev','','‹ 上一筆'):'')+pic(v.icon)+'<h2>'+esc(v.name)+'</h2><small>'+[v.group,v.stage,...tags(v)].filter(Boolean).map(esc).join(' · ')+'</small>'+group(price(v)|| (v.cooldown?'冷卻 '+v.cooldown+' 秒':''),v.cooldown||v.price!=null?' ':null)+'<p>'+fmt(v.description||v.effect||v.stats||'目前僅提供名稱與圖示。')+'</p>'+group('適用地圖',fmt(v.maps))+(v.passives||[]).map(p=>group(esc(p.name),fmt(p.description))).join('')+group('合成來源',gear(v.buildFrom))+group('可升級為',gear(v.upgrades))
+ $('#info').innerHTML=(trail.length>1?button('prev','','‹ 上一筆'):'')+pic(v.icon,'eager')+'<h2>'+esc(v.name)+'</h2><small>'+[v.group,v.stage,...tags(v)].filter(Boolean).map(esc).join(' · ')+'</small>'+group(price(v)|| (v.cooldown?'冷卻 '+v.cooldown+' 秒':''),v.cooldown||v.price!=null?' ':null)+'<p>'+fmt(v.description||v.effect||v.stats||'目前僅提供名稱與圖示。')+'</p>'+group('適用地圖',fmt(v.maps))+(v.passives||[]).map(p=>group(esc(p.name),fmt(p.description))).join('')+group('合成來源',gear(v.buildFrom))+group('可升級為',gear(v.upgrades))
  if(!dialog.open)dialog.showModal()
  dialog.scrollTop=0
 }
@@ -117,18 +117,19 @@ function home(focus=false){
  if(page===5)return rankPage()
  if(page===6)return newPlay()
  if(page===2)return dbPage()
- main.innerHTML=(page===0?'<section class="banner"><small>WILD RIFT　／　台灣繁中</small><h1>激鬥峽谷攻略</h1><p>144 位英雄　·　7.3h 資料快照</p></section>':'<h2>'+['','英雄攻略','資料庫','我的收藏','全站搜尋'][page]+'</h2>')+(page===0?reading:'')+(page===0||page===1?shortcuts():'')+search()+(bar()+(mode==='rift'?'<div class="row roles">'+button('lane','',svg(1)+'全部',!lane)+map(lanes,(k,v)=>button('lane',k,pic('assets/images/roles/'+k+'.png')+v,lane===k))+'</div>':''))+'<div id="results"></div><p class="note">測試版僅供介面預覽。攻略沿用 7.3h，尚未完成 8.0 校正。</p>'
+ main.innerHTML=(page===0?'<section class="banner"><small>WILD RIFT　／　蘇瑞瑪</small><h1>激鬥峽谷攻略</h1><p>144 位英雄　·　7.3h 攻略</p></section>':'<h2>'+['','英雄攻略','資料庫','我的收藏','全站搜尋'][page]+'</h2>')+(page===0?reading:'')+(page===0||page===1?shortcuts():'')+search()+(bar()+(mode==='rift'?'<div class="row roles">'+button('lane','',svg(1)+'全部',!lane)+map(lanes,(k,v)=>button('lane',k,pic('assets/images/roles/'+k+'.png')+v,lane===k))+'</div>':''))+'<div id="results"></div><p class="note">測試版僅供介面預覽。攻略沿用 7.3h，尚未完成 8.0 校正。</p>'
  main.insertAdjacentHTML('beforeend',previewAd('list-end')+'<footer><a href="/pages/about.html">關於本站</a>　<a href="/pages/privacy.html">隱私權</a>　<a href="/pages/terms.html">服務條款</a>　<a href="/pages/contact.html">聯絡</a></footer>')
  $('input').value=query;$('input').oninput=e=>{query=e.target.value;grid()};grid();if(focus)$('input').focus()
 }
-const gear=arr=>arr?.length?'<div class="gear">'+arr.map(id=>button('ref',id,pic(book[id]?.icon)+esc(book[id]?.name||id))).join('')+'</div>':''
-const build=d=>group('起手裝備',gear(d.starterItems))+group('成裝順序',gear(d.items))+group('鞋子與附魔',gear(d.boots))+fmt(d.buildOrderNote)
+const gear=(arr,ordered=false)=>arr?.length?'<div class="gear">'+arr.map((id,i)=>button('ref',id,(ordered?'<span class="step">'+(i+1)+'</span>':'')+pic(book[id]?.icon,'eager')+'<span>'+esc(book[id]?.name||id)+'</span>')).join('')+'</div>':''
+const build=d=>group('起手裝備',gear(d.starterItems))+group('成裝順序',gear(d.items,true))+group('鞋子與附魔',gear(d.boots))+fmt(d.buildOrderNote)
 const fold=(title,body)=>`<details><summary>${esc(title)}</summary>${body}</details>`
 const sections=d=>map(d,(k,v)=>group(esc(k),fmt(v)))
 const skills=s=>fmt(s).replace(/[QWER]/g,c=>({Q:'1',W:'2',E:'3',R:'大絕'})[c])
 function guide(d){
+ fastNav()
  let aug=mode==='augment',std=mode==='standard'
- let content={'總覽':fmt(d.summary)+'<p>'+fmt(d.pilotNote)+'</p>',
+ let content={'總覽':'<p>'+fmt(d.summary)+'</p>'+ (d.pilotNote?'<p>'+fmt(d.pilotNote)+'</p>':'')+group(aug?'預設路線 · 前三件成裝':'前三件成裝',gear((aug?d.plans?.[0]:d)?.items?.slice(0,3),true))+group('技能優先順序',skills(d.skillOrder)),
  '出裝':aug?d.plans.map((p,i)=>(i?fold(p.title,fmt(p.trigger)+'<p>'+fmt(p.description)+'</p>'+build(p)):group(esc(p.title),fmt(p.trigger)+'<p>'+fmt(p.description)+'</p>'+build(p)))).join(''):build(d)}
  if(aug)content['增幅']=(d.categories||[]).map(c=>fold(c.tag+' · '+c.level,fmt(c.note))).join('')+(d.ratings||[]).map(v=>fold((v.tier||'')+'　'+(book[v.id]?.name||v.id),fmt(v.reason))).join('')
  else content['替換']=(d.situations||[]).map(s=>fold(s.label||s.name,fmt(s.trigger||s.condition)+fmt(s.reason)+(s.changes||[]).map(c=>group(esc(c.title),fmt(c.condition)+'<p>'+fmt(c.reason)+'</p>')).join('')+'<p>'+fmt(s.keepText)+'</p>'+fmt(s.warning))).join('')
@@ -144,34 +145,67 @@ function guide(d){
 }
 let data
 async function detail(){
- const ticket=++seq,h=hero
+ const ticket=++seq,h=hero;data=null;fastNav()
  if(!h.roles[role])role=Object.keys(h.roles)[0]
  guideAddress()
- main.innerHTML='<div class="title">'+button('back','','‹ 返回列表')+button('star','',stars.includes(h.id)?'已收藏':'＋ 收藏')+'</div>'+bar()+'<div class="identity">'+pic(h.pic)+'<div><small>'+esc(h.en)+'　／　7.3h</small><h1>'+h.name+'</h1>'+(mode==='rift'?map(h.roles,(k,v)=>button('role',k,lanes[k]+' · '+v,k===role,'chip')):modes[mode]+(mode==='standard'?' · '+h.aram:''))+'</div></div><div id="tabs">載入中…</div>'
- try{const res=await get(mode+'/'+h.id+(mode==='rift'?'-'+role:''));if(ticket!==seq)return;data=res;guide(res)}catch(e){if(ticket===seq)$('#tabs').innerHTML='攻略載入失敗，請重新選擇模式。';console.error(e)}
+ main.innerHTML='<div class="title">'+button('back','','‹ 返回列表')+button('star','',stars.includes(h.id)?'已收藏':'＋ 收藏',stars.includes(h.id))+'</div>'+bar()+'<div class="identity">'+pic(h.pic,'eager')+'<div><small>'+esc(h.en)+'　／　7.3h</small><h1>'+h.name+'</h1>'+(mode==='rift'?map(h.roles,(k,v)=>button('role',k,lanes[k]+' · '+v,k===role,'chip')):modes[mode]+(mode==='standard'?' · '+h.aram:''))+'</div></div><div id="tabs">載入中…</div>'
+ try{const res=await get(mode+'/'+h.id+(mode==='rift'?'-'+role:''));if(ticket!==seq)return;data=res;guide(res);remember()}catch(e){if(ticket===seq)$('#tabs').innerHTML='攻略載入失敗，請重新選擇模式。';console.error(e)}
 }
-let offset=0
+if('scrollRestoration' in history)history.scrollRestoration='manual'
+function remember(){
+ if(!list.length)return
+ const snapshot={v:2,page,mode,lane,query,sort,filter,tag,stage,order,task,y:scrollY,hero:hero?.id||null,role,tab,fromList:!!hero&&!!history.state?.fromList}
+ history.replaceState(snapshot,'',location.href)
+}
+async function restore(s){
+ if(s?.v!==2){tab=0;openRoute();return}
+ ;({page,mode,lane,query,sort,filter,tag,stage,order,task,role,tab}=s)
+ hero=list.find(h=>h.id===s.hero)||null
+ if(hero){nav();await detail()}else home()
+ scrollTo(0,s.y||0)
+}
+function newPage(){
+ remember()
+ history.pushState(null,'',location.search.includes('ads=preview')?'/?ads=preview':'/')
+}
+window.addEventListener('pagehide',remember)
+window.addEventListener('pageshow',e=>{if(e.persisted&&history.state?.v===2)scrollTo(0,history.state.y)})
+document.addEventListener('click',e=>{if(e.target.closest('a[href]'))remember()},true)
+function fastNav(){
+ if(!hero)return
+ $('nav').classList.add('guideNav');$('nav').innerHTML=button('return','','<span aria-hidden="true">‹</span>列表')+
+ ['總覽','出裝','符文'].map((label,i)=>button('jump',[0,1,3][i],label,tab===[0,1,3][i])).join('')+
+ button('top','','↑ 頂端')
+}
+
 document.addEventListener('click',e=>{
  let b=e.target.closest('button');if(!b||!list.length)return
  let a=b.dataset
  if('close'in a)return dialog.close()
  if('ref'in a){if(!dialog.open)trail=[];trail.push(a.ref);info(a.ref);return}
  if('prev'in a){trail.pop();info(trail.at(-1));return}
- if('browse'in a){page=1;lane=a.browse;mode='rift';query='';home();scrollTo(0,0);return}
- if('augdb'in a){page=2;a.filter='增幅裝置'}
+ if('browse'in a){newPage();page=1;lane=a.browse;mode='rift';query='';home();scrollTo(0,0);return}
+ if('augdb'in a){newPage();page=2;a.filter='增幅裝置'}
  if('filter'in a||'reset'in a){filter=a.filter||filter;tag=stage=order=query='';home();return}
  if('lane'in a&&page===6){task=a.lane;newPlay();return}
- if('page'in a||'home'in a){history.replaceState(null,'',location.search.includes('ads=preview')?'/?ads=preview':'/');page=+(a.page||0);query=tag=stage=order='';if(page!==5)lane='';if(page===0)mode='rift';sort=false;window.scrollTo(0,0);home(page===4);return}
- if('hero'in a){originLane=lane;originMode=mode;offset=scrollY;hero=list.find(h=>h.id===a.hero);role=lane;tab=0;window.scrollTo(0,0);history.pushState({hero:hero.id,fromList:true},'',location.href);detail();return}
- if('back'in a){if(history.state?.fromList)history.back();else{history.replaceState(null,'','/');page=1;home();scrollTo(0,0)}return}
- if('star'in a){stars=stars.includes(hero.id)?stars.filter(id=>id!==hero.id):[...stars,hero.id];try{localStorage.wrStars=JSON.stringify(stars)}catch{}b.textContent=stars.includes(hero.id)?'已收藏':'＋ 收藏';return}
- if('tab'in a){tab=+a.tab;guide(data);return}
- if('role'in a){role=a.role;detail();return}
+ if('page'in a||'home'in a){newPage();page=+(a.page||0);query=tag=stage=order='';if(page!==5)lane='';if(page===0)mode='rift';sort=false;window.scrollTo(0,0);home(page===4);return}
+ if('hero'in a){remember();hero=list.find(h=>h.id===a.hero);role=lane;tab=0;window.scrollTo(0,0);history.pushState({hero:hero.id,fromList:true},'',location.href);detail();return}
+ if('back'in a||'return'in a){if(history.state?.fromList)history.back();else{history.replaceState(null,'','/');page=1;home();scrollTo(0,0)}return}
+ if('star'in a){stars=stars.includes(hero.id)?stars.filter(id=>id!==hero.id):[...stars,hero.id];try{localStorage.wrStars=JSON.stringify(stars)}catch{}b.textContent=stars.includes(hero.id)?'已收藏':'＋ 收藏';b.setAttribute('aria-pressed',String(stars.includes(hero.id)));return}
+ if('top'in a){scrollTo(0,0);return}
+ if('tab'in a||'jump'in a){
+  if(!data||!hero)return
+  let y=$('#tabs').getBoundingClientRect().top
+  tab=+(a.tab??a.jump);guide(data)
+  if(y<0||'jump'in a||innerHeight<680)$('#tabs').scrollIntoView({block:'start'})
+  remember();return
+ }
+ if('role'in a){role=a.role;scrollTo(0,0);detail();return}
  if('mode'in a){if(page===5&&!hero)query='';mode=a.mode;tab=0;if(hero){detail();return}}
- if('lane'in a){lane=a.lane;query=''}
+ if('lane'in a){lane=a.lane;query='';if(scrollY>0)scrollTo(0,Math.max(0,document.querySelector('.roles').offsetTop-6))}
  
  if('sort'in a){sort=!sort;grid();return}
  home()
 })
-window.onpopstate=()=>{if(history.state?.hero){tab=0;openRoute();return}if(hero){lane=originLane;mode=originMode}home();scrollTo(0,offset)}
-Promise.all([get('catalog'),get('book'),get('stories')]).then(([l,b,a])=>{list=l;book=b;stories=a;openRoute()}).catch(()=>main.textContent='資料載入失敗，請重新整理。')
+window.onpopstate=e=>{if(dialog.open)dialog.close();restore(e.state)}
+Promise.all([get('catalog'),get('book'),get('stories')]).then(([l,b,a])=>{list=l;book=b;stories=a;restore(history.state)}).catch(()=>main.textContent='資料載入失敗，請重新整理。')

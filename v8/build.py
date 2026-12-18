@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,shutil,zipfile
 root=Path(__file__).resolve().parent
-out=root.parent.parent/'beta1-site'
+out=root.parent.parent/'beta2-site'
 out.mkdir(exist_ok=True)
 def load(n):return json.loads((root.parent/'assets/data'/(n+'.json')).read_text())
 def save(n,v):
@@ -53,6 +53,6 @@ for name in ['index.html','theme.css','core.css','app.js','vercel.json','robots.
  if (root/name).exists():shutil.copyfile(root/name,out/name)
 from migrate import migrate
 migrate(root,out,list(heroes.values()))
-with zipfile.ZipFile(out.parent/'wrguide-v8-beta1.zip','w',8) as z:
+with zipfile.ZipFile(out.parent/'wrguide-v8-beta2.zip','w',8) as z:
  for f in out.rglob('*'):
   if f.is_file():z.write(f,f.relative_to(out))
