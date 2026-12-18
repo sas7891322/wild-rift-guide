@@ -5,7 +5,7 @@ from urllib.parse import urlsplit,urljoin,parse_qs
 from lxml import html
 from PIL import Image
 src=Path(__file__).resolve().parents[1]
-out=src.parent/'beta9-site'
+out=src.parent/'beta10-site'
 def read(f):return json.loads(f.read_text())
 cat=read(out/'catalog.json')
 book=read(out/'book.json')
@@ -69,7 +69,7 @@ for folder in ['rift','standard','augment']:
      images.add(a['icon'])
  print(folder,len(files),'builds',plans)
 print('raster files',total,'unique inline icons',len(images),'fallback',sorted(missing))
-assert missing=={'鐵屑電磁盾','奇幻旅程'}
+assert not missing,missing
 archive='assets/data/logic-review-7.3f-v127.json'
 assert (src/archive).read_bytes()==(out/archive).read_bytes()
 # Read-only comparison with the source tree. Do not publish production files.
@@ -104,3 +104,15 @@ for f in docs+list(out.rglob('*.js')):
  assert all(s not in content for s in [publisher,'pagead2.googlesyndication.com','adsbygoogle.js','supabase.co','googletagmanager.com']),f
 assert not (out/'pages/auth-callback.html').exists()
 print('canonical',len(sourceUrls),'source redirects',len(sourceConf['redirects']),'verification files',len(verify),'preview isolated')
+# Match article structure, text and section anchors, in reading order.
+def sections(path):
+ d=html.parse(str(path),html.HTMLParser(encoding='utf-8'))
+ return [(e.tag,e.get('id'),''.join(e.text_content().split())) for e in d.xpath('//article//*[self::h2 or self::h3 or self::li or self::p]')]
+stories={p.name for p in (src/'articles').glob('*.html')}-{'index.html'}
+assert stories=={p.name for p in (out/'articles').glob('*.html')}-{'index.html'}
+nodes=0
+for name in stories:
+ original=sections(src/'articles'/name)
+ assert original and original==sections(out/'articles'/name),name
+ nodes+=len(original)
+print('article parity',len(stories),nodes)

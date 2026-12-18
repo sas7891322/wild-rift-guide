@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,shutil,zipfile
 root=Path(__file__).resolve().parent
-out=root.parent.parent/'beta9-site'
+out=root.parent.parent/'beta10-site'
 out.mkdir(exist_ok=True)
 def load(n):return json.loads((root.parent/'assets/data'/(n+'.json')).read_text())
 def save(n,v):
@@ -10,6 +10,8 @@ import base64,subprocess,functools
 @functools.lru_cache(None)
 def skill_icon(s):
  f=root.parent/s.split('?')[0].lstrip('./')
+ if f.name in ("rumble_03.webp","bard_04.png"):
+  f=root/("shield.png" if f.name=="rumble_03.webp" else "portal.png")
  try:data=subprocess.check_output(['convert',str(f),'-thumbnail','64x64>','-quality','78','webp:-'])
  except subprocess.CalledProcessError:print("unreadable",f);return ""
  return 'data:image/webp;base64,'+base64.b64encode(data).decode()
@@ -77,6 +79,6 @@ from migrate import migrate
 migrate(root,out,list(heroes.values()))
 config=out/'vercel.json'
 config.write_text(config.read_text().replace("default-src 'self';", "default-src 'self'; img-src 'self' data:;"))
-with zipfile.ZipFile(out.parent/'wrguide-v8-beta9.zip','w',8) as z:
+with zipfile.ZipFile(out.parent/'wrguide-v8-beta10.zip','w',8) as z:
  for f in out.rglob('*'):
   if f.is_file():z.write(f,f.relative_to(out))

@@ -1,5 +1,5 @@
-# WRGuide 8.0 Beta 9 ｜ 2026-12-18
-僅用 v8-development/v8。安裝 ImageMagick（convert）及 Python 套件 lxml 後，執行 python3 v8/build.py 讀取同一份原始碼的 assets，輸出至儲存庫外的 beta9-site 和 wrguide-v8-beta9.zip。獨立測試專案只用產出的 ZIP，不部署儲存庫根目錄。避免將本目錄的 robots.txt 或 vercel.json 套到正式網站。
+# WRGuide 8.0 Beta 10 ｜ 2026-12-18
+僅用 v8-development/v8。安裝 ImageMagick（convert）及 Python 套件 lxml 後，執行 python3 v8/build.py 讀取同一份原始碼的 assets，輸出至儲存庫外的 beta10-site 和 wrguide-v8-beta10.zip。獨立測試專案只用產出的 ZIP，不部署儲存庫根目錄。避免將本目錄的 robots.txt 或 vercel.json 套到正式網站。
 ## 完成
 7.3h 資料快照、三模式首頁、五路、分類攻略、搜尋、收藏、資料卡和固定導覽。五種視窗以 Chromium 測試。無廣告、統計及登入。僅提供 7.3h 資料，位置任務待確認。
 ## 待辦
@@ -101,3 +101,15 @@ Chromium 測試 320、390、430、768、1440 及 844×390 橫向視窗，另檢�
 - 再比對最新 main。正式版本須另行準備 robots.txt、Sitemap、ads.txt、Google 驗證、正式廣告、網域轉址、分享網域及各頁索引規則。不可整包覆蓋。
 - 會員登入、驗證回呼、資料庫同步、玩家配對、贊助、iOS Safari 實機及社群預覽尚待驗證。
 - 藍寶與巴德兩張原始技能圖仍損壞。攻略、五路任務、裝備工具規則待 8.0 校正。完成後須先取得站主確認。
+
+## WRGuide Beta 10｜2026-12-18 測試包驗收
+
+本次以 main 823e9886 的 7.3h 資料及 Beta 9 為基準。只限 wrguide-v8-development，正式站未切換。
+
+- 藍寶「鐵屑電磁盾」與巴德「奇幻旅程」原始檔損壞，舊版 v100 備份也無可用完整圖檔。改用本站自繪圖示，保留原檔。720 張內嵌技能圖皆可解碼。Chromium 在 320、390、430、768、844 橫向及 1440 像素寬驗證兩位英雄與吉茵珂絲各五張技能圖和分頁操作。
+- 10 篇原創文章逐篇比對 205 個標題、段落和清單項目的順序、文字及 ID。範圍限此版原始碼 articles 目錄。
+- 536 個 HTML、1,069 個站內目標、493 個分享頁。144 位英雄、205 個分路對應，標準 ARAM 和符文大亂鬥各 144 份。來源 37 個 canonical、8 條轉址、驗證檔及廣告發行商檢查通過。測試站保留 noindex，24 組廣告模擬測試通過。收藏匯出、匯入與取消測試通過。
+- 重跑方式為在完整儲存庫根目錄依序執行 python3 v8/build.py 與 python3 v8/audit.py，需 ImageMagick convert、lxml、Pillow。瀏覽器測試另行執行。
+- 開發分支 v8/ 新增 portal.png、shield.png 及各自的 SVG 原稿。更新 build.py、audit.py、migrate.py、index.html、V8-PROGRESS.md。沒有刪除檔案。
+- 本次不進入 RC。仍需實機 Safari、正式服務與廣告驗證、最新資料同步及 8.0 官方校正。正式切換須另經站主確認。
+- 三種模式共 3,368 次分頁渲染，未發現例外或未定義文字。
