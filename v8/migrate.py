@@ -1,0 +1,87 @@
+"""Beta only. Run through build.py with lxml installed."""
+import json,re
+from html import escape
+from lxml import html,etree
+from urllib.parse import urljoin,urlsplit
+def migrate(root,out,heroes):
+ src=root.parent
+ origin='https://www.wrguide.com'
+ def read(f):return json.loads((src/f).read_text())
+ def put(path,text):
+  f=out/path.lstrip('/');f.parent.mkdir(exist_ok=True,parents=True);f.write_text(text)
+ def doc(path):return html.parse(str(src/path.lstrip('/')),html.HTMLParser(encoding='utf-8'))
+ def title(d):return ' '.join(''.join(d.xpath('//h1[1]//text()') or d.xpath('//title/text()')).split())
+ def meta(path,t,desc=''):
+  return '<title>'+escape(t)+'</title><link rel="canonical" href="'+origin+path+'"><meta name="description" content="'+escape(desc or t,quote=True)+'">'
+ nav='<div class="readerNav"><a href="/">英雄攻略</a><a href="/articles/">原創文章</a><a href="/pages/patch.html">官方公告</a><a href="/pages/changelog.html">本站更新</a></div>'
+ def wrap(path,t,body,desc=''):
+  return '<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">'+meta(path,t+'｜WRGuide',desc)+'<link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/core.css"></head><body class="reader"><header><a href="/" class="brand">WRGUIDE</a><small>8.0　BETA 1</small></header>'+nav+'<main>'+body+'</main><footer><a href="/pages/privacy.html">隱私權</a>　<a href="/pages/terms.html">服務條款</a>　<a href="#">回頂端 ↑</a></footer></body></html>'
+ index=(out/'index.html').read_text()
+ def shell(path):
+  name='激鬥峽谷攻略' if path=='/' else title(doc(path))
+  put('index.html' if path=='/' else path,re.sub('<title>.*?</title>',lambda _:meta(path,name+'｜WRGuide'),index))
+ app=['/','/aram.html','/aram-hero.html','/aram-augments.html','/summoners-rift.html']+['/pages/'+n+'.html' for n in ['items','runes','spells','heroes']]
+ for path in app:shell(path)
+ urls={k:[urlsplit(x).path for x in etree.parse(str(src/k)).xpath('//*[local-name()="loc"]/text()')] for k in ['sitemap.xml','sitemap-editorial.xml']}
+ allpaths=set(sum(urls.values(),[]))
+ share={'/share/heroes/'+i+'.html' for h in heroes for i in h['legacy'].values()}|{'/share/aram/'+h['id']+'.html' for h in heroes}
+ old={'/'+str(p.relative_to(src)) for p in (src/'share').glob('*/*.html')}
+ assert old==share,(old-share,share-old)
+ conf=read('vercel.json')
+ test=json.loads((out/'vercel.json').read_text())
+ test['redirects']=[dict(x,permanent=False) for x in conf['redirects']]
+ test['rewrites']=[{'source':'/share/'+n+'/:slug.html','destination':'/index.html'} for n in ['heroes','aram']]
+ put('vercel.json',json.dumps(test,ensure_ascii=False))
+ articles=[]
+ for path in sorted(allpaths-set(app)-{'/articles/'}):
+  d=doc(path);t=title(d);isarticle=path.startswith('/articles/')
+  main=d.xpath('//main')[0]
+  for e in main.xpath('.//script|.//style|.//ins|.//iframe|.//noscript|.//form|.//button|.//input|.//select|.//svg|.//img|.//nav|.//aside|.//textarea|.//*[@hidden]'):e.drop_tree()
+  for e in list(main.iterdescendants()):
+   if not isinstance(e.tag,str):continue
+   href=e.get('href','');ident=e.get('id');e.attrib.clear()
+   if ident:e.set('id',ident)
+   if e.tag=='a':
+    u=urlsplit(urljoin(origin+path,href))
+    if u.netloc in ['wrguide.com','www.wrguide.com','wild-rift-guide.vercel.app']:
+     target=u.path
+     if target=='/articles/index.html':target='/articles/'
+     if target in allpaths|share|set(app)|{'/index.html'}:e.set('href',target+('?'+u.query if u.query else '')+('#'+u.fragment if u.fragment else ''))
+    elif u.scheme in ('https','mailto'):e.set('href',u.geturl());e.set('rel','noopener noreferrer')
+   if e.tag not in 'h1 h2 h3 h4 p ol ul li a b strong i em section article div details summary span small table tr th td tbody thead br time code blockquote hr'.split():e.drop_tag()
+  body=''.join(html.tostring(x,encoding='unicode') for x in main if isinstance(x.tag,str))
+  if not main.xpath('.//h1'):body='<h1>'+escape(t)+'</h1>'+body
+  if isarticle:
+   toc=''.join('<a href="#'+escape(e.get('id'))+'">'+escape(''.join(e.itertext()))+'</a>' for e in main.xpath('.//article//h2[@id]'))
+   if toc:body=body.replace('<article>','<details class="toc"><summary>文章目錄</summary>'+toc+'</details><article>',1)
+   articles.append(dict(title=t,path=path,summary=''.join(d.xpath('//meta[@name="description"]/@content'))))
+   body+='<div class="adslot" data-placement="article-end" hidden>文章末端廣告預覽</div><a class="more" href="/articles/">返回原創文章 ›</a>'
+  if path=='/pages/support.html':body='<p class="note">此為測試頁，未開啟收款。</p>'+body
+  if path=='/pages/players.html':body='<h1>玩家找隊友</h1><article>測試站停用登入與玩家配對服務。</article>'
+  if path=='/pages/patch.html':
+   links=''
+   for f in sorted((src/'assets/data').glob('official-*.json'),reverse=True):
+    x=json.loads(f.read_text());href=x['source'];assert href.startswith('https://wildrift.leagueoflegends.com/')
+    links+='<a class="story" href="'+escape(href)+'"><small>'+x.get('published',x.get('sourceDate',''))+'　RIOT GAMES ↗</small><b>《激鬥峽谷》'+x['patch']+' 版本公告</b></a>'
+   body='<h1>官方版本公告</h1><p>收錄至 7.3h，點選前往 Riot 原文。</p>'+links+'<details><summary>本站歷史版本整理</summary>'+body+'</details>'
+  if path=='/pages/changelog.html':
+   notes=read('assets/data/patch.json')['notes']
+   body='<h1>本站更新紀錄</h1><article><h3>8.0 Beta 1 · 測試站</h3>整合原創文章、公告、舊連結及五路共用任務欄位。正式攻略仍為 7.3h。</article>'+''.join('<p class="story">'+escape(x)+'</p>' for x in notes)+'<details><summary>歷史更新全文</summary>'+body+'</details>'
+  if path in ['/pages/patch.html','/pages/changelog.html']:
+   body=body.replace('<h1>','<h2>').replace('</h1>','</h2>').replace('<h2>','<h1>',1).replace('</h2>','</h1>',1)
+  put(path,wrap(path,t,body,''.join(d.xpath('//meta[@name="description"]/@content'))))
+ assert len(articles)==10
+ put('articles/index.html',wrap('/articles/','原創攻略','<section class="banner"><small>WRGUIDE　／　戰術筆記</small><h1>原創攻略</h1><p>從對線、資源掌握到團戰決策</p></section>'+''.join('<a class="story" href="'+a['path']+'"><b>'+escape(a['title'])+'</b><p>'+escape(a['summary'])+'</p></a>' for a in articles)))
+ put('ad-preview.js',"""if(new URLSearchParams(location.search).get('ads')==='preview'){document.querySelectorAll('.adslot').forEach(s=>s.hidden=false)}""")
+ for a in articles:
+  f=out/a['path'].lstrip('/')
+  f.write_text(f.read_text().replace('</body>','<script src="/ad-preview.js"></script></body>'))
+ put('stories.json' ,json.dumps(articles,ensure_ascii=False))
+ for p in allpaths:
+  f=out/p.lstrip('/')
+  if f.is_dir():f=f/'index.html'
+  assert f.is_file(),p
+  d=html.parse(str(f));assert d.xpath('//link[@rel="canonical"]/@href')==[origin+p],p
+  assert d.xpath('//meta[@name="robots" and contains(@content,"noindex")]')
+  assert not d.xpath('//script[not(@src="/app.js" or @src="/ad-preview.js")]|//ins|//iframe')
+ print('Sitemaps',[(k,len(v)) for k,v in urls.items()],'unique',len(allpaths),'share',len(share))

@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,shutil,zipfile
 root=Path(__file__).resolve().parent
-out=root.parent.parent/'alpha3-site'
+out=root.parent.parent/'beta1-site'
 out.mkdir(exist_ok=True)
 def load(n):return json.loads((root.parent/'assets/data'/(n+'.json')).read_text())
 def save(n,v):
@@ -40,7 +40,7 @@ for x in load('aram/heroes')['heroes']:
  save('standard/'+i,{**pick(x,'summary skillOrder skillNote playstyle buildOrderNote'),**gear(x),'situations':[pick(s,'name reason condition') for s in x.get('situationalItems',[])]})
  a=x['aaaAram'];save('augment/'+i,{**pick(a,'summary pilotNote playstyle sharedWithStandard'),'categories':a.get('augmentCategoryDecision',{}).get('categories',[]),'plans':[{**pick(s,'title trigger description'),**gear(s)} for s in a['buildPlans']],'ratings':[pick(s,'id tier reason') for s in a.get('augmentCompatibility',{}).get('ratings',[])],'runes':ids(x['runes']),'spells':ids(x['spells'])})
 for x in load('heroes')['heroes']+[load('hwei-profile')]:
- h=heroes[x['name']];r=x['roleId'];assert r not in h['roles'];h['roles'][r]=x['tier']
+ h=heroes[x['name']];r=x['roleId'];assert r not in h['roles'];h['roles'][r]=x['tier'];h.setdefault("legacy",{})[r]=x["id"]
  save('rift/'+h['id']+'-'+r,{**pick(x,'summary skillOrder skillSequence playstyle combos matchups'),**gear(x),'situations':[pick(s,'label trigger changes keepText warning') for s in x.get('matchupAdjustments',{}).get('situations',[])]})
 assert len(heroes)==144 and sum(len(h['roles']) for h in heroes.values())==205
 assert len({x['id'] for x in heroes.values()})==144
@@ -51,6 +51,8 @@ assert [sum(x['group']==g for x in book.values()) for g in ['裝備','符文','�
 save('catalog',list(heroes.values()));save('book',book)
 for name in ['index.html','theme.css','core.css','app.js','vercel.json','robots.txt','sun.svg']:
  if (root/name).exists():shutil.copyfile(root/name,out/name)
-with zipfile.ZipFile(out.parent/'wrguide-v8-alpha3.zip','w',8) as z:
+from migrate import migrate
+migrate(root,out,list(heroes.values()))
+with zipfile.ZipFile(out.parent/'wrguide-v8-beta1.zip','w',8) as z:
  for f in out.rglob('*'):
   if f.is_file():z.write(f,f.relative_to(out))
