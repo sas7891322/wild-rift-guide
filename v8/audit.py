@@ -1,0 +1,66 @@
+"""Run python v8/audit.py after building the isolated preview."""
+import json,base64,io
+from pathlib import Path
+from urllib.parse import urlsplit,urljoin,parse_qs
+from lxml import html
+from PIL import Image
+src=Path(__file__).resolve().parents[1]
+out=src.parent/'beta7-site'
+def read(f):return json.loads(f.read_text())
+cat=read(out/'catalog.json')
+book=read(out/'book.json')
+conf=read(out/'vercel.json')
+legacy={k for h in cat for k in h['legacy'].values()}
+ids={h['id'] for h in cat}
+share={'/share/heroes/'+k+'.html' for k in legacy}|{'/share/aram/'+k+'.html' for k in ids}
+assert len(share)==349
+assert {x['source'] for x in conf['rewrites']}=={'/share/heroes/:slug.html','/share/aram/:slug.html'}
+assert all((out/urlsplit(r['destination']).path.lstrip('/')).is_file() for r in conf['redirects'])
+assert any(h['key']=='X-Robots-Tag' and 'noindex' in h['value'] for h in conf['headers'][0]['headers'])
+assert 'Disallow: /' in (out/'robots.txt').read_text()
+assert not (out/'ads.txt').exists()
+links=set();docs=list(out.rglob('*.html'))
+for f in docs:
+ d=html.parse(str(f))
+ assert not d.xpath('//a[not(@href)]|//iframe|//ins|//script[starts-with(@src,"http")]'),f
+ assert d.xpath('//meta[@name="robots" and contains(@content,"noindex")]'),f
+ for link in d.xpath('//a/@href|//img/@src|//script/@src|//link[not(@rel="canonical")]/@href'):
+  u=urlsplit(urljoin('/'+str(f.relative_to(out)),link))
+  if u.scheme or u.netloc:continue
+  path=out/u.path.lstrip('/')
+  assert u.path in share or (path/'index.html' if path.is_dir() else path).is_file(),(f,link)
+  if u.fragment:assert html.parse(str(path)).xpath('//*[@id=$id]',id=u.fragment),(f,link)
+  q=parse_qs(u.query)
+  if 'hero' in q:assert q['hero'][0] in ids|legacy,link
+  if 'id' in q:assert q['id'][0] in ids,link
+  links.add(u.geturl())
+print('HTML',len(docs),'local targets',len(links),'share',len(share))
+images=set();missing=set();total=0
+for f in (out/'assets/images').rglob('*'):
+ if f.is_file() and f.suffix!='.svg':
+  with Image.open(f) as im:im.load()
+  total+=1
+for x in book.values():
+ if x.get('icon'):assert (out/x['icon']).is_file()
+ else:assert x['group']=='增幅裝置'
+for folder in ['rift','standard','augment']:
+ files=list((out/folder).glob('*.json'))
+ plans=0
+ for f in files:
+  d=read(f)
+  assert d['summary'] and d['runes'] and d['spells']
+  for p in d.get('plans',[d]):
+   assert len(p['items'])==5 and all(k in book for k in p['items'])
+   plans+=1
+  if folder=='rift':
+   assert len(d['abilities'])==5 and d['skillSequence'] and d['combos'] and d['matchups']
+   for a in d['abilities']:
+    if not a['icon']:missing.add(a['title']);continue
+    if a['icon'] not in images:
+     with Image.open(io.BytesIO(base64.b64decode(a['icon'].split(',')[1]))) as im:im.load()
+     images.add(a['icon'])
+ print(folder,len(files),'builds',plans)
+print('raster files',total,'unique inline icons',len(images),'fallback',sorted(missing))
+assert missing=={'鐵屑電磁盾','奇幻旅程'}
+archive='assets/data/logic-review-7.3f-v127.json'
+assert (src/archive).read_bytes()==(out/archive).read_bytes()

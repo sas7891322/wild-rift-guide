@@ -55,7 +55,12 @@ const previewAd=id=>new URLSearchParams(location.search).get('ads')==='preview'?
 function openRoute(){
  let path=location.pathname,p=new URLSearchParams(location.search)
  let databases={'/pages/items.html':'裝備','/pages/runes.html':'符文','/pages/spells.html':'召喚師技能','/aram-augments.html':'增幅裝置'}
- if(databases[path]){page=2;filter=databases[path];home();return}
+ if(databases[path]){
+  page=2;filter=databases[path];home()
+  const id=p.get('item'),ticket=seq
+  if(id)loadBook().then(()=>{if(ticket===seq&&book[id]?.group===filter){trail=[id];info(id)}}).catch(()=>{})
+  return
+ }
  let aram=path.startsWith('/share/aram/')||path.startsWith('/aram')
  let key=path.startsWith('/share/')?path.split('/').pop().replace(/\.html$/,''):p.get(aram?'id':'hero')
  mode=aram?(p.get('mode')==='aaa'?'augment':'standard'):'rift'
@@ -85,6 +90,12 @@ function dropdown(key,title,values,active){
  return '<select aria-label="'+title+'" data-select="'+key+'"><option value="">'+title+'</option>'+values.map(v=>'<option '+(v===active?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select>'
 }
 function dbPage(){
+ if(!bookReady){
+  const ticket=seq
+  main.innerHTML='<p role="status">正在載入資料庫…</p>'
+  loadBook().then(()=>{if(ticket===seq)dbPage()}).catch(()=>{if(ticket===seq)main.innerHTML=retryBox()})
+  return
+ }
  let rows=Object.values(book).filter(v=>v.group===filter),keys=[...new Set(rows.flatMap(tags))]
  let controls=keys.length?dropdown('tag',filter==='增幅裝置'?'全部標籤':'全部類別',keys,tag):''
  if(filter==='裝備')controls+=dropdown('stage','全部階段',[...new Set(rows.map(v=>v.stage))],stage)+dropdown('order','預設排序',['價格低到高','價格高到低'],order)
@@ -113,7 +124,7 @@ function grid(){
  let refs=showAll||page===2?map(book,(k,v)=>(showAll||v.group===filter)&&norm(v.name).includes(q)?ref(k,v):''):''
  if(showAll)refs+=stories.filter(x=>norm(x.title+x.summary).includes(q)).map(x=>'<a class="story" href="'+x.path+'"><small>原創攻略</small><b>'+esc(x.title)+'</b></a>').join('')
  let canSort=!q&&(mode==='standard'||mode==='rift'&&lane)
- $('#results').innerHTML=(rows.length?`<div class="title"><h2>${q?'搜尋結果':page===3?'我的收藏':mode==='rift'&&lane?lanes[lane]:'全部英雄'}<small>${rows.length} 位</small></h2>${canSort?button('sort','',sort?'依評級 ↓':'依評級排序'):'<small>7.3h 快照</small>'}</div><div class="grid">`+rows.map(h=>button('hero',h.id,pic(h.pic)+(tier(h)&&!showAll?'<em data-tier="'+tier(h)+'">'+tier(h)+'</em>':'')+'<span>'+esc(h.name)+'</span>',false,'card')).join('')+'</div>':'')+refs+(!rows.length&&!refs?'<p class="note">'+(page===3&&!stars.length?'還沒有收藏。打開英雄攻略，點選「收藏」即可加入。':'找不到符合條件的資料，請換個關鍵字。')+'</p>':'')
+ $('#results').innerHTML=(rows.length?`<div class="title"><h2>${q?'搜尋結果':page===3?'我的收藏':mode==='rift'&&lane?lanes[lane]:'全部英雄'}<small>${rows.length} 位</small></h2>${canSort?button('sort','',sort?'依評級 ↓':'依評級排序'):'<small>7.3h 快照</small>'}</div><div class="grid">`+rows.map(h=>button('hero',h.id,pic(h.pic)+(tier(h)&&!showAll?'<em data-tier="'+tier(h)+'">'+tier(h)+'</em>':'')+'<span>'+esc(h.name)+'</span>',false,'card')).join('')+'</div>':'')+refs+(showAll&&(!bookReady||!storiesReady)?(extraError?retryBox():'<p role="status">繼續搜尋資料庫與文章…</p>'):!rows.length&&!refs?'<p class="note">'+(page===3&&!stars.length?'還沒有收藏。打開英雄攻略，點選「收藏」即可加入。':'找不到符合條件的資料，請換個關鍵字。')+'</p>':'')
 }
 function home(focus=false){
  document.title='WRGuide｜激鬥峽谷攻略'
@@ -200,9 +211,9 @@ async function detail(){
  if(!h.roles[role])role=Object.keys(h.roles)[0]
  guideAddress()
  main.innerHTML='<div class="title">'+button('back','','‹ 返回列表')+button('share','','分享')+button('star','',stars.includes(h.id)?'已收藏':'＋ 收藏',stars.includes(h.id))+'</div>'+bar()+'<div class="identity">'+pic(h.pic,'eager')+'<div><small>'+esc(h.en)+'　／　7.3h</small><h1>'+h.name+'</h1>'+(mode==='rift'?map(h.roles,(k,v)=>button('role',k,lanes[k]+' · '+v,k===role,'chip')):modes[mode]+(mode==='standard'?' · '+h.aram:''))+'</div></div><div id="tabs">載入中…</div>'
- try{const res=await get(mode+'/'+h.id+(mode==='rift'?'-'+role:''));if(ticket!==seq)return;data=res;guide(res)
+ try{const [res]=await Promise.all([get(mode+'/'+h.id+(mode==='rift'?'-'+role:'')),loadBook()]);if(ticket!==seq)return;data=res;guide(res)
  if(pendingJump){pendingJump=false;$('#tabs').scrollIntoView({block:'start'})}
- remember()}catch(e){if(ticket===seq)$('#tabs').innerHTML='攻略載入失敗，請重新選擇模式。';console.error(e)}
+ remember()}catch(e){if(ticket===seq)$('#tabs').innerHTML=retryBox();console.error(e)}
 }
 if('scrollRestoration' in history)history.scrollRestoration='manual'
 function remember(){
@@ -234,6 +245,7 @@ function fastNav(){
 document.addEventListener('click',e=>{
  let b=e.target.closest('button');if(!b||!list.length)return
  let a=b.dataset
+ if('retry'in a){if(hero)detail();else if(page===2)dbPage();else{loadExtras();grid()}return}
  if('close'in a)return dialog.close()
  if('ref'in a){if(!dialog.open)trail=[];trail.push(a.ref);info(a.ref);return}
  if('prev'in a){trail.pop();info(trail.at(-1));return}
@@ -280,4 +292,23 @@ document.addEventListener('click',e=>{
  home()
 })
 window.onpopstate=e=>{if(dialog.open)dialog.close();restore(e.state)}
-Promise.all([get('catalog'),get('book'),get('stories')]).then(([l,b,a])=>{list=l;book=b;stories=a;restore(history.state)}).catch(()=>main.textContent='資料載入失敗，請重新整理。')
+let bookReady=false,storiesReady=false,bookRequest,storyRequest,extraError=false
+const retryBox=()=>'<p role="alert">部分資料載入失敗。'+button('retry','','重新載入',false,'chip')+'</p>'
+function loadBook(){
+ if(!bookRequest)bookRequest=get('book').then(v=>{book=v;bookReady=true}).catch(e=>{bookRequest=null;throw e})
+ return bookRequest
+}
+function loadExtras(){
+ extraError=false
+ if(!storyRequest)storyRequest=get('stories').then(v=>{stories=v;storiesReady=true}).catch(e=>{storyRequest=null;throw e})
+ for(const req of [loadBook(),storyRequest])req.catch(()=>{extraError=true}).then(()=>{
+  if(query&&!hero&&[0,1,4].includes(page)&&$('#results'))grid()
+ })
+}
+if(['/summoners-rift.html','/aram-augments.html'].includes(location.pathname)&&/^#(updates|official-73[a-h]?|official-reksai|aaa-patch-73a|site-73[a-h])$/.test(location.hash)){
+ location.replace('/pages/history.html'+location.hash)
+}else get('catalog').then(l=>{
+ list=l
+ restore(history.state)
+ loadExtras()
+}).catch(()=>{main.innerHTML='<p role="alert">英雄名錄載入失敗。<a href="">重新整理</a></p>'})

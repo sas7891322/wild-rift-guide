@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,shutil,zipfile
 root=Path(__file__).resolve().parent
-out=root.parent.parent/'beta6-site'
+out=root.parent.parent/'beta7-site'
 out.mkdir(exist_ok=True)
 def load(n):return json.loads((root.parent/'assets/data'/(n+'.json')).read_text())
 def save(n,v):
@@ -19,7 +19,8 @@ def icon(s):
  f=root.parent/path
  if not f.is_file():print('missing',path);return ''
  dst=out/path;dst.parent.mkdir(parents=True,exist_ok=True)
- if not dst.exists():
+ if f.suffix==".svg":shutil.copyfile(f,dst)
+ else:
   try:subprocess.run(['convert',str(f),'-thumbnail','128x128>','-strip','-quality','82',str(dst)],check=True)
   except subprocess.CalledProcessError:shutil.copyfile(f,dst)
  return path
@@ -76,6 +77,6 @@ from migrate import migrate
 migrate(root,out,list(heroes.values()))
 config=out/'vercel.json'
 config.write_text(config.read_text().replace("default-src 'self';", "default-src 'self'; img-src 'self' data:;"))
-with zipfile.ZipFile(out.parent/'wrguide-v8-beta6.zip','w',8) as z:
+with zipfile.ZipFile(out.parent/'wrguide-v8-beta7.zip','w',8) as z:
  for f in out.rglob('*'):
   if f.is_file():z.write(f,f.relative_to(out))

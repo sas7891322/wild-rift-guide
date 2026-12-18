@@ -15,7 +15,7 @@ def migrate(root,out,heroes):
   return '<title>'+escape(t)+'</title><link rel="canonical" href="'+origin+path+'"><meta name="description" content="'+escape(desc or t,quote=True)+'">'
  nav='<div class="readerNav"><a href="/">英雄攻略</a><a href="/articles/">原創文章</a><a href="/pages/patch.html">官方公告</a><a href="/pages/changelog.html">本站更新</a></div>'
  def wrap(path,t,body,desc=''):
-  return '<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">'+meta(path,t+'｜WRGuide',desc)+'<link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/core.css"></head><body class="reader"><header><a href="/" class="brand">WRGUIDE</a><small>8.0　BETA 6</small></header>'+nav+'<main>'+body+'</main><footer><a href="/pages/privacy.html">隱私權</a>　<a href="/pages/terms.html">服務條款</a>　<a href="#">回頂端 ↑</a></footer></body></html>'
+  return '<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">'+meta(path,t+'｜WRGuide',desc)+'<link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/core.css"></head><body class="reader"><header><a href="/" class="brand">WRGUIDE</a><small>8.0　BETA 7</small></header>'+nav+'<main>'+body+'</main><footer><a href="/pages/privacy.html">隱私權</a>　<a href="/pages/terms.html">服務條款</a>　<a href="#">回頂端 ↑</a></footer></body></html>'
  index=(out/'index.html').read_text()
  def shell(path):
   name='激鬥峽谷攻略' if path=='/' else title(doc(path))
@@ -32,6 +32,8 @@ def migrate(root,out,heroes):
  test['redirects']=[dict(x,permanent=False) for x in conf['redirects']]
  test['rewrites']=[{'source':'/share/'+n+'/:slug.html','destination':'/index.html'} for n in ['heroes','aram']]
  put('vercel.json',json.dumps(test,ensure_ascii=False))
+ archive='/assets/data/logic-review-7.3f-v127.json'
+ put(archive,(src/archive.lstrip('/')).read_text())
  articles=[]
  for path in sorted(allpaths-set(app)-{'/articles/'}):
   d=doc(path);t=title(d);isarticle=path.startswith('/articles/')
@@ -53,8 +55,11 @@ def migrate(root,out,heroes):
     u=urlsplit(urljoin(origin+path,href))
     if u.netloc in ['wrguide.com','www.wrguide.com','wild-rift-guide.vercel.app']:
      target=u.path
+     if u.fragment and target in ('/summoners-rift.html','/aram-augments.html'):
+      e.set('href','/pages/history.html#'+u.fragment)
+      continue
      if target=='/articles/index.html':target='/articles/'
-     if target in allpaths|share|set(app)|{'/index.html'}:e.set('href',target+('?'+u.query if u.query else '')+('#'+u.fragment if u.fragment else ''))
+     if target in allpaths|share|set(app)|{'/index.html','/pages/build-check.html',archive}:e.set('href',target+('?'+u.query if u.query else '')+('#'+u.fragment if u.fragment else ''))
     elif u.scheme in ('https','mailto'):e.set('href',u.geturl());e.set('rel','noopener noreferrer')
    if e.tag not in 'input h1 h2 h3 h4 p ol ul li a b strong i em section article div details summary span small table tr th td tbody thead br time code blockquote hr'.split():e.drop_tag()
   body=''.join(html.tostring(x,encoding='unicode') for x in main if isinstance(x.tag,str))
@@ -71,10 +76,10 @@ def migrate(root,out,heroes):
    for f in sorted((src/'assets/data').glob('official-*.json'),reverse=True):
     x=json.loads(f.read_text());href=x['source'];assert href.startswith('https://wildrift.leagueoflegends.com/')
     links+='<a class="story" href="'+escape(href)+'"><small>'+x.get('published',x.get('sourceDate',''))+'　RIOT GAMES ↗</small><b>《激鬥峽谷》'+x['patch']+' 版本公告</b></a>'
-   body='<h1>官方版本公告</h1><p>收錄至 7.3h，點選前往 Riot 原文。</p>'+links+'<details><summary>本站歷史版本整理</summary>'+body+'</details>'
+   body='<h1>官方版本公告</h1><a class="story" href="/pages/history.html#updates">歷史數值與校正紀錄 ›</a><p>收錄至 7.3h，點選前往 Riot 原文。</p>'+links+'<details><summary>本站歷史版本整理</summary>'+body+'</details>'
   if path=='/pages/changelog.html':
    notes=read('assets/data/patch.json')['notes']
-   body='<h1>本站更新紀錄</h1><article><h3>8.0 Beta 6 · 測試站</h3>調整首頁黑金主題、英雄評級標籤與攻略閱讀層次。</article><article><h3>8.0 Beta 5 · 測試站</h3>手機分路列固定、技能說明快速跳轉、分類定位與分路名稱調整。</article><article><h3>8.0 Beta 4 · 測試站</h3>恢復 7.3f、7.3g 紀錄搜尋，改善手機瀏覽及廣告預覽。</article><article><h3>8.0 Beta 3 · 測試站</h3>補回技能、對局筆記、配裝檢查及標準 ARAM 平衡資訊。</article><article><h3>8.0 Beta 2 · 測試站</h3>調整手機首頁、裝備順序與分頁導覽，保留返回前的分路及瀏覽位置。</article><article><h3>8.0 Beta 1 · 測試站</h3>整合原創文章、公告、舊連結及五路共用任務欄位。正式攻略仍為 7.3h。</article>'+''.join('<p class="story">'+escape(x)+'</p>' for x in notes)+'<details><summary>歷史更新全文</summary>'+body+'</details>'
+   body='<h1>本站更新紀錄</h1><article><h3>8.0 Beta 7 · 測試站</h3>英雄名單優先顯示，補回歷史校正 JSON 及五件成裝檢查連結。</article><article><h3>8.0 Beta 6 · 測試站</h3>調整首頁黑金主題、英雄評級標籤與攻略閱讀層次。</article><article><h3>8.0 Beta 5 · 測試站</h3>手機分路列固定、技能說明快速跳轉、分類定位與分路名稱調整。</article><article><h3>8.0 Beta 4 · 測試站</h3>恢復 7.3f、7.3g 紀錄搜尋，改善手機瀏覽及廣告預覽。</article><article><h3>8.0 Beta 3 · 測試站</h3>補回技能、對局筆記、配裝檢查及標準 ARAM 平衡資訊。</article><article><h3>8.0 Beta 2 · 測試站</h3>調整手機首頁、裝備順序與分頁導覽，保留返回前的分路及瀏覽位置。</article><article><h3>8.0 Beta 1 · 測試站</h3>整合原創文章、公告、舊連結及五路共用任務欄位。正式攻略仍為 7.3h。</article>'+''.join('<p class="story">'+escape(x)+'</p>' for x in notes)+'<details><summary>歷史更新全文</summary>'+body+'</details>'
   if path in ['/pages/patch.html','/pages/changelog.html']:
    body=body.replace('<h1>','<h2>').replace('</h1>','</h2>').replace('<h2>','<h1>',1).replace('</h2>','</h1>',1)
   if main.xpath('.//input[@id="review-search"]'):
@@ -159,3 +164,19 @@ def migrate(root,out,heroes):
   gallery+='<a href="/'+rel+'"><img loading="lazy" src="/'+rel+'" alt="'+escape(e.get('alt','赫威技能示範'))+'"></a>'
  put(path,wrap(path,'赫威技能示範','<h1>赫威技能示範</h1><p>早期實機畫面，非最新數值。點圖可放大。</p><a href="/pages/heroes.html?hero=hwei-mid">返回赫威攻略</a><section class="gallery">'+gallery+'</section>'))
  print('Hwei gallery',gallery.count('<img'))
+ # Preserve article deep links without adding the historical tables to the app shell.
+ nodes=[doc('/summoners-rift.html').getroot().get_element_by_id('updates'),doc('/aram-augments.html').getroot().get_element_by_id('aaa-patch-73a')]
+ archiveBody='<h1>7.3 系列歷史資料</h1><p>以下為當時的版本紀錄，並非當前攻略。</p><a class="story" href="#site-73b">7.3b 英雄校正</a><a class="story" href="#homeUpdateSite">歷史更新</a>'
+ for node in nodes:
+  for e in node.xpath('.//script|.//img|.//input|.//label|.//button|.//iframe|.//style|.//ins|.//noscript'):e.drop_tree()
+  for e in node.iter():
+   if not isinstance(e.tag,str):continue
+   ident=e.get('id');href=e.get('href');e.attrib.clear()
+   if ident:e.set('id',ident)
+   if e.tag=='header':e.tag='section'
+   if e.tag=='a' and href:
+    u=urlsplit(urljoin(origin+'/',href))
+    assert u.scheme=='https'
+    e.set('href',('/pages/history.html#'+u.fragment if u.fragment else u.path+('?'+u.query if u.query else '')) if u.netloc=='www.wrguide.com' else u.geturl())
+  archiveBody+=html.tostring(node,encoding='unicode')
+ put('/pages/history.html',wrap('/pages/patch.html','7.3 系列歷史資料','<div class="archive">'+archiveBody+'</div>'))

@@ -37,3 +37,10 @@ main button:focus-visible,nav button:focus-visible,summary:focus-visible{outline
  .grid .card:active img{border-color:var(--warm)}
 }
 @media(max-height:479px){.tabs{position:static}}
+.archive [id]{scroll-margin-top:72px}
+.archive :target{border-top:2px solid var(--gold);padding-top:12px}
+.archive table{display:block;overflow:auto;max-width:100%;border-collapse:collapse;margin-block:12px}
+.archive td,.archive th{padding:6px;border:1px solid var(--line);min-width:70px}
+.archive h3,.archive h4,.archive h5{margin:14px 0 7px;color:var(--warm);font-size:16px}
+.archive summary{cursor:pointer;padding:6px 0}
+.archive span+span,.archive b+b{margin-inline-start:.4em}
