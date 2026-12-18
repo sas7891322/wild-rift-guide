@@ -5,7 +5,7 @@ from urllib.parse import urlsplit,urljoin,parse_qs
 from lxml import html
 from PIL import Image
 src=Path(__file__).resolve().parents[1]
-out=src.parent/'beta11-site'
+out=src.parent/'beta12-site'
 def read(f):return json.loads(f.read_text())
 cat=read(out/'catalog.json')
 book=read(out/'book.json')

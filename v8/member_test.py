@@ -1,8 +1,8 @@
-"""Offline Chromium checks. All requests are intercepted, including simulated OTP."""
+"""Offline Chromium checks. All requests are intercepted, including simulated email links and PostgREST."""
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 import os,re
-root=Path(__file__).resolve().parents[2]/'beta11-site'
+root=Path(__file__).resolve().parents[2]/'beta12-site'
 origin='https://wrguide-v8-development.vercel.app'
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.getenv('CHROME','/usr/bin/chromium'),args=['--no-sandbox'])
@@ -10,7 +10,7 @@ with sync_playwright() as pw:
   for mock in (False,True):
    t=b.new_page(viewport=dict(width=w,height=844),has_touch=True)
    t.set_default_timeout(3500)
-   errors=[];calls=[]
+   errors=[];calls=[];state={'name':'測試者','stars':{'bard'},'recent':[]}
    t.on('pageerror',lambda e:errors.append(str(e)))
    def route(r):
     url=r.request.url
@@ -19,14 +19,27 @@ with sync_playwright() as pw:
      if f.name=='app.js':
       return r.fulfill(content_type='text/javascript',body=re.sub(r'const config=.*', 'const config='+('{url:"https://mock.invalid",key:"mock"}' if mock else 'null'),f.read_text()))
      if f.is_file():return r.fulfill(path=f)
-    if mock and url.startswith('https://mock.invalid/auth/v1/'):
-     headers={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'authorization,apikey,content-type','Access-Control-Allow-Methods':'POST'}
+    if mock and url.startswith('https://mock.invalid/'):
+     headers={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'authorization,apikey,content-type,prefer','Access-Control-Allow-Methods':'GET,POST,DELETE,PATCH'}
      if r.request.method=='OPTIONS':return r.fulfill(headers=headers,status=204)
-     data=r.request.post_data_json
+     data=r.request.post_data_json if r.request.post_data else None
+     if '/rest/v1/' in url:
+      if 'profiles?' in url:
+       if data:state['name']=data['display_name']
+       out=[{'display_name':state['name']}]
+      elif 'favorite_heroes?' in url:
+       if data:state['stars'].update(x['hero_id'] for x in data)
+       if r.request.method=='DELETE':state['stars'].discard(url.split('hero_id=eq.')[1])
+       out=[{'hero_id':x} for x in state['stars']]
+      else:
+       if isinstance(data,list):state['recent']=data
+       if r.request.method=='DELETE':state['recent']=[]
+       out=state['recent']
+      return r.fulfill(headers=headers,json=out)
      calls.append((url.split('/')[-1],data))
      if '/token?' in url:
-      if data['auth_code']=='bad':return r.fulfill(status=400,headers=headers,json={})
-      return r.fulfill(headers=headers,json={'user':{'id':'fake','email':'test@example.invalid'},'access_token':'dummy-access','expires_in':120})
+      if data.get('auth_code')=='bad':return r.fulfill(status=400,headers=headers,json={})
+      return r.fulfill(headers=headers,json={'user':{'id':'fake','email':'test@example.invalid'},'refresh_token':'dummy-refresh','access_token':'dummy-access','expires_in':120})
      return r.fulfill(headers=headers,json={})
     errors.append(url);r.abort()
    t.route('**/*',route)
@@ -50,8 +63,38 @@ with sync_playwright() as pw:
       if code=='bad':t.get_by_text('連結無效',exact=False).wait_for()
       assert '?' not in t.url
      t.locator('[data-account=out]').wait_for();check()
-     assert 'dummy-access' not in t.evaluate('JSON.stringify(localStorage)+JSON.stringify(sessionStorage)')
+     t.evaluate("localStorage.wrStars=JSON.stringify(['jinx'])")
+     t.reload();t.locator('[data-account=out]').wait_for()
+     assert 'jinx' not in state['stars']
+     t.once('dialog',lambda d:d.dismiss());tap('merge')
+     assert 'jinx' not in state['stars']
+     t.once('dialog',lambda d:d.accept());tap('merge')
+     t.locator('[data-account=merge]').wait_for(state='detached')
+     assert state['stars']=={'bard','jinx'}
+     tap('edit');t.fill('.authStage input','新暱稱');t.get_by_text('儲存暱稱').click()
+     t.get_by_text('暱稱已更新').wait_for()
+     t.evaluate("let s=JSON.parse(localStorage['wr12.session']);s.until=0;localStorage['wr12.session']=JSON.stringify(s)")
+     t.reload();t.get_by_text('新暱稱',exact=True).wait_for()
+     assert any('refresh_token' in a for a,_ in calls)
+     state['stars'].remove('jinx')
+     tap('reload');t.locator('[data-account=merge]').wait_for()
+     if mode=='signup':
+      t.locator('[data-tracking]').click()
+      t.goto(origin+'/pages/heroes.html?hero=jinx')
+      t.locator('[data-star]').wait_for()
+      with t.expect_request('**/favorite_heroes?on_conflict=*'):t.locator('[data-star]').click()
+      t.get_by_text('已收藏',exact=True).wait_for()
+      assert state['recent'][0]['hero_id'].startswith('jinx:rift:')
+      t.locator('[data-star]').click()
+      t.get_by_text('＋ 收藏',exact=True).wait_for()
+      t.goto(origin+'/pages/member.html')
+      t.locator('.recentLink').wait_for()
+      t.once('dialog',lambda d:d.accept());t.locator('[data-clearrecent]').click()
+      t.locator('.recentLink').wait_for(state='detached')
+      assert not state['recent']
+     check()
      with t.expect_request('**/logout*'):tap('out')
+     assert t.evaluate("!localStorage['wr12.session']&&JSON.parse(localStorage.wrStars)[0]==='jinx'")
    t.locator('.account11 h3').get_by_text('訪客').wait_for()
    assert not errors,errors
    print(w,mock,'OK',flush=True);t.close()

@@ -1,5 +1,5 @@
-# WRGuide 8.0 Beta 11 ｜ 2026-12-18
-僅用 v8-development/v8。安裝 ImageMagick（convert）及 Python 套件 lxml 後，執行 python3 v8/build.py 讀取同一份原始碼的 assets，輸出至儲存庫外的 beta11-site 和 wrguide-v8-beta11.zip。獨立測試專案只用產出的 ZIP，不部署儲存庫根目錄。避免將本目錄的 robots.txt 或 vercel.json 套到正式網站。
+# WRGuide 8.0 Beta 12 ｜ 2026-12-18
+僅用 v8-development/v8。安裝 ImageMagick（convert）及 Python 套件 lxml 後，執行 python3 v8/build.py 讀取同一份原始碼的 assets，輸出至儲存庫外的 beta12-site 和 wrguide-v8-beta12.zip。獨立測試專案只用產出的 ZIP，不部署儲存庫根目錄。避免將本目錄的 robots.txt 或 vercel.json 套到正式網站。
 ## 完成
 7.3h 資料快照、三模式首頁、五路、分類攻略、搜尋、收藏、資料卡和固定導覽。五種視窗以 Chromium 測試。無廣告、統計及登入。僅提供 7.3h 資料，位置任務待確認。
 ## 待辦
@@ -128,3 +128,13 @@ Chromium 測試 320、390、430、768、1440 及 844×390 橫向視窗，另檢�
 
 ## Beta 11.1｜獨立測試會員
 2026-12-18 新加坡 wrguide-v8-members-test 建立完成。三張資料表 RLS 已測，驗收資料已回滾。預設信件使用一次性連結，取代上一節的數字驗證碼。測試站 Site URL 指向 /pages/member.html。建置時使用 WR_TEST_REF、WR_TEST_PUBLISHABLE，未配置時只提供預覽。同一裝置同一瀏覽器開啟最新連結，重新整理需重登。五種寬度模擬註冊、錯誤連結、登入、登出通過。實際投遞與手機回跳待團隊信箱實測。
+
+## WRGuide Beta 12｜2026-12-18 會員同步
+
+僅限 wrguide-v8-development 與 wrguide-v8-members-test。僅使用現有三張表及本人權限。未變更正式站、未啟用訂閱或廣告。新增同步函式未成功，已確認該函式不存在，改由前端逐筆處理。多步操作若中途斷線可能只完成部分，請重新同步核對。
+
+- 首次使用需重新登入。測試會員使用信箱連結，在原裝置同一瀏覽器開啟。登入資料保存在此瀏覽器，公用裝置請登出。關閉無痕視窗、清除資料或工作階段失效需再登入。
+- 會員中心可設定 1 至 24 字暱稱、重新同步、登出。本機收藏只在確認後加入帳號，原本訪客收藏仍保留。雲端收藏以英雄為單位，跨裝置回到前景、進入「我的」或按重新同步時讀取。沒有即時推播。
+- 瀏覽紀錄預設不主動上傳。每台裝置各自開啟，帳號會顯示已同步的最近 12 份攻略，包含模式與分路。停止記錄保留歷史，確認清除會影響所有裝置。本機歷史不會自動移轉。
+- Supabase 臨時身分交易測試包含會員暱稱、收藏、最近瀏覽，已回滾。Chromium 模擬服務測試涵蓋 320、390、430、768、1440 寬度、錯誤連結、更新登入、訪客合併確認和取消、收藏增刪、紀錄清除、登出。全站 536 個 HTML、1,069 個站內目標、3,368 次分頁渲染及 10 篇原創文章檢查通過。本人帳號跨裝置及 iPhone 真實驗收仍待進行。
+- 開發分支更新 v8 內 app.js、index.html、migrate.py、audit.py、build.py、member_test.py、V8-PROGRESS.md。無新增或刪除。使用 WR_TEST_REF 及 WR_TEST_PUBLISHABLE 建置，未設定時只有訪客預覽。

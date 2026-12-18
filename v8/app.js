@@ -4,7 +4,9 @@ const symbols=['M3 10 12 3 21 10V21H15V14H9V21H3Z','M4 4H10V10H4ZM14 4H20V10H14Z
 const svg=i=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="${symbols[i]}"/></svg>`
 let list=[],book={},mode='rift',lane='',page=0,tab=0,hero=null,role='',seq=0,query='',sort=false,filter='裝備',stars=[]
 let recent=[],tracking=false,temporary=false
+let cloud12
 function readLocal(){
+ if(cloud12?.on())return
  try{
   const saved=JSON.parse(localStorage.wrStars||'[]')
   stars=Array.isArray(saved)?[...new Set(saved.filter(id=>typeof id==='string'))]:[]
@@ -25,11 +27,11 @@ function recordGuide(){
  if(!tracking||!hero)return
  const entry={id:hero.id,mode,role:mode==='rift'?role:''}
  recent=[entry,...recent.filter(x=>x.id!==entry.id||x.mode!==mode||x.role!==entry.role)].slice(0,12)
- persist('wrHistory',JSON.stringify(recent))
+ if(cloud12.on())cloud12.run('view',[[entry.id,entry.mode,entry.role].join(':')]);else persist('wrHistory',JSON.stringify(recent))
 }
 let candidateStars=[]
 function backupPanel(){
- return '<details class="backup"><summary>收藏備份與匯入</summary><p>備份只含英雄編號，不含帳號或最近瀏覽。換裝置後選取 JSON 檔，確認名單再合併。檔案只在本機讀取。</p><div class="backupActions"><button data-exportstars>下載備份</button><button data-importstars>選擇備份檔</button></div><input id="starFile" type="file" hidden accept=".json,application/json"><p role="status" id="backupStatus"></p></details>'
+ return '<details class="backup"><summary>收藏備份與匯入</summary><p>備份只含英雄編號，不含帳號或最近瀏覽。換裝置後選取 JSON 檔，確認名單再合併。檔案只在本機讀取。登入後確認合併會同步英雄編號到雲端。</p><div class="backupActions"><button data-exportstars>下載備份</button><button data-importstars>選擇備份檔</button></div><input id="starFile" type="file" hidden accept=".json,application/json"><p role="status" id="backupStatus"></p></details>'
 }
 function exportStars(){
  const favorites=list.filter(h=>stars.includes(h.id)).map(h=>h.id)
@@ -76,13 +78,14 @@ document.addEventListener('change',async e=>{
 dialog.addEventListener('close',()=>{candidateStars=[]})
 function mergeStars(){
  if(page!==3||hero||!candidateStars.length)return dialog.close()
+ if(cloud12.on()){cloud12.run('add',candidateStars.slice());dialog.close();return}
  if(!temporary)readLocal()
  const n=stars.length
  stars=[...new Set([...stars,...candidateStars])]
  persist('wrStars',JSON.stringify(stars))
  dialog.close();query='';lane='';home()
  $('.backup').open=true
- $('#backupStatus').textContent='新增 '+(stars.length-n)+' 位。'+(temporary?'瀏覽器無法儲存，請下載備份。':'已保存在此瀏覽器。')
+ $('#backupStatus').textContent='新增 '+(stars.length-n)+' 位。'+(cloud12.on()?'收藏與暱稱會同步至帳號。最近瀏覽需在各裝置開啟記錄才會上傳。':temporary?'瀏覽器無法儲存，請下載備份。':'已保存在此瀏覽器。')
 }
 function recentPanel(){
  let links=''
@@ -91,10 +94,10 @@ function recentPanel(){
   if(!h||x.mode==='rift'&&!Object.hasOwn(h.legacy,x.role))continue
   links+='<a class="recentLink" href="'+sharePath(h,x.mode,x.role)+'">'+pic(h.pic)+esc(h.name)+'<small>'+(x.mode==='rift'?lanes[x.role]:modes[x.mode])+'</small>›</a>'
  }
- return '<section class="recentPanel"><div class="title"><h2>最近瀏覽</h2>'+button('tracking','',tracking?'停止記錄':'開啟記錄',tracking)+'</div><p class="note">'+(tracking?'只在此瀏覽器保留最近 12 份攻略。':'目前未記錄新的瀏覽。開啟後可從這裡返回上次看的分路或模式。')+'</p>'+links+(links?button('clearrecent','','清除瀏覽紀錄',false,'chip'):'')+'</section>'
+ return '<section class="recentPanel"><div class="title"><h2>最近瀏覽</h2>'+button('tracking','',tracking?'停止記錄':'開啟記錄',tracking)+'</div><p class="note">'+(tracking?(cloud12.on()?'此裝置會同步最近 12 份攻略，停止記錄不會清除舊紀錄。':'只在此瀏覽器保留最近 12 份攻略。'):'目前未記錄新的瀏覽。開啟後可從這裡返回上次看的分路或模式。')+'</p>'+links+(links?button('clearrecent','','清除瀏覽紀錄',false,'chip'):'')+'</section>'
 }
 window.addEventListener('storage',e=>{
- if(temporary||!list.length||e.key&&!['wrStars','wrHistory','wrHistoryEnabled'].includes(e.key))return
+ if(cloud12.on()||temporary||!list.length||e.key&&!['wrStars','wrHistory','wrHistoryEnabled'].includes(e.key))return
  readLocal()
  if(hero){
   const b=$('[data-star]'),on=stars.includes(hero.id)
@@ -235,7 +238,7 @@ function home(focus=false){
  if(page===3){
   mountAccount()
   $('input').placeholder='搜尋已收藏的英雄'
-  $('.search').insertAdjacentHTML('beforebegin','<p class="note">'+(temporary?'瀏覽器無法儲存，變更僅在本頁有效。':'收藏與最近瀏覽只保存在此瀏覽器，不會隨會員登入或登出變更。')+'</p>')
+  $('.search').insertAdjacentHTML('beforebegin','<p class="note">'+(cloud12.on()?'收藏與暱稱會同步至帳號。最近瀏覽需在各裝置開啟記錄才會上傳。':temporary?'瀏覽器無法儲存，變更僅在本頁有效。':'收藏與最近瀏覽只保存在此瀏覽器，不會隨會員登入或登出變更。')+'</p>')
   main.insertAdjacentHTML('beforeend',backupPanel()+recentPanel())
  }
  main.insertAdjacentHTML('beforeend',(page<2?previewAd('list-end'):'')+'<footer><a href="/pages/about.html">關於本站</a>　<a href="/pages/privacy.html">隱私權</a>　<a href="/pages/terms.html">服務條款</a>　<a href="/pages/contact.html">聯絡</a></footer>')
@@ -373,18 +376,24 @@ document.addEventListener('click',e=>{
  if('page'in a&&+a.page===page&&!hero&&scrollY>0){
   scrollTo(0,0);if(page===4)$('input').focus();remember();return
  }
- if('page'in a||'home'in a){newPage();page=+(a.page||0);query=tag=stage=order='';if(page!==5)lane='';if(page===0)mode='rift';sort=false;window.scrollTo(0,0);home(page===4);return}
+ if('page'in a||'home'in a){newPage();page=+(a.page||0);query=tag=stage=order='';if(page!==5)lane='';if(page===0)mode='rift';sort=false;window.scrollTo(0,0);home(page===4);if(page===3&&cloud12.on())cloud12.run();return}
  if('hero'in a){remember();hero=list.find(h=>h.id===a.hero);role=lane;tab=0;window.scrollTo(0,0);history.pushState({hero:hero.id,fromList:true},'',location.href);detail();return}
  if('back'in a||'return'in a){if(history.state?.fromList)history.back();else{history.replaceState(null,'',new URLSearchParams(location.search).get('ads')==='preview'?'/?ads=preview':'/');page=1;home();scrollTo(0,0)}return}
  if('exportstars'in a)return exportStars()
  if('importstars'in a)return $('#starFile').click()
  if('mergestars'in a)return mergeStars()
- if('tracking'in a){tracking=!tracking;persist('wrHistoryEnabled',tracking?'yes':'no');home();return}
+ if('tracking'in a){tracking=!tracking;if(cloud12.on())cloud12.track(tracking);else persist('wrHistoryEnabled',tracking?'yes':'no');home();return}
  if('clearrecent'in a){
+  if(cloud12.on()){if(confirm('清除這個帳號在所有裝置上的瀏覽紀錄？'))cloud12.run('clear');return}
   if(confirm('清除這個瀏覽器的最近瀏覽紀錄？已收藏的英雄會保留。')){recent=[];persist('wrHistory','[]');home()}
   return
  }
  if('share'in a){shareCurrent(b);return}
+ if('star'in a&&cloud12.on()){
+  b.disabled=true
+  cloud12.run(stars.includes(hero.id)?'remove':'add',[hero.id]).finally(()=>{b.disabled=false})
+  return
+ }
  if('star'in a){stars=stars.includes(hero.id)?stars.filter(id=>id!==hero.id):[...stars,hero.id];persist('wrStars',JSON.stringify(stars));b.textContent=stars.includes(hero.id)?'已收藏':'＋ 收藏';b.setAttribute('aria-pressed',String(stars.includes(hero.id)));return}
  if('skills'in a){
   const panel=$('#skillInfo'),first=panel.querySelector('details')
@@ -432,8 +441,9 @@ function loadExtras(){
 }
 if(['/summoners-rift.html','/aram-augments.html'].includes(location.pathname)&&/^#(updates|official-73[a-h]?|official-reksai|aaa-patch-73a|site-73[a-h])$/.test(location.hash)){
  location.replace('/pages/history.html'+location.hash)
-}else get('catalog').then(l=>{
+}else get('catalog').then(async l=>{
  list=l
+ await cloud12.init()
  restore(history.state)
  loadExtras()
 }).catch(()=>{main.innerHTML='<p role="alert">英雄名錄載入失敗。<a href="">重新整理</a></p>'})
@@ -449,14 +459,14 @@ function mountAccount(){
 const account11=(()=>{
  const config=null /* TEST_AUTH */
  const enabled=config && location.hostname==='wrguide-v8-development.vercel.app'
- let member=null,expiry,request,notice='',busy=false
+ let member=null,callback,request,notice='',busy=false
  const key='wr11.pkce'
  const encode=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','')
  if(enabled && location.pathname==='/pages/member.html'){
   const args=new URLSearchParams(location.search)
   if(args.has('code')||args.has('error')||/access_token=|error=/.test(location.hash)){
    history.replaceState(null,'',location.pathname)
-   finish(args.get('code'))
+   callback=finish(args.get('code'))
   }
  }
  async function finish(code){
@@ -467,8 +477,7 @@ const account11=(()=>{
    const d=await post('token?grant_type=pkce',{auth_code:code,code_verifier:verifier},AbortSignal.timeout(15000))
    if(!d.user?.id||!d.access_token||!(d.expires_in>0))throw Error()
    localStorage.removeItem(key)
-   member={label:'免費會員 · '+d.user.email,token:d.access_token}
-   expiry=setTimeout(clear,Math.min(3600,d.expires_in)*1000)
+   save(d)
   }catch{notice='連結無效或已過期。請用原瀏覽器重試，或重新寄送。'}
   finally{busy=false;const box=$('.account11');if(box)render(box)}
  }
@@ -479,24 +488,145 @@ const account11=(()=>{
   if(!res.ok)throw Error(res.status===429?'請稍後再試。':'驗證未完成，請確認信箱或連結後重試。')
   return path.startsWith('token?')?res.json():null
  }
+ const sessionKey='wr12.session'
+ const stored=()=>{try{return JSON.parse(localStorage.getItem(sessionKey))}catch{return null}}
+ let pending=Promise.resolve(),loading=false
+ const lock=fn=>navigator.locks?navigator.locks.request('wr12.refresh',fn):fn()
+ function save(d){
+  if(!d.user?.id||!d.access_token||!d.refresh_token||!(d.expires_in>0))throw Error()
+  const s={uid:d.user.id,email:d.user.email,token:d.access_token,refresh:d.refresh_token,until:Date.now()+d.expires_in*1000}
+  localStorage.setItem(sessionKey,JSON.stringify(s))
+  return s
+ }
+ async function active(uid){
+  return lock(async()=>{
+   let s=stored()
+   if(!s||s.uid!==uid)throw Error()
+   if(s.until<Date.now()+60000){
+    const d=await post('token?grant_type=refresh_token',{refresh_token:s.refresh},AbortSignal.timeout(12000))
+    if(stored()?.refresh!==s.refresh||d.user?.id!==uid)throw Error()
+    s=save(d)
+   }
+   return s
+  })
+ }
+ async function api(s,path,method='GET',data,prefer='return=minimal'){
+  const res=await fetch(config.url+'/rest/v1/'+path,{method,signal:AbortSignal.timeout(15000),cache:'no-store',referrerPolicy:'no-referrer',redirect:'error',credentials:'omit',
+   headers:{apikey:config.key,Authorization:'Bearer '+s.token,'Content-Type':'application/json',Prefer:prefer},body:data?JSON.stringify(data):undefined})
+  if(!res.ok)throw Error()
+  return method==='GET'?res.json():null
+ }
+ const guest=()=>{try{return [...new Set(favoriteIds(JSON.parse(localStorage.wrStars||'[]')).filter(Boolean))].filter(x=>!stars.includes(x))}catch{return []}}
+ function paint(){
+  if(page===3&&!hero&&!dialog.open&&!$('.authStage input'))home()
+  const b=$('[data-star]')
+  if(hero&&b){const on=stars.includes(hero.id);b.textContent=on?'已收藏':'＋ 收藏';b.setAttribute('aria-pressed',String(on))}
+ }
+ async function sync(s){
+  const uid=encodeURIComponent(s.uid)
+  const [profiles,favs,views]=await Promise.all(['profiles?select=display_name&id=eq.'+uid,'favorite_heroes?select=hero_id&user_id=eq.'+uid+'&order=id.desc','recent_hero_views?select=hero_id,id&user_id=eq.'+uid+'&order=viewed_at.desc,id.desc'].map(x=>api(s,x)))
+  if(!profiles.length||stored()?.uid!==s.uid)throw Error()
+  member={...s,name:profiles[0].display_name||'',label:profiles[0].display_name||'免費會員'}
+  stars=[...new Set(favoriteIds(favs).filter(Boolean))]
+  recent=views.slice(0,12).map(v=>{const [id,mode,role]=v.hero_id.split(':');return {id,mode,role}}).filter(v=>Object.hasOwn(modes,v.mode))
+  tracking=localStorage.getItem('wr12.track.'+s.uid)==='yes'
+  if(views.length>12)await api(s,'recent_hero_views?user_id=eq.'+uid+'&id=in.('+views.slice(12).map(x=>x.id).join(',')+')','DELETE')
+  notice='免費會員 · 已同步 '+stars.length+' 位收藏'
+ }
+ function run(op='read',args=[]){
+  const uid=stored()?.uid
+  if(!uid)return
+  const job=async()=>{
+   if(stored()?.uid!==uid)return
+   loading=true
+   try{
+    const s=await active(uid),user_id=s.uid,where='?user_id=eq.'+encodeURIComponent(user_id)
+    const rows=args.map(hero_id=>({user_id,hero_id}))
+    if(op==='add'&&rows.length)await api(s,'favorite_heroes?on_conflict=user_id,hero_id','POST',rows,'resolution=ignore-duplicates,return=minimal')
+    if(op==='remove')await api(s,'favorite_heroes'+where+'&hero_id=eq.'+encodeURIComponent(args[0]),'DELETE')
+    if(op==='name')await api(s,'profiles?id=eq.'+encodeURIComponent(user_id),'PATCH',{display_name:args[0]})
+    if(op==='clear')await api(s,'recent_hero_views'+where,'DELETE')
+    if(op==='view'){
+     const path='recent_hero_views'+where+'&hero_id=eq.'+encodeURIComponent(args[0])
+     await api(s,'recent_hero_views?on_conflict=user_id,hero_id','POST',rows,'resolution=ignore-duplicates,return=minimal')
+     await api(s,path,'PATCH',{viewed_at:new Date().toISOString()})
+    }
+    await sync(s)
+    if(op==='name')notice='暱稱已更新'
+   }catch{
+    if(stored()?.uid!==uid)return
+    notice='同步失敗，請檢查網路後重新同步，或登出再登入。'
+    if(!member){stars=[];recent=[];tracking=false;member={uid,label:'尚未驗證登入'}}
+    if(op!=='read')alert('無法確認雲端更新，請到「我的」重新同步。')
+   }finally{loading=false;busy=false;if(list.length&&stored()?.uid===uid)paint()}
+  }
+  pending=pending.then(job,job)
+  return pending
+ }
+ function reset(){
+  member=null;notice='';busy=false;readLocal()
+  if(dialog.open)dialog.close()
+  if(list.length)paint()
+ }
  function clear(){
-  const prev=member;member=null;clearTimeout(expiry)
-  if(prev?.token)post('logout?scope=local',{},undefined,prev.token).catch(()=>{})
-  const current=$('.account11');if(current)render(current)
+  const prev=enabled?stored():null
+  if(prev){localStorage.removeItem(sessionKey);post('logout?scope=local',{},undefined,prev.token).catch(()=>{})}
+  const stage=$('.authStage');if(stage)stage.replaceChildren()
+  reset()
+ }
+ cloud12={on:()=>!!(enabled&&stored()?.uid),run,init:async()=>{
+  if(!enabled)return
+  if(stored()?.uid){stars=[];recent=[];tracking=false}
+  await callback
+  if(stored()?.uid)await run()
+ },track:on=>persist('wr12.track.'+stored().uid,on?'yes':'no')}
+ if(enabled){
+  window.addEventListener('storage',e=>{
+   if(e.key===sessionKey||e.key===null){
+    if(stored()?.uid===member?.uid&&member)return
+    location.reload()
+   }
+  })
+  const refresh=()=>{if(!loading&&list.length&&stored()?.uid&&!$('.authStage input'))run()}
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
+  window.addEventListener('pageshow',e=>{if(e.persisted){if(stored()?.uid!==member?.uid)location.reload();else refresh()}})
+  window.addEventListener('online',refresh)
  }
  function render(box){
   request?.abort()
   const action=(id,label)=>'<button type="button" data-account="'+id+'">'+label+'</button>'
   box.innerHTML='<small>WRGUIDE　／　會員中心</small><h3></h3><p></p><div class="accountActions"></div><div class="authStage"></div><details><summary>Premium 會員權益規劃</summary><p>全站免廣告、個人化首頁、常用路線與收藏排序。尚未開放訂閱，不會扣款。所有攻略皆可免費閱讀。</p></details>'
   box.querySelector('h3').textContent=member?member.label:'訪客'
-  box.querySelector('p').textContent=member?(member.demo?'介面預覽中，未建立帳號。':'測試會員 · 重新整理後需再次登入。'):enabled?'內部測試僅寄送至專案團隊信箱，請用同一台裝置和瀏覽器開啟信件連結。':'測試站尚未連接會員服務。預覽不會寄信或建立帳號。'
+  box.querySelector('p').textContent=member?(member.demo?'介面預覽中，未建立帳號。':'免費會員 · 此裝置保持登入。'):enabled?'內部測試僅寄送至專案團隊信箱，請用同一台裝置和瀏覽器開啟信件連結。':'測試站尚未連接會員服務。預覽不會寄信或建立帳號。'
   const actions=box.querySelector('.accountActions'),stage=box.querySelector('.authStage')
   if(busy){box.querySelector('p').textContent='正在驗證連結…';return}
   if(notice)box.querySelector('p').textContent=notice
   actions.innerHTML=member?action('out',member.demo?'結束預覽':'登出'):enabled?action('login','登入')+action('signup','免費註冊'):action('demo','預覽會員介面')
+  if(member&&!member.demo){
+   const add=guest()
+   actions.innerHTML=action('reload','重新同步')+action('edit','修改暱稱')+(add.length?action('merge','合併本機收藏（'+add.length+'）'):'')+actions.innerHTML
+  }
   actions.onclick=e=>{
    const type=e.target.dataset.account
    if(!type)return
+   if(type==='reload'){stage.replaceChildren();box.querySelector('p').textContent='同步中…';return run()}
+   if(type==='merge'){
+    const ids=guest()
+    if(ids.length&&confirm('將 '+list.filter(h=>ids.includes(h.id)).map(h=>h.name).join('、')+' 加入此帳號？原本的本機收藏會保留。'))run('add',ids)
+    return
+   }
+   if(type==='edit'){
+    stage.innerHTML='<form><label>會員暱稱<input maxlength="24" required autocomplete="nickname" placeholder="1 至 24 個字"></label><button>儲存暱稱</button>'+action('cancel','取消')+'</form>'
+    const input=stage.querySelector('input')
+    input.value=member.name||'';input.focus()
+    stage.querySelector('[data-account]').onclick=()=>render(box)
+    stage.querySelector('form').onsubmit=ev=>{
+     ev.preventDefault()
+     if(!input.value.trim())return
+     const value=input.value.trim();stage.replaceChildren();run('name',[value])
+    }
+    return
+   }
    if(type==='out')return clear()
    if(type==='demo'){member={demo:true,label:'免費會員 · 預覽'};return render(box)}
    request?.abort()
