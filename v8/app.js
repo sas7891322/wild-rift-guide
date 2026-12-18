@@ -68,7 +68,7 @@ function openRoute(){
 function guideAddress(){
  if(!hero)return
  let path=mode==='rift'?'/pages/heroes.html?hero='+encodeURIComponent(hero.legacy[role]):'/aram-hero.html?id='+encodeURIComponent(hero.id)+(mode==='augment'?'&mode=aaa':'')
- if(location.search.includes('ads=preview'))path+='&ads=preview'
+ if(new URLSearchParams(location.search).get('ads')==='preview')path+='&ads=preview'
  history.replaceState({...history.state,hero:hero.id,fromList:history.state?.fromList||false},'',path)
  document.title=hero.name+'｜'+(mode==='rift'?lanes[role]:modes[mode])+'攻略｜WRGuide'
 }
@@ -160,7 +160,7 @@ function extras(d,content){
  }
 }
 async function shareCurrent(b){
- const url=location.origin+location.pathname+location.search
+ const clean=new URL(location.href);clean.searchParams.delete('ads');const url=clean.href
  try{
   if(navigator.share){await navigator.share({title:document.title,url});return}
   await navigator.clipboard.writeText(url);b.textContent='已複製'
@@ -212,7 +212,7 @@ async function restore(s){
 }
 function newPage(){
  remember()
- history.pushState(null,'',location.search.includes('ads=preview')?'/?ads=preview':'/')
+ history.pushState(null,'',new URLSearchParams(location.search).get('ads')==='preview'?'/?ads=preview':'/')
 }
 window.addEventListener('pagehide',remember)
 window.addEventListener('pageshow',e=>{if(e.persisted&&history.state?.v===2)scrollTo(0,history.state.y)})
@@ -236,7 +236,7 @@ document.addEventListener('click',e=>{
  if('lane'in a&&page===6){task=a.lane;newPlay();return}
  if('page'in a||'home'in a){newPage();page=+(a.page||0);query=tag=stage=order='';if(page!==5)lane='';if(page===0)mode='rift';sort=false;window.scrollTo(0,0);home(page===4);return}
  if('hero'in a){remember();hero=list.find(h=>h.id===a.hero);role=lane;tab=0;window.scrollTo(0,0);history.pushState({hero:hero.id,fromList:true},'',location.href);detail();return}
- if('back'in a||'return'in a){if(history.state?.fromList)history.back();else{history.replaceState(null,'','/');page=1;home();scrollTo(0,0)}return}
+ if('back'in a||'return'in a){if(history.state?.fromList)history.back();else{history.replaceState(null,'',new URLSearchParams(location.search).get('ads')==='preview'?'/?ads=preview':'/');page=1;home();scrollTo(0,0)}return}
  if('share'in a){shareCurrent(b);return}
  if('star'in a){stars=stars.includes(hero.id)?stars.filter(id=>id!==hero.id):[...stars,hero.id];try{localStorage.wrStars=JSON.stringify(stars)}catch{}b.textContent=stars.includes(hero.id)?'已收藏':'＋ 收藏';b.setAttribute('aria-pressed',String(stars.includes(hero.id)));return}
  if('top'in a){scrollTo(0,0);return}

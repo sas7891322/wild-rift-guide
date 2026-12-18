@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,shutil,zipfile
 root=Path(__file__).resolve().parent
-out=root.parent.parent/'beta3-site'
+out=root.parent.parent/'beta4-site'
 out.mkdir(exist_ok=True)
 def load(n):return json.loads((root.parent/'assets/data'/(n+'.json')).read_text())
 def save(n,v):
@@ -76,6 +76,6 @@ from migrate import migrate
 migrate(root,out,list(heroes.values()))
 config=out/'vercel.json'
 config.write_text(config.read_text().replace("default-src 'self';", "default-src 'self'; img-src 'self' data:;"))
-with zipfile.ZipFile(out.parent/'wrguide-v8-beta3.zip','w',8) as z:
+with zipfile.ZipFile(out.parent/'wrguide-v8-beta4.zip','w',8) as z:
  for f in out.rglob('*'):
   if f.is_file():z.write(f,f.relative_to(out))

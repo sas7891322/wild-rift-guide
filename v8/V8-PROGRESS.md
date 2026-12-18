@@ -1,5 +1,5 @@
-# WRGuide 8.0 Beta 3 ｜ 2026-12-18
-僅用 v8-development/v8。安裝 ImageMagick（convert）及 Python 套件 lxml 後，執行 python3 v8/build.py 讀取同一份原始碼的 assets，輸出至儲存庫外的 beta3-site 和 wrguide-v8-beta3.zip。獨立測試專案只用產出的 ZIP，不部署儲存庫根目錄。避免將本目錄的 robots.txt 或 vercel.json 套到正式網站。
+# WRGuide 8.0 Beta 4 ｜ 2026-12-18
+僅用 v8-development/v8。安裝 ImageMagick（convert）及 Python 套件 lxml 後，執行 python3 v8/build.py 讀取同一份原始碼的 assets，輸出至儲存庫外的 beta4-site 和 wrguide-v8-beta4.zip。獨立測試專案只用產出的 ZIP，不部署儲存庫根目錄。避免將本目錄的 robots.txt 或 vercel.json 套到正式網站。
 ## 完成
 7.3h 資料快照、三模式首頁、五路、分類攻略、搜尋、收藏、資料卡和固定導覽。五種視窗以 Chromium 測試。無廣告、統計及登入。僅提供 7.3h 資料，位置任務待確認。
 ## 待辦
@@ -37,3 +37,8 @@
 - 待 iPhone Safari 實測。測試站禁索引、停用廣告與統計。正式站驗證檔、ads.txt、廣告、轉址、Canonical、Sitemap 與 robots.txt 須在上線前另行核對。
 - 正式切換前重新同步 main、完成版本校正並取得站主確認。
 - 測試包改為 955 個檔案，技能圖示隨攻略載入。原始檔 rumble_03.webp 為空、bard_04.png 截斷，藍寶「鐵屑電磁盾」和巴德「奇幻旅程」保留文字，暫不顯示圖示。
+
+## Beta 4｜2026-12-18
+恢復 7.3f 的 347 份與 7.3g 的 493 份歷史校正紀錄搜尋，支援比對、計數、空結果和還原展開狀態。7.3g 可輸入英文英雄名。手機加大搜尋和展開區。廣告模擬只認 ads=preview，英雄分享網址會移除預覽參數。測試站未載入廣告。
+五種 Chromium 寬度驗證搜尋及攻略頁。檢查兩份 Sitemap 共 37 個不重複網址的 canonical、349 個分享路徑與 41 個輸出頁面的 noindex。這些結果不代表搜尋引擎實際索引狀態。
+待驗證 Vercel 測試站、實機 Safari、正式轉址及廣告。會員功能、兩張損壞的原圖與 8.0 攻略校正仍待處理。禁止直接將測試包部署到正式專案。

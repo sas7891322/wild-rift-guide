@@ -15,7 +15,7 @@ def migrate(root,out,heroes):
   return '<title>'+escape(t)+'</title><link rel="canonical" href="'+origin+path+'"><meta name="description" content="'+escape(desc or t,quote=True)+'">'
  nav='<div class="readerNav"><a href="/">英雄攻略</a><a href="/articles/">原創文章</a><a href="/pages/patch.html">官方公告</a><a href="/pages/changelog.html">本站更新</a></div>'
  def wrap(path,t,body,desc=''):
-  return '<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">'+meta(path,t+'｜WRGuide',desc)+'<link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/core.css"></head><body class="reader"><header><a href="/" class="brand">WRGUIDE</a><small>8.0　BETA 3</small></header>'+nav+'<main>'+body+'</main><footer><a href="/pages/privacy.html">隱私權</a>　<a href="/pages/terms.html">服務條款</a>　<a href="#">回頂端 ↑</a></footer></body></html>'
+  return '<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">'+meta(path,t+'｜WRGuide',desc)+'<link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/core.css"></head><body class="reader"><header><a href="/" class="brand">WRGUIDE</a><small>8.0　BETA 4</small></header>'+nav+'<main>'+body+'</main><footer><a href="/pages/privacy.html">隱私權</a>　<a href="/pages/terms.html">服務條款</a>　<a href="#">回頂端 ↑</a></footer></body></html>'
  index=(out/'index.html').read_text()
  def shell(path):
   name='激鬥峽谷攻略' if path=='/' else title(doc(path))
@@ -36,10 +36,18 @@ def migrate(root,out,heroes):
  for path in sorted(allpaths-set(app)-{'/articles/'}):
   d=doc(path);t=title(d);isarticle=path.startswith('/articles/')
   main=d.xpath('//main')[0]
-  for e in main.xpath('.//script|.//style|.//ins|.//iframe|.//noscript|.//form|.//button|.//input|.//select|.//svg|.//img|.//nav|.//aside|.//textarea|.//*[@hidden]'):e.drop_tree()
+  for e in main.xpath('.//script|.//style|.//ins|.//iframe|.//noscript|.//form|.//button|.//input[not(@id="review-search")]|.//select|.//svg|.//img|.//nav|.//aside|.//textarea|.//*[@hidden]'):e.drop_tree()
   for e in list(main.iterdescendants()):
    if not isinstance(e.tag,str):continue
-   href=e.get('href','');ident=e.get('id');e.attrib.clear()
+   href=e.get('href','');ident=e.get('id')
+   classes=set(e.get('class','').split()) & {'review127-group','review127-record'}
+   terms=e.get('data-champion-terms','')
+   e.attrib.clear()
+   if classes:e.set('class',' '.join(sorted(classes)))
+   if terms:e.set('data-champion-terms',terms)
+   if ident=='review-search':
+    e.set('type','search');e.set('aria-label','搜尋校正紀錄');e.set('placeholder','搜尋英雄、位置或裝備')
+   if ident=='review-count':e.set('role','status')
    if ident:e.set('id',ident)
    if e.tag=='a':
     u=urlsplit(urljoin(origin+path,href))
@@ -48,7 +56,7 @@ def migrate(root,out,heroes):
      if target=='/articles/index.html':target='/articles/'
      if target in allpaths|share|set(app)|{'/index.html'}:e.set('href',target+('?'+u.query if u.query else '')+('#'+u.fragment if u.fragment else ''))
     elif u.scheme in ('https','mailto'):e.set('href',u.geturl());e.set('rel','noopener noreferrer')
-   if e.tag not in 'h1 h2 h3 h4 p ol ul li a b strong i em section article div details summary span small table tr th td tbody thead br time code blockquote hr'.split():e.drop_tag()
+   if e.tag not in 'input h1 h2 h3 h4 p ol ul li a b strong i em section article div details summary span small table tr th td tbody thead br time code blockquote hr'.split():e.drop_tag()
   body=''.join(html.tostring(x,encoding='unicode') for x in main if isinstance(x.tag,str))
   if not main.xpath('.//h1'):body='<h1>'+escape(t)+'</h1>'+body
   if isarticle:
@@ -66,10 +74,45 @@ def migrate(root,out,heroes):
    body='<h1>官方版本公告</h1><p>收錄至 7.3h，點選前往 Riot 原文。</p>'+links+'<details><summary>本站歷史版本整理</summary>'+body+'</details>'
   if path=='/pages/changelog.html':
    notes=read('assets/data/patch.json')['notes']
-   body='<h1>本站更新紀錄</h1><article><h3>8.0 Beta 3 · 測試站</h3>補回技能、對局筆記、配裝檢查及標準 ARAM 平衡資訊。</article><article><h3>8.0 Beta 2 · 測試站</h3>調整手機首頁、裝備順序與分頁導覽，保留返回前的分路及瀏覽位置。</article><article><h3>8.0 Beta 1 · 測試站</h3>整合原創文章、公告、舊連結及五路共用任務欄位。正式攻略仍為 7.3h。</article>'+''.join('<p class="story">'+escape(x)+'</p>' for x in notes)+'<details><summary>歷史更新全文</summary>'+body+'</details>'
+   body='<h1>本站更新紀錄</h1><article><h3>8.0 Beta 4 · 測試站</h3>恢復 7.3f、7.3g 紀錄搜尋，改善手機瀏覽及廣告預覽。</article><article><h3>8.0 Beta 3 · 測試站</h3>補回技能、對局筆記、配裝檢查及標準 ARAM 平衡資訊。</article><article><h3>8.0 Beta 2 · 測試站</h3>調整手機首頁、裝備順序與分頁導覽，保留返回前的分路及瀏覽位置。</article><article><h3>8.0 Beta 1 · 測試站</h3>整合原創文章、公告、舊連結及五路共用任務欄位。正式攻略仍為 7.3h。</article>'+''.join('<p class="story">'+escape(x)+'</p>' for x in notes)+'<details><summary>歷史更新全文</summary>'+body+'</details>'
   if path in ['/pages/patch.html','/pages/changelog.html']:
    body=body.replace('<h1>','<h2>').replace('</h1>','</h2>').replace('<h2>','<h1>',1).replace('</h2>','</h1>',1)
+  if main.xpath('.//input[@id="review-search"]'):
+   assert len(main.xpath('.//*[@class="review127-record"]'))=={'/pages/review-7-3f.html':347,'/pages/review-7-3g.html':493}[path]
+   body+='<script src="/review.js"></script>'
   put(path,wrap(path,t,body,''.join(d.xpath('//meta[@name="description"]/@content'))))
+ put('review.js',"""(()=>{
+ const input=document.querySelector('#review-search'),count=document.querySelector('#review-count')
+ const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[’' .-]/g,'')
+ const groups=Array.from(document.querySelectorAll('.review127-group'),g=>({
+  g,rows:Array.from(g.querySelectorAll('.review127-record'),row=>({
+   row,terms:(row.dataset.championTerms||'').split('|').map(norm),text:norm(row.textContent)
+  }))
+ }))
+ let searching=false
+ function filter(){
+  const q=norm(input.value.trim()),exact=q&&groups.some(x=>x.rows.some(r=>r.terms.includes(q)))
+  let total=0
+  for(const group of groups){
+   if(q&&!searching)group.wasOpen=group.g.open
+   let n=0
+   for(const r of group.rows){
+    const show=exact?r.terms.includes(q):r.text.includes(q)
+    r.row.hidden=!show
+    if(show)n++
+   }
+   group.g.hidden=!n
+   if(q)group.g.open=!!n
+   else if(searching)group.g.open=group.wasOpen
+   total+=n
+  }
+  searching=!!q
+  count.textContent=total?total+' 份紀錄':'找不到紀錄，請換個關鍵字'
+ }
+ input.addEventListener('input',filter)
+ window.addEventListener('pageshow',filter)
+ filter()
+})()""")
  assert len(articles)==10
  put('articles/index.html',wrap('/articles/','原創攻略','<section class="banner"><small>WRGUIDE　／　戰術筆記</small><h1>原創攻略</h1><p>從對線、資源掌握到團戰決策</p></section>'+''.join('<a class="story" href="'+a['path']+'"><b>'+escape(a['title'])+'</b><p>'+escape(a['summary'])+'</p></a>' for a in articles)))
  put('ad-preview.js',"""if(new URLSearchParams(location.search).get('ads')==='preview'){document.querySelectorAll('.adslot').forEach(s=>s.hidden=false)}""")
@@ -83,7 +126,7 @@ def migrate(root,out,heroes):
   assert f.is_file(),p
   d=html.parse(str(f));assert d.xpath('//link[@rel="canonical"]/@href')==[origin+p],p
   assert d.xpath('//meta[@name="robots" and contains(@content,"noindex")]')
-  assert not d.xpath('//script[not(@src="/app.js" or @src="/ad-preview.js")]|//ins|//iframe')
+  assert not d.xpath('//script[not(@src="/app.js" or @src="/ad-preview.js" or @src="/review.js")]|//ins|//iframe')
  print('Sitemaps',[(k,len(v)) for k,v in urls.items()],'unique',len(allpaths),'share',len(share))
  # Recover legacy pages which were intentionally excluded from sitemaps.
  import shutil
