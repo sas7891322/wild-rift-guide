@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,shutil,zipfile
 root=Path(__file__).resolve().parent
-out=root.parent.parent/'beta12-1-site'
+out=root.parent.parent/'beta13-site'
 out.mkdir(exist_ok=True)
 def load(n):return json.loads((root.parent/'assets/data'/(n+'.json')).read_text())
 def save(n,v):
@@ -92,6 +92,6 @@ if ref or key:
  js=out/'app.js'
  js.write_text(js.read_text().replace('null /* TEST_AUTH */',json.dumps(dict(url=url,key=key))))
  config.write_text(config.read_text().replace("connect-src 'self';","connect-src 'self' "+url+';'))
-with zipfile.ZipFile(out.parent/'wrguide-v8-beta12-1.zip','w',8) as z:
+with zipfile.ZipFile(out.parent/'wrguide-v8-beta13.zip','w',8) as z:
  for f in out.rglob('*'):
   if f.is_file():z.write(f,f.relative_to(out))

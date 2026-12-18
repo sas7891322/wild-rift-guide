@@ -152,7 +152,8 @@ function quest(k){
  return '<h3>'+q.title+'</h3>'+(q.conditions?sections({'任務條件':q.conditions,'獎勵':q.reward,'對線影響':q.impact}):'<p>任務條件、完成獎勵及對線影響待確認。</p>')
 }
 const reading='<div class="readerNav"><a href="/articles/">原創攻略</a><a href="/pages/patch.html">官方公告</a><a href="/pages/changelog.html">本站更新</a></div>'
-const previewAd=id=>new URLSearchParams(location.search).get('ads')==='preview'?'<aside class="adslot" data-placement="'+id+'">廣告版位預覽 · 未載入廣告</aside>':''
+let premium=false
+const previewAd=id=>!premium&&new URLSearchParams(location.search).get('ads')==='preview'?'<aside class="adslot" data-placement="'+id+'">廣告版位預覽 · 未載入廣告</aside>':''
 function openRoute(){
  let path=location.pathname,p=new URLSearchParams(location.search)
  let databases={'/pages/items.html':'裝備','/pages/runes.html':'符文','/pages/spells.html':'召喚師技能','/aram-augments.html':'增幅裝置'}
@@ -582,16 +583,35 @@ const account11=(()=>{
   const b=$('[data-star]')
   if(hero&&b){const on=stars.includes(hero.id);b.textContent=on?'已收藏':'＋ 收藏';b.setAttribute('aria-pressed',String(on))}
  }
+ let expiryTimer,deadline=0,expiryLabel='',unverified=false
+ function access(row,failed=false){
+  clearTimeout(expiryTimer)
+  unverified=failed
+  deadline=Date.parse(row?.expires_at)-Date.parse(row?.checked_at)+Date.now()
+  premium=deadline>Date.now()
+  expiryLabel=premium?new Date(row.expires_at).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false}):''
+  if(premium){
+   document.querySelectorAll('.adslot').forEach(el=>el.remove())
+   const tick=()=>{
+    if(deadline>Date.now())expiryTimer=setTimeout(tick,Math.min(86400000,deadline-Date.now()))
+    else{access(null);paint();run()}
+   }
+   tick()
+  }
+ }
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&enabled&&stored()?.uid)run()})
  async function sync(s){
   const uid=encodeURIComponent(s.uid)
   const [profiles,favs,views]=await Promise.all(['profiles?select=display_name&id=eq.'+uid,'favorite_heroes?select=hero_id&user_id=eq.'+uid+'&order=id.desc','recent_hero_views?select=hero_id,id&user_id=eq.'+uid+'&order=viewed_at.desc,id.desc'].map(x=>api(s,x)))
+  const rights=await api(s,'my_premium?select=expires_at,checked_at').catch(()=>null)
   if(!profiles.length||stored()?.uid!==s.uid)throw Error()
+  access(rights?.[0],!rights)
   member={...s,name:profiles[0].display_name||'',label:profiles[0].display_name||'免費會員'}
   stars=[...new Set(favoriteIds(favs).filter(Boolean))]
   recent=views.slice(0,12).map(v=>{const [id,mode,role]=v.hero_id.split(':');return {id,mode,role}}).filter(v=>Object.hasOwn(modes,v.mode))
   tracking=localStorage.getItem('wr12.track.'+s.uid)==='yes'
   if(views.length>12)await api(s,'recent_hero_views?user_id=eq.'+uid+'&id=in.('+views.slice(12).map(x=>x.id).join(',')+')','DELETE')
-  notice='免費會員 · 已同步 '+stars.length+' 位收藏'
+  notice='已同步 '+stars.length+' 位收藏'
  }
  function run(op='read',args=[]){
   const uid=stored()?.uid
@@ -624,6 +644,7 @@ const account11=(()=>{
   return pending
  }
  function reset(){
+  access(null)
   member=null;notice='';busy=false;readLocal()
   if(dialog.open)dialog.close()
   if(list.length)paint()
@@ -655,7 +676,7 @@ const account11=(()=>{
  function render(box){
 
   const action=(id,label)=>'<button type="button" data-account="'+id+'">'+label+'</button>'
-  box.innerHTML='<small>WRGUIDE　／　會員中心</small><h3></h3><p></p><div class="accountActions"></div><div class="authStage"></div><details><summary>Premium 會員權益規劃</summary><p>全站免廣告、個人化首頁、常用路線與收藏排序。尚未開放訂閱，不會扣款。所有攻略皆可免費閱讀。</p></details>'
+  box.innerHTML='<small>WRGUIDE　／　會員中心</small><h3></h3><p></p><div class="accountActions"></div><div class="authStage"></div><details><summary>Premium 會員權益</summary><p>測試期間僅模擬廣告版位。Premium 會員不顯示預覽版位。尚未開放訂閱，不會扣款。所有攻略皆可免費閱讀。</p></details>'
   box.querySelector('h3').textContent=member?member.label:'訪客'
   box.querySelector('p').textContent=member?(member.demo?'介面預覽中，未建立帳號。':'免費會員 · 此裝置保持登入。'):enabled?'內部測試僅寄送至專案團隊信箱，請用同一台裝置和瀏覽器開啟信件連結。':'測試站尚未連接會員服務。預覽不會寄信或建立帳號。'
   const actions=box.querySelector('.accountActions'),stage=box.querySelector('.authStage')
@@ -663,6 +684,12 @@ const account11=(()=>{
   if(notice)box.querySelector('p').textContent=notice
   actions.innerHTML=member?action('out',member.demo?'結束預覽':'登出'):enabled?action('login','登入')+action('signup','免費註冊'):action('demo','預覽會員介面')
   if(member&&!member.demo){
+   const badge=document.createElement('strong')
+   badge.className='plan13'
+   badge.textContent=premium?'Premium 會員 · 全站免廣告':unverified||!member.token?'會員權限待確認':'免費會員'
+   box.querySelector('h3').textContent=member.name||'我的帳號'
+   box.querySelector('h3').after(badge)
+   if(premium)badge.append(document.createElement('br'),'有效至 '+expiryLabel+'（台灣時間）')
    const add=guest()
    actions.innerHTML=action('reload','重新同步')+action('edit','修改暱稱')+(add.length?action('merge','合併本機收藏（'+add.length+'）'):'')+actions.innerHTML
   }

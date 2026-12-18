@@ -146,3 +146,6 @@ Chromium 測試 320、390、430、768、1440 及 844×390 橫向視窗，另檢�
 - Google 登入前端使用 PKCE，僅在測試專案設定回報啟用時顯示。測試專案目前停用。Google Cloud 需設定網頁應用程式 OAuth 用戶端，回呼網址 https://zpxdapfahllixloccwtd.supabase.co/auth/v1/callback 。請將用戶端 ID 及密鑰直接填入測試專案的 Google 提供者設定，勿放在程式、對話或 ZIP 中。完成後須實測 Google 回跳及舊會員身分一致性。
 - 獨立 SMTP 規劃先在測試環境設定寄件專用子網域、核對 SPF 與 DKIM，使用專用寄件憑證，設定寄送限制，再測試到信率與退信。尚未變更 DNS、寄件服務或費用。
 - 開發分支 v8/ 更新 app.js、index.html、build.py、migrate.py、audit.py、member_test.py、V8-PROGRESS.md。無新增、刪除。僅使用獨立測試環境。保留正式會員及其他專案。
+
+## 2026-12-18 Beta 13
+Beta 12.1 跨裝置由使用者回報通過。測試 Supabase 已套用 premium.sql，無須重跑。新增 premium.sql，更新 app.js、index.html、core.css、build.py、audit.py、member_test.py、V8-PROGRESS.md。無刪除。僅供 v8-development 的 v8 目錄。五種寬度會員測試通過，390px 模擬 Premium 到期及預覽版位恢復通過。待上傳 GitHub、Vercel 測試專案與真實測試帳號驗收。未接金流或正式廣告。

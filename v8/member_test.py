@@ -2,7 +2,7 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 import os,re
-root=Path(__file__).resolve().parents[2]/'beta12-1-site'
+root=Path(__file__).resolve().parents[2]/'beta13-site'
 origin='https://wrguide-v8-development.vercel.app'
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.getenv('CHROME','/usr/bin/chromium'),args=['--no-sandbox'])
@@ -24,6 +24,7 @@ with sync_playwright() as pw:
      if r.request.method=='OPTIONS':return r.fulfill(headers=headers,status=204)
      data=r.request.post_data_json if r.request.post_data else None
      if '/rest/v1/' in url:
+      if 'my_premium?' in url:return r.fulfill(headers=headers,json=state.get('plan',[]))
       if 'profiles?' in url:
        if data:state['name']=data['display_name']
        out=[{'display_name':state['name']}]
@@ -86,6 +87,17 @@ with sync_playwright() as pw:
       if code=='bad':t.get_by_text('連結無效',exact=False).wait_for()
       assert '?' not in t.url
      t.locator('[data-account=out]').wait_for();check()
+     if w==390 and mode=='login':
+      state['plan']=[dict(checked_at='2026-12-18T00:00:00Z',expires_at='2026-12-18T00:00:02Z')]
+      tap('reload')
+      t.get_by_text('Premium 會員 · 全站免廣告',exact=False).first.wait_for()
+      t.evaluate("history.replaceState(null,'','?ads=preview')")
+      assert not t.evaluate("previewAd('guide-end')")
+      state['plan']=[]
+      t.wait_for_function("!!previewAd('list-end')")
+      t.locator('.plan13').get_by_text('免費會員',exact=True).count()
+      assert t.locator('.plan13').inner_text()=='免費會員'
+      print('premium expiry passed')
      t.evaluate("localStorage.wrStars=JSON.stringify(['jinx'])")
      t.reload();t.locator('[data-account=out]').wait_for()
      assert 'jinx' not in state['stars']
