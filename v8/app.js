@@ -193,13 +193,16 @@ function guide(d){
  let labels=Object.keys(content);if(tab>=labels.length)tab=0
  $('#tabs').innerHTML='<div class="tabs">'+labels.map((s,i)=>button('tab',i,s,tab===i)).join('')+'</div><article>'+(content[labels[tab]]||'7.3h 原始攻略尚無此項資料，待補。')+'</article>'+(mode==='rift'?fold('8.0 位置任務',quest(role)):'')+previewAd('guide-end')
 }
-let data
+let data,pendingJump=false
 async function detail(){
+ pendingJump=false
  const ticket=++seq,h=hero;data=null;fastNav()
  if(!h.roles[role])role=Object.keys(h.roles)[0]
  guideAddress()
  main.innerHTML='<div class="title">'+button('back','','‹ 返回列表')+button('share','','分享')+button('star','',stars.includes(h.id)?'已收藏':'＋ 收藏',stars.includes(h.id))+'</div>'+bar()+'<div class="identity">'+pic(h.pic,'eager')+'<div><small>'+esc(h.en)+'　／　7.3h</small><h1>'+h.name+'</h1>'+(mode==='rift'?map(h.roles,(k,v)=>button('role',k,lanes[k]+' · '+v,k===role,'chip')):modes[mode]+(mode==='standard'?' · '+h.aram:''))+'</div></div><div id="tabs">載入中…</div>'
- try{const res=await get(mode+'/'+h.id+(mode==='rift'?'-'+role:''));if(ticket!==seq)return;data=res;guide(res);remember()}catch(e){if(ticket===seq)$('#tabs').innerHTML='攻略載入失敗，請重新選擇模式。';console.error(e)}
+ try{const res=await get(mode+'/'+h.id+(mode==='rift'?'-'+role:''));if(ticket!==seq)return;data=res;guide(res)
+ if(pendingJump){pendingJump=false;$('#tabs').scrollIntoView({block:'start'})}
+ remember()}catch(e){if(ticket===seq)$('#tabs').innerHTML='攻略載入失敗，請重新選擇模式。';console.error(e)}
 }
 if('scrollRestoration' in history)history.scrollRestoration='manual'
 function remember(){
@@ -255,7 +258,11 @@ document.addEventListener('click',e=>{
  }
  if('top'in a){scrollTo(0,0);return}
  if('tab'in a||'jump'in a){
-  if(!data||!hero)return
+  if(!hero)return
+  if(!data){
+   if('jump'in a){tab=+a.jump;pendingJump=true;fastNav();remember()}
+   return
+  }
   let y=$('#tabs').getBoundingClientRect().top
   tab=+(a.tab??a.jump);guide(data)
   if(y<1||'jump'in a||innerHeight<680)$('#tabs').scrollIntoView({block:'start'})
@@ -272,6 +279,5 @@ document.addEventListener('click',e=>{
  if('sort'in a){sort=!sort;grid();return}
  home()
 })
-window.addEventListener('pagehide',remember)
 window.onpopstate=e=>{if(dialog.open)dialog.close();restore(e.state)}
 Promise.all([get('catalog'),get('book'),get('stories')]).then(([l,b,a])=>{list=l;book=b;stories=a;restore(history.state)}).catch(()=>main.textContent='資料載入失敗，請重新整理。')
