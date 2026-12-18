@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,shutil,zipfile
 root=Path(__file__).resolve().parent
-out=root.parent.parent/'alpha2-site'
+out=root.parent.parent/'alpha3-site'
 out.mkdir(exist_ok=True)
 def load(n):return json.loads((root.parent/'assets/data'/(n+'.json')).read_text())
 def save(n,v):
@@ -16,7 +16,11 @@ def icon(s):
 def pick(x,keys):return {k:x[k] for k in keys.split() if x.get(k)}
 book={}
 for group,arr in [('裝備',load('items-7.3')['items']),('符文',sum(load('runes').values(),[])),('召喚師技能',load('spells')),('增幅裝置',load('aram/augments')['augments'])]:
- for x in arr:book[x['id']]=dict(group=group,icon=icon(x.get('icon')),**pick(x,'name description stats passives price effect'))
+ for x in arr:book[x['id']]=dict(group=group,icon=icon(x.get('icon')),**pick(x,'name description stats passives price effect categories stage buildFrom upgrades officialTags cooldown category maps'))
+for key,rows in load('runes').items():
+ for x in rows:book[x['id']]['category']=dict(keystone='關鍵符文',conquest='征服',precision='精準',resolve='意志',sorcery='巫術')[key]
+for x in load('items-7.3')['items']:
+ if x.get('price') is not None:book[x['id']]['price']=x['price']
 def ids(arr):
  res=[]
  for x in arr:
@@ -24,7 +28,7 @@ def ids(arr):
    i=x['id']
    if i not in book:book[i]=dict(group='模式專用',name=x['name'],icon=icon(x.get('icon')))
   else:i=x
-  if i not in book:print('unknown',i)
+  assert i in book, i
   res.append(i)
  return res
 def gear(x):return {k:ids(x.get(k,[])) for k in ['starterItems','items','boots','runes','spells']}
@@ -39,9 +43,14 @@ for x in load('heroes')['heroes']+[load('hwei-profile')]:
  h=heroes[x['name']];r=x['roleId'];assert r not in h['roles'];h['roles'][r]=x['tier']
  save('rift/'+h['id']+'-'+r,{**pick(x,'summary skillOrder skillSequence playstyle combos matchups'),**gear(x),'situations':[pick(s,'label trigger changes keepText warning') for s in x.get('matchupAdjustments',{}).get('situations',[])]})
 assert len(heroes)==144 and sum(len(h['roles']) for h in heroes.values())==205
+assert len({x['id'] for x in heroes.values()})==144
+assert [sum(r in h['roles'] for h in heroes.values()) for r in roles]==[50,52,48,23,32]
+assert all(v in book for x in book.values() for k in ['buildFrom','upgrades'] for v in x.get(k,[]))
+assert all((out/h['pic']).is_file() for h in heroes.values() if h['pic'])
+assert [sum(x['group']==g for x in book.values()) for g in ['裝備','符文','召喚師技能','增幅裝置']]==[177,54,9,151]
 save('catalog',list(heroes.values()));save('book',book)
 for name in ['index.html','theme.css','core.css','app.js','vercel.json','robots.txt','sun.svg']:
  if (root/name).exists():shutil.copyfile(root/name,out/name)
-with zipfile.ZipFile(out.parent/'wrguide-v8-alpha2.zip','w',8) as z:
+with zipfile.ZipFile(out.parent/'wrguide-v8-alpha3.zip','w',8) as z:
  for f in out.rglob('*'):
   if f.is_file():z.write(f,f.relative_to(out))

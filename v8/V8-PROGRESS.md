@@ -1,6 +1,10 @@
-# WRGuide 8.0 Alpha 2 ｜ 2026-12-18
-僅用 v8-development/v8。執行 python3 v8/build.py 讀取同一份原始碼的 assets，輸出至儲存庫外的 alpha2-site 和 wrguide-v8-alpha2.zip。獨立測試專案只用產出的 ZIP，不部署儲存庫根目錄。避免將本目錄的 robots.txt 或 vercel.json 套到正式網站。
+# WRGuide 8.0 Alpha 3 ｜ 2026-12-18
+僅用 v8-development/v8。執行 python3 v8/build.py 讀取同一份原始碼的 assets，輸出至儲存庫外的 alpha3-site 和 wrguide-v8-alpha3.zip。獨立測試專案只用產出的 ZIP，不部署儲存庫根目錄。避免將本目錄的 robots.txt 或 vercel.json 套到正式網站。
 ## 完成
 7.3h 資料快照、三模式首頁、五路、分類攻略、搜尋、收藏、資料卡和固定導覽。五種視窗以 Chromium 測試。無廣告、統計及登入。僅提供 7.3h 資料，位置任務待確認。
 ## 待辦
-雷珂煞打野情境替換待補。科加斯與赫威顯示增幅分類，缺單卡評級。待實機 Safari 驗證。進階資料庫與 Tier 排行榜留給 Alpha 3。Beta 須同步 main 最新資料並驗證舊網址、廣告、SEO。切換正式站前須取得確認。
+雷珂煞打野情境替換待補。科加斯與赫威顯示增幅分類，缺單卡評級。待實機 Safari 驗證。Beta 須同步 main 最新資料並驗證舊網址、廣告、SEO。切換正式站前須取得確認。
+
+## Alpha 3
+新增一般五路與標準 ARAM 的 Tier 榜。同級不排序。符文大亂鬥只顯示攻略及增幅查詢入口。資料庫支援價格排序、裝備分類與階段交叉篩選、配方與升級跳轉、符文分系、召喚師技能冷卻與地圖、增幅標籤。位置任務與地圖規則只保留入口，尚未填入 8.0 數值。
+建置時驗證 7.3h 基準筆數、英雄 ID、模式與裝備關聯。資料版本更新時須依新基準調整斷言。測試站為手動上傳，GitHub 的自動 Preview 不等同於獨立測試站。
