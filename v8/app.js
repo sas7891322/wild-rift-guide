@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s), main=$('main'),dialog=$('dialog')
-const modes={rift:'一般／積分',standard:'標準 ARAM',augment:'符文大亂鬥'}, lanes={baron:'巴龍路',jungle:'打野',mid:'中路',duo:'雙人路',support:'輔助'}
+const modes={rift:'一般／積分',standard:'標準 ARAM',augment:'符文大亂鬥'}, lanes={baron:'巴龍路',jungle:'打野',mid:'中路',duo:'飛龍路',support:'輔助'}
 const symbols=['M3 10 12 3 21 10V21H15V14H9V21H3Z','M4 4H10V10H4ZM14 4H20V10H14ZM4 14H10V20H4ZM14 14H20V20H14Z','M12 21V6Q8 3 2 4V18Q9 17 12 21Q15 17 22 18V4Q16 3 12 6','M5 3H19V21L12 16 5 21Z','M17 17 22 22M19 11A8 8 0 1 1 3 11A8 8 0 1 1 19 11']
 const svg=i=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="${symbols[i]}"/></svg>`
 let list=[],book={},mode='rift',lane='',page=0,tab=0,hero=null,role='',seq=0,query='',sort=false,filter='裝備',stars=[]
@@ -136,8 +136,8 @@ function reasons(d,fields){
 }
 function skillsPanel(d){
  if(!d.abilities?.length)return ''
- return group('技能說明',d.abilities.map(x=>'<details class="ability"><summary>'+pic(x.icon)+'<span><small>'+esc(x.label)+'</small>'+esc(x.title)+'</span></summary><p>'+fmt(x.summary)+'</p>'+(x.details||[]).map(s=>'<p>'+fmt(s)+'</p>').join('')+'</details>').join(''))+
- (hero?.id==='hwei'?'<a class="toolLink" href="/pages/hwei-demonstrations.html">赫威技能示範圖 ›</a>':'')+
+ return '<section id="skillInfo">'+group('技能說明',d.abilities.map(x=>'<details class="ability"><summary>'+(pic(x.icon)||'<b class="skillMark" aria-hidden="true">'+esc(x.label)+'</b>')+'<span><small>'+esc(x.label)+'</small>'+esc(x.title)+'</span></summary><p>'+fmt(x.summary)+'</p>'+(x.details||[]).map(s=>'<p>'+fmt(s)+'</p>').join('')+'</details>').join(''))+
+ '</section>'+(hero?.id==='hwei'?'<a class="toolLink" href="/pages/hwei-demonstrations.html">赫威技能示範圖 ›</a>':'')+
  (d.mechanics?.length?fold(d.mechanicsTitle||'英雄機制',notes(d.mechanics)):'')
 }
 function extras(d,content){
@@ -186,6 +186,7 @@ function guide(d){
  }
  content['打法']=sections(d.playstyle)
  extras(d,content)
+ if(d.abilities?.length&&content['配點'].includes('id="skillInfo"'))content['配點']='<div class="skillJump">'+button('skills','','技能說明 ↓')+'</div>'+content['配點']
  let labels=Object.keys(content);if(tab>=labels.length)tab=0
  $('#tabs').innerHTML='<div class="tabs">'+labels.map((s,i)=>button('tab',i,s,tab===i)).join('')+'</div><article>'+(content[labels[tab]]||'7.3h 原始攻略尚無此項資料，待補。')+'</article>'+(mode==='rift'?fold('8.0 位置任務',quest(role)):'')+previewAd('guide-end')
 }
@@ -234,25 +235,40 @@ document.addEventListener('click',e=>{
  if('augdb'in a){newPage();page=2;a.filter='增幅裝置'}
  if('filter'in a||'reset'in a){filter=a.filter||filter;tag=stage=order=query='';home();return}
  if('lane'in a&&page===6){task=a.lane;newPlay();return}
+ if('page'in a&&+a.page===page&&!hero&&scrollY>0){
+  scrollTo(0,0);if(page===4)$('input').focus();remember();return
+ }
  if('page'in a||'home'in a){newPage();page=+(a.page||0);query=tag=stage=order='';if(page!==5)lane='';if(page===0)mode='rift';sort=false;window.scrollTo(0,0);home(page===4);return}
  if('hero'in a){remember();hero=list.find(h=>h.id===a.hero);role=lane;tab=0;window.scrollTo(0,0);history.pushState({hero:hero.id,fromList:true},'',location.href);detail();return}
  if('back'in a||'return'in a){if(history.state?.fromList)history.back();else{history.replaceState(null,'',new URLSearchParams(location.search).get('ads')==='preview'?'/?ads=preview':'/');page=1;home();scrollTo(0,0)}return}
  if('share'in a){shareCurrent(b);return}
  if('star'in a){stars=stars.includes(hero.id)?stars.filter(id=>id!==hero.id):[...stars,hero.id];try{localStorage.wrStars=JSON.stringify(stars)}catch{}b.textContent=stars.includes(hero.id)?'已收藏':'＋ 收藏';b.setAttribute('aria-pressed',String(stars.includes(hero.id)));return}
+ if('skills'in a){
+  const panel=$('#skillInfo'),first=panel.querySelector('details')
+  first.open=true
+  first.querySelector('summary').focus({preventScroll:true})
+  scrollTo(0,scrollY+panel.getBoundingClientRect().top-$('.tabs').offsetHeight-8)
+  return
+ }
  if('top'in a){scrollTo(0,0);return}
  if('tab'in a||'jump'in a){
   if(!data||!hero)return
   let y=$('#tabs').getBoundingClientRect().top
   tab=+(a.tab??a.jump);guide(data)
-  if(y<0||'jump'in a||innerHeight<680)$('#tabs').scrollIntoView({block:'start'})
+  if(y<1||'jump'in a||innerHeight<680)$('#tabs').scrollIntoView({block:'start'})
   remember();return
  }
  if('role'in a){role=a.role;scrollTo(0,0);detail();return}
  if('mode'in a){if(page===5&&!hero)query='';mode=a.mode;tab=0;if(hero){detail();return}}
- if('lane'in a){lane=a.lane;query='';if(scrollY>0)scrollTo(0,Math.max(0,document.querySelector('.roles').offsetTop-6))}
+ if('lane'in a){
+  lane=a.lane;query='';home()
+  if(innerWidth<768||scrollY>0){const modesRow=$('.roles').previousElementSibling;scrollTo(0,scrollY+modesRow.getBoundingClientRect().bottom)}
+  remember();return
+ }
  
  if('sort'in a){sort=!sort;grid();return}
  home()
 })
+window.addEventListener('pagehide',remember)
 window.onpopstate=e=>{if(dialog.open)dialog.close();restore(e.state)}
 Promise.all([get('catalog'),get('book'),get('stories')]).then(([l,b,a])=>{list=l;book=b;stories=a;restore(history.state)}).catch(()=>main.textContent='資料載入失敗，請重新整理。')

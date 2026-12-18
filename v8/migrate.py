@@ -15,7 +15,7 @@ def migrate(root,out,heroes):
   return '<title>'+escape(t)+'</title><link rel="canonical" href="'+origin+path+'"><meta name="description" content="'+escape(desc or t,quote=True)+'">'
  nav='<div class="readerNav"><a href="/">英雄攻略</a><a href="/articles/">原創文章</a><a href="/pages/patch.html">官方公告</a><a href="/pages/changelog.html">本站更新</a></div>'
  def wrap(path,t,body,desc=''):
-  return '<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">'+meta(path,t+'｜WRGuide',desc)+'<link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/core.css"></head><body class="reader"><header><a href="/" class="brand">WRGUIDE</a><small>8.0　BETA 4</small></header>'+nav+'<main>'+body+'</main><footer><a href="/pages/privacy.html">隱私權</a>　<a href="/pages/terms.html">服務條款</a>　<a href="#">回頂端 ↑</a></footer></body></html>'
+  return '<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">'+meta(path,t+'｜WRGuide',desc)+'<link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/core.css"></head><body class="reader"><header><a href="/" class="brand">WRGUIDE</a><small>8.0　BETA 5</small></header>'+nav+'<main>'+body+'</main><footer><a href="/pages/privacy.html">隱私權</a>　<a href="/pages/terms.html">服務條款</a>　<a href="#">回頂端 ↑</a></footer></body></html>'
  index=(out/'index.html').read_text()
  def shell(path):
   name='激鬥峽谷攻略' if path=='/' else title(doc(path))
@@ -74,7 +74,7 @@ def migrate(root,out,heroes):
    body='<h1>官方版本公告</h1><p>收錄至 7.3h，點選前往 Riot 原文。</p>'+links+'<details><summary>本站歷史版本整理</summary>'+body+'</details>'
   if path=='/pages/changelog.html':
    notes=read('assets/data/patch.json')['notes']
-   body='<h1>本站更新紀錄</h1><article><h3>8.0 Beta 4 · 測試站</h3>恢復 7.3f、7.3g 紀錄搜尋，改善手機瀏覽及廣告預覽。</article><article><h3>8.0 Beta 3 · 測試站</h3>補回技能、對局筆記、配裝檢查及標準 ARAM 平衡資訊。</article><article><h3>8.0 Beta 2 · 測試站</h3>調整手機首頁、裝備順序與分頁導覽，保留返回前的分路及瀏覽位置。</article><article><h3>8.0 Beta 1 · 測試站</h3>整合原創文章、公告、舊連結及五路共用任務欄位。正式攻略仍為 7.3h。</article>'+''.join('<p class="story">'+escape(x)+'</p>' for x in notes)+'<details><summary>歷史更新全文</summary>'+body+'</details>'
+   body='<h1>本站更新紀錄</h1><article><h3>8.0 Beta 5 · 測試站</h3>手機分路列固定、技能說明快速跳轉、分類定位與分路名稱調整。</article><article><h3>8.0 Beta 4 · 測試站</h3>恢復 7.3f、7.3g 紀錄搜尋，改善手機瀏覽及廣告預覽。</article><article><h3>8.0 Beta 3 · 測試站</h3>補回技能、對局筆記、配裝檢查及標準 ARAM 平衡資訊。</article><article><h3>8.0 Beta 2 · 測試站</h3>調整手機首頁、裝備順序與分頁導覽，保留返回前的分路及瀏覽位置。</article><article><h3>8.0 Beta 1 · 測試站</h3>整合原創文章、公告、舊連結及五路共用任務欄位。正式攻略仍為 7.3h。</article>'+''.join('<p class="story">'+escape(x)+'</p>' for x in notes)+'<details><summary>歷史更新全文</summary>'+body+'</details>'
   if path in ['/pages/patch.html','/pages/changelog.html']:
    body=body.replace('<h1>','<h2>').replace('</h1>','</h2>').replace('<h2>','<h1>',1).replace('</h2>','</h1>',1)
   if main.xpath('.//input[@id="review-search"]'):

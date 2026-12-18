@@ -16,3 +16,24 @@ html{scroll-padding-bottom:88px}body{padding-bottom:calc(108px + env(safe-area-i
 .reader .review127-record h3 a{display:inline-block;padding-block:10px;min-height:44px}
 .reader main{overflow-wrap:anywhere;min-width:0}
 @media(max-width:680px){.reader table{display:block;max-width:100%;overflow-x:auto}.reader input,.reader select{font-size:16px}}
+/* Beta 5 */
+.skillMark{display:grid;place-items:center;flex:0 0 44px;height:44px;color:var(--warm);background:var(--bg);border:1px solid var(--gold);border-radius:10px;font-size:13px}
+.skillJump{float:right;margin:-9px 0 0 6px}
+.skillJump button{min-height:44px;padding:0 9px;border:1px solid var(--line);background:var(--bg);color:var(--accent);font-size:13px;border-radius:9px}
+#skillInfo{clear:both}
+#skillInfo summary{min-height:48px}
+main button:focus-visible,nav button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:767px) and (min-height:480px){
+ main:has(#results)>.roles{position:sticky;top:0;z-index:3;padding:4px 0;background:var(--bg);box-shadow:0 5px 9px -6px #000;border-bottom:1px solid var(--line)}
+ .roles button.on{border-color:var(--gold);box-shadow:inset 0 -2px var(--gold)}
+ .card{scroll-margin-block:76px 90px}
+ .tabs{box-shadow:0 6px 9px -8px #000}
+}
+@media(max-width:767px){
+ .reader .readerNav a,.title button,.row button,nav button{min-height:44px}
+ .roles button{min-height:56px}
+ .modes .on{box-shadow:inset 0 1px 0 #ffffff47}
+ .grid .card img{border:1px solid var(--line)}
+ .grid .card:active img{border-color:var(--warm)}
+}
+@media(max-height:479px){.tabs{position:static}}

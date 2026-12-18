@@ -1,5 +1,5 @@
-# WRGuide 8.0 Beta 4 ｜ 2026-12-18
-僅用 v8-development/v8。安裝 ImageMagick（convert）及 Python 套件 lxml 後，執行 python3 v8/build.py 讀取同一份原始碼的 assets，輸出至儲存庫外的 beta4-site 和 wrguide-v8-beta4.zip。獨立測試專案只用產出的 ZIP，不部署儲存庫根目錄。避免將本目錄的 robots.txt 或 vercel.json 套到正式網站。
+# WRGuide 8.0 Beta 5 ｜ 2026-12-18
+僅用 v8-development/v8。安裝 ImageMagick（convert）及 Python 套件 lxml 後，執行 python3 v8/build.py 讀取同一份原始碼的 assets，輸出至儲存庫外的 beta5-site 和 wrguide-v8-beta5.zip。獨立測試專案只用產出的 ZIP，不部署儲存庫根目錄。避免將本目錄的 robots.txt 或 vercel.json 套到正式網站。
 ## 完成
 7.3h 資料快照、三模式首頁、五路、分類攻略、搜尋、收藏、資料卡和固定導覽。五種視窗以 Chromium 測試。無廣告、統計及登入。僅提供 7.3h 資料，位置任務待確認。
 ## 待辦
@@ -42,3 +42,7 @@
 恢復 7.3f 的 347 份與 7.3g 的 493 份歷史校正紀錄搜尋，支援比對、計數、空結果和還原展開狀態。7.3g 可輸入英文英雄名。手機加大搜尋和展開區。廣告模擬只認 ads=preview，英雄分享網址會移除預覽參數。測試站未載入廣告。
 五種 Chromium 寬度驗證搜尋及攻略頁。檢查兩份 Sitemap 共 37 個不重複網址的 canonical、349 個分享路徑與 41 個輸出頁面的 noindex。這些結果不代表搜尋引擎實際索引狀態。
 待驗證 Vercel 測試站、實機 Safari、正式轉址及廣告。會員功能、兩張損壞的原圖與 8.0 攻略校正仍待處理。禁止直接將測試包部署到正式專案。
+
+## Beta 5｜2026-12-18
+手機直向英雄名單與 Tier 榜固定分路列，選路後顯示第一排英雄。重點當前導覽項目可返回頁頂並保留條件。射手位置按原始攻略稱飛龍路。一般攻略配點加入技能說明跳轉。藍寶、巴德損壞的圖示以技能編號代替，尚待原圖。橫向短視窗取消吸頂。
+Chromium 測試 320、390、430、768、1440 及 844×390 橫向視窗，另檢查舊 ID、技能與出裝。仍待 iPhone Safari 實機確認。保留 7.3h 內容，不含正式廣告或正式索引設定。上線前需再同步 main 並取得確認。
