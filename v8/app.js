@@ -110,7 +110,7 @@ const button=(key,id,label,on=false,cl='')=>`<button data-${key}="${id}" class="
 const map=(o,f)=>Object.entries(o||{}).map(([k,v])=>f(k,v)).join('')
 const bar=()=>'<div class="modes row">'+map(modes,(k,v)=>button('mode',k,v,k===mode))+'</div>'
 const search=()=>'<label class="search">'+svg(4)+'<input type="search" aria-label="搜尋" placeholder="搜尋英雄、裝備、符文、技能、文章"></label>'
-const nav=()=>{$('nav').classList.remove('guideNav');$('nav').innerHTML=['首頁','英雄','資料庫','收藏','搜尋'].map((v,i)=>button('page',i,svg(i)+v,i===page)).join('')}
+const nav=()=>{$('nav').classList.remove('guideNav');$('nav').innerHTML=['首頁','英雄','資料庫','我的','搜尋'].map((v,i)=>button('page',i,svg(i)+v,i===page)).join('')}
 const group=(t,s)=>s?`<h3>${t}</h3>${s}`:''
 const norm=s=>s.toLowerCase().replace(/[\s'.・’\-]/g,'')
 const tier=h=>mode==='standard'?h.aram:mode==='rift'&&lane?h.roles[lane]:''
@@ -231,10 +231,11 @@ function home(focus=false){
  if(page===5)return rankPage()
  if(page===6)return newPlay()
  if(page===2)return dbPage()
- main.innerHTML=(page===0?'<section class="banner"><small>WILD RIFT　／　蘇瑞瑪</small><h1>激鬥峽谷攻略</h1><p>144 位英雄　·　7.3h 攻略</p></section>':'<h2>'+['','英雄攻略','資料庫','我的收藏','全站搜尋'][page]+'</h2>')+(page===0?reading:'')+(page===0||page===1?shortcuts():'')+search()+(bar()+(mode==='rift'?'<div class="row roles">'+button('lane','',svg(1)+'全部',!lane)+map(lanes,(k,v)=>button('lane',k,pic('assets/images/roles/'+k+'.png')+v,lane===k))+'</div>':''))+'<div id="results"></div><p class="note">測試版僅供介面預覽。攻略沿用 7.3h，尚未完成 8.0 校正。</p>'
+ main.innerHTML=(page===0?'<section class="banner"><small>WILD RIFT　／　蘇瑞瑪</small><h1>激鬥峽谷攻略</h1><p>144 位英雄　·　7.3h 攻略</p></section>':'<h2>'+['','英雄攻略','資料庫','我的','全站搜尋'][page]+'</h2>')+(page===0?reading:'')+(page===0||page===1?shortcuts():'')+search()+(bar()+(mode==='rift'?'<div class="row roles">'+button('lane','',svg(1)+'全部',!lane)+map(lanes,(k,v)=>button('lane',k,pic('assets/images/roles/'+k+'.png')+v,lane===k))+'</div>':''))+'<div id="results"></div><p class="note">測試版僅供介面預覽。攻略沿用 7.3h，尚未完成 8.0 校正。</p>'
  if(page===3){
+  mountAccount()
   $('input').placeholder='搜尋已收藏的英雄'
-  $('.search').insertAdjacentHTML('beforebegin','<p class="note">'+(temporary?'瀏覽器無法儲存，變更僅在本頁有效。':'收藏只存在此瀏覽器，未連結正式會員帳戶。')+'</p>')
+  $('.search').insertAdjacentHTML('beforebegin','<p class="note">'+(temporary?'瀏覽器無法儲存，變更僅在本頁有效。':'收藏與最近瀏覽只保存在此瀏覽器，不會隨會員登入或登出變更。')+'</p>')
   main.insertAdjacentHTML('beforeend',backupPanel()+recentPanel())
  }
  main.insertAdjacentHTML('beforeend',(page<2?previewAd('list-end'):'')+'<footer><a href="/pages/about.html">關於本站</a>　<a href="/pages/privacy.html">隱私權</a>　<a href="/pages/terms.html">服務條款</a>　<a href="/pages/contact.html">聯絡</a></footer>')
@@ -436,3 +437,78 @@ if(['/summoners-rift.html','/aram-augments.html'].includes(location.pathname)&&/
  restore(history.state)
  loadExtras()
 }).catch(()=>{main.innerHTML='<p role="alert">英雄名錄載入失敗。<a href="">重新整理</a></p>'})
+
+// Beta 11: a separate test project only. No session is persisted.
+function mountAccount(){
+ const box=document.createElement('section')
+ box.className='account11'
+ box.addEventListener('click',e=>e.stopPropagation())
+ $('.search').before(box)
+ account11(box)
+}
+const account11=(()=>{
+ const config=null /* TEST_AUTH */
+ const enabled=config && location.hostname==='wrguide-v8-development.vercel.app'
+ let member=null,expiry,request
+ async function post(path,data,signal,token){
+  const headers={'Content-Type':'application/json',apikey:config.key}
+  if(token)headers.Authorization='Bearer '+token
+  const res=await fetch(config.url+'/auth/v1/'+path,{method:'POST',headers,redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal,body:JSON.stringify(data)})
+  if(!res.ok)throw Error(res.status===429?'請稍後再試。':'驗證未完成，請確認信箱或驗證碼後重試。')
+  return path==='verify'?res.json():null
+ }
+ function clear(){
+  const prev=member;member=null;clearTimeout(expiry)
+  if(prev?.token)post('logout?scope=local',{},undefined,prev.token).catch(()=>{})
+  const current=$('.account11');if(current)render(current)
+ }
+ function render(box){
+  request?.abort()
+  const action=(id,label)=>'<button type="button" data-account="'+id+'">'+label+'</button>'
+  box.innerHTML='<small>WRGUIDE　／　會員中心</small><h3></h3><p></p><div class="accountActions"></div><div class="authStage"></div><details><summary>Premium 會員權益規劃</summary><p>全站免廣告、個人化首頁、常用路線與收藏排序。尚未開放訂閱，不會扣款。所有攻略皆可免費閱讀。</p></details>'
+  box.querySelector('h3').textContent=member?member.label:'訪客'
+  box.querySelector('p').textContent=member?(member.demo?'介面預覽中，未建立帳號。':'測試會員 · 重新整理後需再次登入。'):enabled?'使用電子信箱驗證碼，僅限測試帳號。':'測試站尚未連接會員服務。預覽不會寄信或建立帳號。'
+  const actions=box.querySelector('.accountActions'),stage=box.querySelector('.authStage')
+  actions.innerHTML=member?action('out',member.demo?'結束預覽':'登出'):enabled?action('login','登入')+action('signup','免費註冊'):action('demo','預覽會員介面')
+  actions.onclick=e=>{
+   const type=e.target.dataset.account
+   if(!type)return
+   if(type==='out')return clear()
+   if(type==='demo'){member={demo:true,label:'免費會員 · 預覽'};return render(box)}
+   request?.abort()
+   const ctrl=request=new AbortController()
+   const signup=type==='signup'
+   let email=''
+   stage.innerHTML='<form><label>'+(signup?'註冊':'登入')+'用電子信箱<input type="email" autocomplete="email" required maxlength="254"></label><button type="submit">寄送驗證碼</button>'+action('cancel','取消')+'<p role="status"></p></form>'
+   const form=stage.querySelector('form'),submit=form.querySelector('button'),status=form.querySelector('p')
+   form.querySelector('[data-account]').onclick=()=>render(box)
+   form.querySelector('input').focus()
+   form.onsubmit=async ev=>{
+    ev.preventDefault()
+    if(submit.disabled)return
+    submit.disabled=true;status.textContent='處理中…'
+    const value=form.querySelector('input').value.trim()
+    try{
+     if(!email){
+      await post('otp',{email:value,create_user:signup},ctrl.signal)
+      if(!form.isConnected||ctrl.signal.aborted)return
+      email=value
+      form.querySelector('label').innerHTML='信箱驗證碼<input type="text" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6,10}" required maxlength="10">'
+      submit.textContent=signup?'驗證並註冊':'驗證並登入'
+      status.textContent='請查看信箱，輸入最新的驗證碼。'
+      form.querySelector('input').focus()
+     }else{
+      const d=await post('verify',{email,token:value,type:'email'},ctrl.signal)
+      if(!form.isConnected||ctrl.signal.aborted)return
+      if(!d.user?.id||!d.access_token||!(d.expires_in>0))throw Error('驗證未完成。')
+      member={label:'免費會員 · '+email,token:d.access_token}
+      expiry=setTimeout(clear,Math.min(3600,d.expires_in)*1000)
+      render(box)
+     }
+    }catch(err){status.textContent=err.message.startsWith('請')||err.message.startsWith('驗證')?err.message:'連線未完成，請重試。'}
+    finally{submit.disabled=false}
+   }
+  }
+ }
+ return render
+})()

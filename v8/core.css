@@ -62,3 +62,13 @@ main button:focus-visible,nav button:focus-visible,summary:focus-visible{outline
 #backupStatus{color:var(--accent)}
 .starNames{max-height:30vh;overflow:auto;padding:9px;background:var(--bg);border-radius:8px}
 dialog .backupActions button[data-close]{position:static;width:auto;height:auto;border-radius:8px;color:var(--warm);background:var(--bg)}
+.account11{margin:12px 0;padding:16px;border:1px solid #796549;border-radius:16px;background:linear-gradient(115deg,#1d2b3d,#101722);overflow-wrap:anywhere}
+.account11 small,.account11 summary{color:#dfbf88}
+.account11 h3{font-size:20px;margin:8px 0}
+.account11 p{font-size:14px;line-height:1.6;color:#c2d1df;margin:6px 0 12px}
+.account11 button,.account11 summary{min-height:44px;cursor:pointer}
+.account11 button{padding:10px 16px;margin:4px 8px 4px 0;border-radius:10px;border:1px solid #c9a66b}
+.account11 button:first-of-type{background:#dfbf88;color:#0b111b;font-weight:bold}
+.account11 input{display:block;width:100%;padding:10px;font-size:16px;margin:8px 0;color:#e8edf4;background:#0b111b;border:1px solid #55b9cc;border-radius:8px}
+.account11 summary{padding:12px 0 6px}
+.account11 form{margin-top:10px}

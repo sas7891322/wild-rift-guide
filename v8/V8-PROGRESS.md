@@ -1,5 +1,5 @@
-# WRGuide 8.0 Beta 10 ｜ 2026-12-18
-僅用 v8-development/v8。安裝 ImageMagick（convert）及 Python 套件 lxml 後，執行 python3 v8/build.py 讀取同一份原始碼的 assets，輸出至儲存庫外的 beta10-site 和 wrguide-v8-beta10.zip。獨立測試專案只用產出的 ZIP，不部署儲存庫根目錄。避免將本目錄的 robots.txt 或 vercel.json 套到正式網站。
+# WRGuide 8.0 Beta 11 ｜ 2026-12-18
+僅用 v8-development/v8。安裝 ImageMagick（convert）及 Python 套件 lxml 後，執行 python3 v8/build.py 讀取同一份原始碼的 assets，輸出至儲存庫外的 beta11-site 和 wrguide-v8-beta11.zip。獨立測試專案只用產出的 ZIP，不部署儲存庫根目錄。避免將本目錄的 robots.txt 或 vercel.json 套到正式網站。
 ## 完成
 7.3h 資料快照、三模式首頁、五路、分類攻略、搜尋、收藏、資料卡和固定導覽。五種視窗以 Chromium 測試。無廣告、統計及登入。僅提供 7.3h 資料，位置任務待確認。
 ## 待辦
@@ -113,3 +113,15 @@ Chromium 測試 320、390、430、768、1440 及 844×390 橫向視窗，另檢�
 - 開發分支 v8/ 新增 portal.png、shield.png 及各自的 SVG 原稿。更新 build.py、audit.py、migrate.py、index.html、V8-PROGRESS.md。沒有刪除檔案。
 - 本次不進入 RC。仍需實機 Safari、正式服務與廣告驗證、最新資料同步及 8.0 官方校正。正式切換須另經站主確認。
 - 三種模式共 3,368 次分頁渲染，未發現例外或未定義文字。
+
+## WRGuide Beta 11｜會員中心預覽與驗證測試
+
+僅限 wrguide-v8-development。底部「我的」整合會員預覽、收藏、匯入備份、選用的最近瀏覽。免費攻略不要求登入，Premium 只有權益說明。未寄信、未開放付款或雲端同步。
+
+舊站 assets/js/auth.js 和 member.js 使用 Supabase 信箱密碼、確認信及密碼重設，pages/auth-callback.html 接收回呼。SQL 定義 profiles、favorite_heroes、recent_hero_views 和本人存取政策。尚未核對雲端實際設定，不移轉資料，不寫入正式服務。舊站未找到 Google OAuth 登入實作。
+
+本次試作以電子信箱一次性驗證碼測試免費註冊和登入，頁面重新整理後即需重新登入。未連線時只提供示範身分，不接受帳密。測試腳本 v8/member_test.py 以 Playwright 攔截網路，比對訪客、預覽、註冊、登入、錯碼、登出與畫面寬度。模擬回應無法證明實際郵件送達或後端權限正確。
+
+獨立測試專案確認後，需設定 Supabase 郵件範本使用 {{ .Token }}，核對測試網域、寄件限制及使用者權限。建置時只可設定 WR_TEST_REF 與 WR_TEST_PUBLISHABLE。預設不設定，禁止使用正式 project ref 或任何私密金鑰。正式上線前須另行處理 Google 登入、舊帳號相容性、持久工作階段和伺服器端訂閱驗證。
+
+開發分支 v8/ 新增 member_test.py，更新 app.js、core.css、index.html、build.py、audit.py、migrate.py、V8-PROGRESS.md。無刪除。僅開發目錄來源包，建置需搭配完整專案資料。

@@ -5,7 +5,7 @@ from urllib.parse import urlsplit,urljoin,parse_qs
 from lxml import html
 from PIL import Image
 src=Path(__file__).resolve().parents[1]
-out=src.parent/'beta10-site'
+out=src.parent/'beta11-site'
 def read(f):return json.loads(f.read_text())
 cat=read(out/'catalog.json')
 book=read(out/'book.json')
@@ -101,6 +101,12 @@ publisher=re.search(r'pub-\d+', (src/'ads.txt').read_text()).group()
 assert 'ca-'+publisher in (src/'index.html').read_text()
 for f in docs+list(out.rglob('*.js')):
  content=f.read_text()
+ if f==out/"app.js":
+  import os
+  ref=os.environ.get("WR_TEST_REF","")
+  if ref:
+   assert re.fullmatch("[a-z0-9]{20}",ref) and ref not in (src/"assets/js/supabase-config.js").read_text()
+   content=content.replace("https://"+ref+".supabase.co","")
  assert all(s not in content for s in [publisher,'pagead2.googlesyndication.com','adsbygoogle.js','supabase.co','googletagmanager.com']),f
 assert not (out/'pages/auth-callback.html').exists()
 print('canonical',len(sourceUrls),'source redirects',len(sourceConf['redirects']),'verification files',len(verify),'preview isolated')

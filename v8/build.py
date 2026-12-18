@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,shutil,zipfile
 root=Path(__file__).resolve().parent
-out=root.parent.parent/'beta10-site'
+out=root.parent.parent/'beta11-site'
 out.mkdir(exist_ok=True)
 def load(n):return json.loads((root.parent/'assets/data'/(n+'.json')).read_text())
 def save(n,v):
@@ -79,6 +79,19 @@ from migrate import migrate
 migrate(root,out,list(heroes.values()))
 config=out/'vercel.json'
 config.write_text(config.read_text().replace("default-src 'self';", "default-src 'self'; img-src 'self' data:;"))
-with zipfile.ZipFile(out.parent/'wrguide-v8-beta10.zip','w',8) as z:
+# Explicit opt-in for an isolated auth sandbox. Never import production keys.
+import os,re
+ref=os.getenv('WR_TEST_REF','')
+key=os.getenv('WR_TEST_PUBLISHABLE','')
+if ref or key:
+ if not re.fullmatch('[a-z0-9]{20}',ref) or not re.fullmatch('sb_publishable_[A-Za-z0-9_-]{15,}',key):
+  raise ValueError('Expected test project ref and publishable key')
+ if ref in (root.parent/'assets/js/supabase-config.js').read_text():
+  raise ValueError('Refusing production auth')
+ url='https://'+ref+'.supabase.co'
+ js=out/'app.js'
+ js.write_text(js.read_text().replace('null /* TEST_AUTH */',json.dumps(dict(url=url,key=key))))
+ config.write_text(config.read_text().replace("connect-src 'self';","connect-src 'self' "+url+';'))
+with zipfile.ZipFile(out.parent/'wrguide-v8-beta11.zip','w',8) as z:
  for f in out.rglob('*'):
   if f.is_file():z.write(f,f.relative_to(out))
