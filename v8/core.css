@@ -52,3 +52,13 @@ main button:focus-visible,nav button:focus-visible,summary:focus-visible{outline
 .recentLink small{margin-left:auto;color:var(--warm)}
 .adslot:not([hidden]){display:grid;place-items:center;min-height:100px;padding:12px;background:var(--panel);border-radius:10px}
 @media(min-width:768px){.adslot:not([hidden]){max-width:728px;margin-inline:auto;min-height:90px}}
+.backup{padding:0 14px;margin-top:18px}
+.backup summary{padding:13px 0;cursor:pointer;color:var(--warm);font-weight:600}
+.backup p,.starNames{font-size:14px;line-height:1.75;margin-bottom:12px}
+.backupActions{display:flex;gap:8px;margin:12px 0}
+.backupActions button{flex:1;border-radius:8px;border:1px solid var(--gold);color:var(--warm);min-height:46px;font-size:14px}
+.backupActions button:last-child{background:var(--gold);color:var(--bg);font-weight:700}
+#starFile[hidden]{display:none}
+#backupStatus{color:var(--accent)}
+.starNames{max-height:30vh;overflow:auto;padding:9px;background:var(--bg);border-radius:8px}
+dialog .backupActions button[data-close]{position:static;width:auto;height:auto;border-radius:8px;color:var(--warm);background:var(--bg)}

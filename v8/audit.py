@@ -5,7 +5,7 @@ from urllib.parse import urlsplit,urljoin,parse_qs
 from lxml import html
 from PIL import Image
 src=Path(__file__).resolve().parents[1]
-out=src.parent/'beta8-site'
+out=src.parent/'beta9-site'
 def read(f):return json.loads(f.read_text())
 cat=read(out/'catalog.json')
 book=read(out/'book.json')
@@ -72,3 +72,35 @@ print('raster files',total,'unique inline icons',len(images),'fallback',sorted(m
 assert missing=={'鐵屑電磁盾','奇幻旅程'}
 archive='assets/data/logic-review-7.3f-v127.json'
 assert (src/archive).read_bytes()==(out/archive).read_bytes()
+# Read-only comparison with the source tree. Do not publish production files.
+import re
+from lxml import etree
+old=read(src/'assets/data/heroes.json')['heroCatalog']
+expected={h['id']:{r['roleId']:r['detailHeroId'] for r in h['roles'] if r.get('detailHeroId')} for h in old}
+assert expected=={h['id']:h['legacy'] for h in cat}
+assert len(expected)==144 and sum(map(len,expected.values()))==205
+print('member hero IDs',len(expected),'role mappings',sum(map(len,expected.values())))
+sourceConf=read(src/'vercel.json')
+assert all(any(t['source']==r['source'] and t['destination']==r['destination'] and not t['permanent'] for t in conf['redirects']) for r in sourceConf['redirects'])
+assert any(r['source']=='/pages/heroes.html' and r.get('has') for r in sourceConf['headers'])
+robots=(src/'robots.txt').read_text()
+sourceUrls=set()
+for name in ['sitemap.xml','sitemap-editorial.xml']:
+ assert 'https://www.wrguide.com/'+name in robots
+ urls=etree.parse(str(src/name)).xpath('//*[local-name()="loc"]/text()')
+ for url in urls:
+  assert urlsplit(url).netloc=='www.wrguide.com'
+  path=out/urlsplit(url).path.lstrip('/')
+  d=html.parse(str(path/'index.html' if path.is_dir() else path))
+  assert d.xpath('//link[@rel="canonical"]/@href')==[url],url
+ sourceUrls.update(urls)
+assert len(sourceUrls)==37
+verify=list(src.glob('google*.html'))
+assert verify and all(f.name in f.read_text() and not (out/f.name).exists() for f in verify)
+publisher=re.search(r'pub-\d+', (src/'ads.txt').read_text()).group()
+assert 'ca-'+publisher in (src/'index.html').read_text()
+for f in docs+list(out.rglob('*.js')):
+ content=f.read_text()
+ assert all(s not in content for s in [publisher,'pagead2.googlesyndication.com','adsbygoogle.js','supabase.co','googletagmanager.com']),f
+assert not (out/'pages/auth-callback.html').exists()
+print('canonical',len(sourceUrls),'source redirects',len(sourceConf['redirects']),'verification files',len(verify),'preview isolated')

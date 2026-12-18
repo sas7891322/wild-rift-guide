@@ -27,6 +27,63 @@ function recordGuide(){
  recent=[entry,...recent.filter(x=>x.id!==entry.id||x.mode!==mode||x.role!==entry.role)].slice(0,12)
  persist('wrHistory',JSON.stringify(recent))
 }
+let candidateStars=[]
+function backupPanel(){
+ return '<details class="backup"><summary>收藏備份與匯入</summary><p>備份只含英雄編號，不含帳號或最近瀏覽。換裝置後選取 JSON 檔，確認名單再合併。檔案只在本機讀取。</p><div class="backupActions"><button data-exportstars>下載備份</button><button data-importstars>選擇備份檔</button></div><input id="starFile" type="file" hidden accept=".json,application/json"><p role="status" id="backupStatus"></p></details>'
+}
+function exportStars(){
+ const favorites=list.filter(h=>stars.includes(h.id)).map(h=>h.id)
+ if(!favorites.length){$('#backupStatus').textContent='尚無可備份的收藏。';return}
+ const blob=new Blob([JSON.stringify({format:'WRGuide',version:1,favorites},null,2)],{type:'application/json'})
+ const a=document.createElement('a')
+ a.download='WRGuide-favorites.json';a.href=URL.createObjectURL(blob)
+ document.body.append(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ $('#backupStatus').textContent='已準備 '+favorites.length+' 位英雄的備份。請在下載項目中確認檔案。'
+}
+function favoriteIds(input){
+ if(!Array.isArray(input)||input.length>1000)throw Error()
+ const keys=new Map()
+ for(const h of list)for(const key of [h.id,...Object.values(h.legacy)])keys.set(key,h.id)
+ return input.map(x=>{
+  const key=typeof x==='string'?x:x?.hero_id
+  return typeof key==='string'?keys.get(key.trim()):undefined
+ })
+}
+document.addEventListener('change',async e=>{
+ const field=e.target
+ if(field.id!=='starFile')return
+ const file=field.files[0];field.value=''
+ if(!file)return
+ const state=$('#backupStatus')
+ try{
+  if(file.size>131072)throw Error()
+  const raw=JSON.parse(await file.text())
+  if(!field.isConnected||dialog.open)return
+  if(raw?.format!==undefined&&(raw.format!=='WRGuide'||raw.version!==1))throw Error()
+  const ids=favoriteIds(Array.isArray(raw)?raw:raw?.favorites)
+  const incoming=new Set(ids.filter(Boolean))
+  const add=list.filter(h=>incoming.has(h.id)&&!stars.includes(h.id))
+  const ignored=ids.length-incoming.size
+  const msg='新增 '+add.length+' 位，已收藏 '+(incoming.size-add.length)+' 位，重複或無法辨識 '+ignored+' 筆。'
+  state.textContent=msg
+  if(!add.length)return
+  candidateStars=add.map(h=>h.id)
+  $('#info').innerHTML='<h2>確認合併收藏</h2><p>'+msg+'</p><p class="starNames">'+add.map(h=>esc(h.name)).join('、')+'</p><p>現有收藏會保留。</p><div class="backupActions"><button data-close>取消</button><button data-mergestars>合併收藏</button></div>'
+  dialog.showModal()
+ }catch{state.textContent='無法讀取。請選擇 128 KB 以內的 WRGuide 收藏 JSON 檔。'}
+})
+dialog.addEventListener('close',()=>{candidateStars=[]})
+function mergeStars(){
+ if(page!==3||hero||!candidateStars.length)return dialog.close()
+ if(!temporary)readLocal()
+ const n=stars.length
+ stars=[...new Set([...stars,...candidateStars])]
+ persist('wrStars',JSON.stringify(stars))
+ dialog.close();query='';lane='';home()
+ $('.backup').open=true
+ $('#backupStatus').textContent='新增 '+(stars.length-n)+' 位。'+(temporary?'瀏覽器無法儲存，請下載備份。':'已保存在此瀏覽器。')
+}
 function recentPanel(){
  let links=''
  for(const x of recent){
@@ -178,7 +235,7 @@ function home(focus=false){
  if(page===3){
   $('input').placeholder='搜尋已收藏的英雄'
   $('.search').insertAdjacentHTML('beforebegin','<p class="note">'+(temporary?'瀏覽器無法儲存，變更僅在本頁有效。':'收藏只存在此瀏覽器，未連結正式會員帳戶。')+'</p>')
-  main.insertAdjacentHTML('beforeend',recentPanel())
+  main.insertAdjacentHTML('beforeend',backupPanel()+recentPanel())
  }
  main.insertAdjacentHTML('beforeend',(page<2?previewAd('list-end'):'')+'<footer><a href="/pages/about.html">關於本站</a>　<a href="/pages/privacy.html">隱私權</a>　<a href="/pages/terms.html">服務條款</a>　<a href="/pages/contact.html">聯絡</a></footer>')
  $('input').value=query;$('input').oninput=e=>{query=e.target.value;grid()};grid();if(focus)$('input').focus()
@@ -318,6 +375,9 @@ document.addEventListener('click',e=>{
  if('page'in a||'home'in a){newPage();page=+(a.page||0);query=tag=stage=order='';if(page!==5)lane='';if(page===0)mode='rift';sort=false;window.scrollTo(0,0);home(page===4);return}
  if('hero'in a){remember();hero=list.find(h=>h.id===a.hero);role=lane;tab=0;window.scrollTo(0,0);history.pushState({hero:hero.id,fromList:true},'',location.href);detail();return}
  if('back'in a||'return'in a){if(history.state?.fromList)history.back();else{history.replaceState(null,'',new URLSearchParams(location.search).get('ads')==='preview'?'/?ads=preview':'/');page=1;home();scrollTo(0,0)}return}
+ if('exportstars'in a)return exportStars()
+ if('importstars'in a)return $('#starFile').click()
+ if('mergestars'in a)return mergeStars()
  if('tracking'in a){tracking=!tracking;persist('wrHistoryEnabled',tracking?'yes':'no');home();return}
  if('clearrecent'in a){
   if(confirm('清除這個瀏覽器的最近瀏覽紀錄？已收藏的英雄會保留。')){recent=[];persist('wrHistory','[]');home()}
