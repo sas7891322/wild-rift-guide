@@ -1,1 +1,4 @@
 :root{--bg:#0B111B;--panel:#151F2E;--gold:#C9A66B;--line:#273548;--accent:#55B9CC;--ink:#E8EDF4}
+.banner{background:linear-gradient(90deg,#0e1a2c 0%,#0e1a2cef 21%,#0e1a2c00 72%),url(sun.svg) right center/auto 110% no-repeat,#101c2a}
+:root{--muted:#9daec3;--warm:#f3d496}
+@media(max-width:360px){.banner{background-size:100% 100%,auto 94%,auto;background-position:center,right -12px center,center}.banner p{font-size:11px}}
