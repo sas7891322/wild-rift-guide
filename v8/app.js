@@ -449,13 +449,35 @@ function mountAccount(){
 const account11=(()=>{
  const config=null /* TEST_AUTH */
  const enabled=config && location.hostname==='wrguide-v8-development.vercel.app'
- let member=null,expiry,request
+ let member=null,expiry,request,notice='',busy=false
+ const key='wr11.pkce'
+ const encode=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','')
+ if(enabled && location.pathname==='/pages/member.html'){
+  const args=new URLSearchParams(location.search)
+  if(args.has('code')||args.has('error')||/access_token=|error=/.test(location.hash)){
+   history.replaceState(null,'',location.pathname)
+   finish(args.get('code'))
+  }
+ }
+ async function finish(code){
+  busy=true
+  try{
+   const verifier=localStorage.getItem(key)
+   if(!code||!verifier)throw Error()
+   const d=await post('token?grant_type=pkce',{auth_code:code,code_verifier:verifier},AbortSignal.timeout(15000))
+   if(!d.user?.id||!d.access_token||!(d.expires_in>0))throw Error()
+   localStorage.removeItem(key)
+   member={label:'免費會員 · '+d.user.email,token:d.access_token}
+   expiry=setTimeout(clear,Math.min(3600,d.expires_in)*1000)
+  }catch{notice='連結無效或已過期。請用原瀏覽器重試，或重新寄送。'}
+  finally{busy=false;const box=$('.account11');if(box)render(box)}
+ }
  async function post(path,data,signal,token){
   const headers={'Content-Type':'application/json',apikey:config.key}
   if(token)headers.Authorization='Bearer '+token
   const res=await fetch(config.url+'/auth/v1/'+path,{method:'POST',headers,redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal,body:JSON.stringify(data)})
-  if(!res.ok)throw Error(res.status===429?'請稍後再試。':'驗證未完成，請確認信箱或驗證碼後重試。')
-  return path==='verify'?res.json():null
+  if(!res.ok)throw Error(res.status===429?'請稍後再試。':'驗證未完成，請確認信箱或連結後重試。')
+  return path.startsWith('token?')?res.json():null
  }
  function clear(){
   const prev=member;member=null;clearTimeout(expiry)
@@ -467,8 +489,10 @@ const account11=(()=>{
   const action=(id,label)=>'<button type="button" data-account="'+id+'">'+label+'</button>'
   box.innerHTML='<small>WRGUIDE　／　會員中心</small><h3></h3><p></p><div class="accountActions"></div><div class="authStage"></div><details><summary>Premium 會員權益規劃</summary><p>全站免廣告、個人化首頁、常用路線與收藏排序。尚未開放訂閱，不會扣款。所有攻略皆可免費閱讀。</p></details>'
   box.querySelector('h3').textContent=member?member.label:'訪客'
-  box.querySelector('p').textContent=member?(member.demo?'介面預覽中，未建立帳號。':'測試會員 · 重新整理後需再次登入。'):enabled?'使用電子信箱驗證碼，僅限測試帳號。':'測試站尚未連接會員服務。預覽不會寄信或建立帳號。'
+  box.querySelector('p').textContent=member?(member.demo?'介面預覽中，未建立帳號。':'測試會員 · 重新整理後需再次登入。'):enabled?'內部測試僅寄送至專案團隊信箱，請用同一台裝置和瀏覽器開啟信件連結。':'測試站尚未連接會員服務。預覽不會寄信或建立帳號。'
   const actions=box.querySelector('.accountActions'),stage=box.querySelector('.authStage')
+  if(busy){box.querySelector('p').textContent='正在驗證連結…';return}
+  if(notice)box.querySelector('p').textContent=notice
   actions.innerHTML=member?action('out',member.demo?'結束預覽':'登出'):enabled?action('login','登入')+action('signup','免費註冊'):action('demo','預覽會員介面')
   actions.onclick=e=>{
    const type=e.target.dataset.account
@@ -478,8 +502,8 @@ const account11=(()=>{
    request?.abort()
    const ctrl=request=new AbortController()
    const signup=type==='signup'
-   let email=''
-   stage.innerHTML='<form><label>'+(signup?'註冊':'登入')+'用電子信箱<input type="email" autocomplete="email" required maxlength="254"></label><button type="submit">寄送驗證碼</button>'+action('cancel','取消')+'<p role="status"></p></form>'
+
+   stage.innerHTML='<form><label>'+(signup?'註冊':'登入')+'用電子信箱<input type="email" autocomplete="email" required maxlength="254"></label><button type="submit">寄送一次性連結</button>'+action('cancel','取消')+'<p role="status"></p></form>'
    const form=stage.querySelector('form'),submit=form.querySelector('button'),status=form.querySelector('p')
    form.querySelector('[data-account]').onclick=()=>render(box)
    form.querySelector('input').focus()
@@ -489,22 +513,14 @@ const account11=(()=>{
     submit.disabled=true;status.textContent='處理中…'
     const value=form.querySelector('input').value.trim()
     try{
-     if(!email){
-      await post('otp',{email:value,create_user:signup},ctrl.signal)
-      if(!form.isConnected||ctrl.signal.aborted)return
-      email=value
-      form.querySelector('label').innerHTML='信箱驗證碼<input type="text" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6,10}" required maxlength="10">'
-      submit.textContent=signup?'驗證並註冊':'驗證並登入'
-      status.textContent='請查看信箱，輸入最新的驗證碼。'
-      form.querySelector('input').focus()
-     }else{
-      const d=await post('verify',{email,token:value,type:'email'},ctrl.signal)
-      if(!form.isConnected||ctrl.signal.aborted)return
-      if(!d.user?.id||!d.access_token||!(d.expires_in>0))throw Error('驗證未完成。')
-      member={label:'免費會員 · '+email,token:d.access_token}
-      expiry=setTimeout(clear,Math.min(3600,d.expires_in)*1000)
-      render(box)
-     }
+     const verifier=encode(crypto.getRandomValues(new Uint8Array(48)))
+     const code_challenge=encode(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)))
+     localStorage.setItem(key,verifier)
+     await post('otp',{email:value,create_user:signup,code_challenge,code_challenge_method:'s256'},ctrl.signal)
+     if(!form.isConnected||ctrl.signal.aborted)return
+     form.querySelector('label').remove()
+     submit.remove()
+     status.textContent='請查看團隊信箱，用原瀏覽器開啟最新連結。未註冊者請先選免費註冊。'
     }catch(err){status.textContent=err.message.startsWith('請')||err.message.startsWith('驗證')?err.message:'連線未完成，請重試。'}
     finally{submit.disabled=false}
    }

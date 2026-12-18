@@ -125,3 +125,6 @@ Chromium 測試 320、390、430、768、1440 及 844×390 橫向視窗，另檢�
 獨立測試專案確認後，需設定 Supabase 郵件範本使用 {{ .Token }}，核對測試網域、寄件限制及使用者權限。建置時只可設定 WR_TEST_REF 與 WR_TEST_PUBLISHABLE。預設不設定，禁止使用正式 project ref 或任何私密金鑰。正式上線前須另行處理 Google 登入、舊帳號相容性、持久工作階段和伺服器端訂閱驗證。
 
 開發分支 v8/ 新增 member_test.py，更新 app.js、core.css、index.html、build.py、audit.py、migrate.py、V8-PROGRESS.md。無刪除。僅開發目錄來源包，建置需搭配完整專案資料。
+
+## Beta 11.1｜獨立測試會員
+2026-12-18 新加坡 wrguide-v8-members-test 建立完成。三張資料表 RLS 已測，驗收資料已回滾。預設信件使用一次性連結，取代上一節的數字驗證碼。測試站 Site URL 指向 /pages/member.html。建置時使用 WR_TEST_REF、WR_TEST_PUBLISHABLE，未配置時只提供預覽。同一裝置同一瀏覽器開啟最新連結，重新整理需重登。五種寬度模擬註冊、錯誤連結、登入、登出通過。實際投遞與手機回跳待團隊信箱實測。
