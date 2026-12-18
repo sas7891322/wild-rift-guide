@@ -1,5 +1,5 @@
-# WRGuide 8.0 Beta 12 ｜ 2026-12-18
-僅用 v8-development/v8。安裝 ImageMagick（convert）及 Python 套件 lxml 後，執行 python3 v8/build.py 讀取同一份原始碼的 assets，輸出至儲存庫外的 beta12-site 和 wrguide-v8-beta12.zip。獨立測試專案只用產出的 ZIP，不部署儲存庫根目錄。避免將本目錄的 robots.txt 或 vercel.json 套到正式網站。
+# WRGuide 8.0 Beta 12.1 ｜ 2026-12-18
+僅用 v8-development/v8。安裝 ImageMagick（convert）及 Python 套件 lxml 後，執行 python3 v8/build.py 讀取同一份原始碼的 assets，輸出至儲存庫外的 beta12-1-site 和 wrguide-v8-beta12-1.zip。獨立測試專案只用產出的 ZIP，不部署儲存庫根目錄。避免將本目錄的 robots.txt 或 vercel.json 套到正式網站。
 ## 完成
 7.3h 資料快照、三模式首頁、五路、分類攻略、搜尋、收藏、資料卡和固定導覽。五種視窗以 Chromium 測試。無廣告、統計及登入。僅提供 7.3h 資料，位置任務待確認。
 ## 待辦
@@ -138,3 +138,11 @@ Chromium 測試 320、390、430、768、1440 及 844×390 橫向視窗，另檢�
 - 瀏覽紀錄預設不主動上傳。每台裝置各自開啟，帳號會顯示已同步的最近 12 份攻略，包含模式與分路。停止記錄保留歷史，確認清除會影響所有裝置。本機歷史不會自動移轉。
 - Supabase 臨時身分交易測試包含會員暱稱、收藏、最近瀏覽，已回滾。Chromium 模擬服務測試涵蓋 320、390、430、768、1440 寬度、錯誤連結、更新登入、訪客合併確認和取消、收藏增刪、紀錄清除、登出。全站 536 個 HTML、1,069 個站內目標、3,368 次分頁渲染及 10 篇原創文章檢查通過。本人帳號跨裝置及 iPhone 真實驗收仍待進行。
 - 開發分支更新 v8 內 app.js、index.html、migrate.py、audit.py、build.py、member_test.py、V8-PROGRESS.md。無新增或刪除。使用 WR_TEST_REF 及 WR_TEST_PUBLISHABLE 建置，未設定時只有訪客預覽。
+
+## Beta 12.1｜測試站登入修正
+
+- 寄信成功才替換這台裝置的驗證資料。失敗時仍保留前次資料，但不能復原舊版已經覆寫或已失效的連結。
+- 寄送後或遇到 429 暫停 60 秒。若服務回傳較長的 Retry-After 秒數，依指示延長至最多一小時。倒數只控制按鈕，實際可寄送時間由 Supabase 決定。
+- Google 登入前端使用 PKCE，僅在測試專案設定回報啟用時顯示。測試專案目前停用。Google Cloud 需設定網頁應用程式 OAuth 用戶端，回呼網址 https://zpxdapfahllixloccwtd.supabase.co/auth/v1/callback 。請將用戶端 ID 及密鑰直接填入測試專案的 Google 提供者設定，勿放在程式、對話或 ZIP 中。完成後須實測 Google 回跳及舊會員身分一致性。
+- 獨立 SMTP 規劃先在測試環境設定寄件專用子網域、核對 SPF 與 DKIM，使用專用寄件憑證，設定寄送限制，再測試到信率與退信。尚未變更 DNS、寄件服務或費用。
+- 開發分支 v8/ 更新 app.js、index.html、build.py、migrate.py、audit.py、member_test.py、V8-PROGRESS.md。無新增、刪除。僅使用獨立測試環境。保留正式會員及其他專案。

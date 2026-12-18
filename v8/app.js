@@ -459,9 +459,60 @@ function mountAccount(){
 const account11=(()=>{
  const config=null /* TEST_AUTH */
  const enabled=config && location.hostname==='wrguide-v8-development.vercel.app'
- let member=null,callback,request,notice='',busy=false
+ let member=null,callback,notice='',busy=false
  const key='wr11.pkce'
  const encode=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','')
+ const googleKey='wr12.google',coolKey='wr12.retry'
+ let googleReady=false,sending=false
+ const settings=enabled?fetch(config.url+'/auth/v1/settings',{headers:{apikey:config.key},credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(8000)})
+  .then(r=>r.ok?r.json():null).then(d=>googleReady=d?.external?.google===true).catch(()=>false):Promise.resolve(false)
+ async function challenge(){
+  const verifier=encode(crypto.getRandomValues(new Uint8Array(48)))
+  const code_challenge=encode(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)))
+  return {verifier,code_challenge}
+ }
+ async function googleLogin(button){
+  button.disabled=true
+  try{
+   const {verifier,code_challenge}=await challenge()
+   sessionStorage.setItem(googleKey,verifier)
+   const url=new URL(config.url+'/auth/v1/authorize')
+   url.search=new URLSearchParams({provider:'google',code_challenge,code_challenge_method:'s256',redirect_to:location.origin+'/pages/member.html'})
+   location.assign(url.href)
+  }catch{button.disabled=false;alert('請允許此網站儲存登入資料，再試一次。')}
+ }
+ window.addEventListener('pageshow',e=>{
+  if(e.persisted){sessionStorage.removeItem(googleKey);const btn=$('[data-account=google]');if(btn)btn.disabled=false}
+ })
+ function cooldown(){
+  try{return JSON.parse(localStorage.getItem(coolKey))||{}}catch{return {}}
+ }
+ function waitForMail(form,button,status){
+  const tick=()=>{
+   if(!form.isConnected||!button.isConnected)return
+   const {until,msg}=cooldown(),left=Math.ceil((until-Date.now())/1000)
+   if(left>0){
+    status.textContent=msg;button.disabled=true;button.textContent=left+' 秒後可再試'
+    setTimeout(tick,1000)
+   }else if(!sending){
+    button.disabled=false;button.textContent='寄送一次性連結'
+    if(until&&status.textContent===msg)status.textContent='若仍未收到信，可再試一次。'
+   }
+  }
+  tick()
+ }
+ async function sendMail(email,signup){
+  if(sending||cooldown().until>Date.now())return false
+  sending=true
+  try{
+   const {verifier,code_challenge}=await challenge()
+   localStorage.setItem('wr12.storageCheck','1');localStorage.removeItem('wr12.storageCheck')
+   await post('otp',{email,create_user:signup,code_challenge,code_challenge_method:'s256'},AbortSignal.timeout(15000))
+   localStorage.setItem(key,verifier)
+   localStorage.setItem(coolKey,JSON.stringify({until:Date.now()+60000,msg:'剛剛已送出申請，請查看收件匣和垃圾郵件。'}))
+   return true
+  }finally{sending=false}
+ }
  if(enabled && location.pathname==='/pages/member.html'){
   const args=new URLSearchParams(location.search)
   if(args.has('code')||args.has('error')||/access_token=|error=/.test(location.hash)){
@@ -472,11 +523,13 @@ const account11=(()=>{
  async function finish(code){
   busy=true
   try{
-   const verifier=localStorage.getItem(key)
+   const oauth=sessionStorage.getItem(googleKey)
+   sessionStorage.removeItem(googleKey)
+   const verifier=oauth||localStorage.getItem(key)
    if(!code||!verifier)throw Error()
    const d=await post('token?grant_type=pkce',{auth_code:code,code_verifier:verifier},AbortSignal.timeout(15000))
    if(!d.user?.id||!d.access_token||!(d.expires_in>0))throw Error()
-   localStorage.removeItem(key)
+   if(!oauth&&localStorage.getItem(key)===verifier)localStorage.removeItem(key)
    save(d)
   }catch{notice='連結無效或已過期。請用原瀏覽器重試，或重新寄送。'}
   finally{busy=false;const box=$('.account11');if(box)render(box)}
@@ -485,7 +538,14 @@ const account11=(()=>{
   const headers={'Content-Type':'application/json',apikey:config.key}
   if(token)headers.Authorization='Bearer '+token
   const res=await fetch(config.url+'/auth/v1/'+path,{method:'POST',headers,redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal,body:JSON.stringify(data)})
-  if(!res.ok)throw Error(res.status===429?'請稍後再試。':'驗證未完成，請確認信箱或連結後重試。')
+  if(res.status===429&&path==='otp'){
+   const data=await res.json().catch(()=>({}))
+   const msg=data?.error_code==='over_email_send_rate_limit'?'測試站已達寄信上限（全站每小時 2 封）。請先查看上一封信，或等額度恢復後再試。':'寄送過於頻繁，請先查看上一封信，稍後再試。'
+   const seconds=Math.min(3600,Math.max(60,Number(res.headers.get('Retry-After'))||0))
+   localStorage.setItem(coolKey,JSON.stringify({until:Date.now()+seconds*1000,msg}))
+   throw Error(msg)
+  }
+  if(!res.ok)throw Error('驗證未完成，請確認信箱或連結後重試。')
   return path.startsWith('token?')?res.json():null
  }
  const sessionKey='wr12.session'
@@ -593,7 +653,7 @@ const account11=(()=>{
   window.addEventListener('online',refresh)
  }
  function render(box){
-  request?.abort()
+
   const action=(id,label)=>'<button type="button" data-account="'+id+'">'+label+'</button>'
   box.innerHTML='<small>WRGUIDE　／　會員中心</small><h3></h3><p></p><div class="accountActions"></div><div class="authStage"></div><details><summary>Premium 會員權益規劃</summary><p>全站免廣告、個人化首頁、常用路線與收藏排序。尚未開放訂閱，不會扣款。所有攻略皆可免費閱讀。</p></details>'
   box.querySelector('h3').textContent=member?member.label:'訪客'
@@ -606,9 +666,13 @@ const account11=(()=>{
    const add=guest()
    actions.innerHTML=action('reload','重新同步')+action('edit','修改暱稱')+(add.length?action('merge','合併本機收藏（'+add.length+'）'):'')+actions.innerHTML
   }
+  if(enabled&&!member)settings.then(ok=>{
+   if(ok&&actions.isConnected&&!member&&!actions.querySelector('[data-account=google]'))actions.insertAdjacentHTML('afterbegin',action('google','使用 Google 登入'))
+  })
   actions.onclick=e=>{
    const type=e.target.dataset.account
    if(!type)return
+   if(type==='google'&&googleReady)return googleLogin(e.target)
    if(type==='reload'){stage.replaceChildren();box.querySelector('p').textContent='同步中…';return run()}
    if(type==='merge'){
     const ids=guest()
@@ -629,30 +693,29 @@ const account11=(()=>{
    }
    if(type==='out')return clear()
    if(type==='demo'){member={demo:true,label:'免費會員 · 預覽'};return render(box)}
-   request?.abort()
-   const ctrl=request=new AbortController()
+ 
+
    const signup=type==='signup'
 
    stage.innerHTML='<form><label>'+(signup?'註冊':'登入')+'用電子信箱<input type="email" autocomplete="email" required maxlength="254"></label><button type="submit">寄送一次性連結</button>'+action('cancel','取消')+'<p role="status"></p></form>'
    const form=stage.querySelector('form'),submit=form.querySelector('button'),status=form.querySelector('p')
    form.querySelector('[data-account]').onclick=()=>render(box)
    form.querySelector('input').focus()
+   waitForMail(form,submit,status)
    form.onsubmit=async ev=>{
     ev.preventDefault()
     if(submit.disabled)return
     submit.disabled=true;status.textContent='處理中…'
     const value=form.querySelector('input').value.trim()
     try{
-     const verifier=encode(crypto.getRandomValues(new Uint8Array(48)))
-     const code_challenge=encode(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)))
-     localStorage.setItem(key,verifier)
-     await post('otp',{email:value,create_user:signup,code_challenge,code_challenge_method:'s256'},ctrl.signal)
-     if(!form.isConnected||ctrl.signal.aborted)return
+     const send=()=>sendMail(value,signup)
+     const sent=await (navigator.locks?navigator.locks.request('wr12.email',send):send())
+     if(!form.isConnected||!sent)return
      form.querySelector('label').remove()
      submit.remove()
      status.textContent='請查看團隊信箱，用原瀏覽器開啟最新連結。未註冊者請先選免費註冊。'
     }catch(err){status.textContent=err.message.startsWith('請')||err.message.startsWith('驗證')?err.message:'連線未完成，請重試。'}
-    finally{submit.disabled=false}
+    finally{if(submit.isConnected){submit.disabled=false;waitForMail(form,submit,status)}}
    }
   }
  }

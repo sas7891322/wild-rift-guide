@@ -2,7 +2,7 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 import os,re
-root=Path(__file__).resolve().parents[2]/'beta12-site'
+root=Path(__file__).resolve().parents[2]/'beta12-1-site'
 origin='https://wrguide-v8-development.vercel.app'
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.getenv('CHROME','/usr/bin/chromium'),args=['--no-sandbox'])
@@ -10,7 +10,7 @@ with sync_playwright() as pw:
   for mock in (False,True):
    t=b.new_page(viewport=dict(width=w,height=844),has_touch=True)
    t.set_default_timeout(3500)
-   errors=[];calls=[];state={'name':'測試者','stars':{'bard'},'recent':[]}
+   errors=[];calls=[];state={'name':'測試者','stars':{'bard'},'recent':[],'limited':True}
    t.on('pageerror',lambda e:errors.append(str(e)))
    def route(r):
     url=r.request.url
@@ -36,6 +36,12 @@ with sync_playwright() as pw:
        if r.request.method=='DELETE':state['recent']=[]
        out=state['recent']
       return r.fulfill(headers=headers,json=out)
+     if url.endswith('/settings'):return r.fulfill(headers=headers,json={'external':{'google':w==390}})
+     if '/authorize?' in url:
+      assert 'provider=google' in url and 'code_challenge_method=s256' in url
+      return r.fulfill(content_type='text/html',body='<script>location.replace("'+origin+'/pages/member.html?code=oauth")</script>')
+     if url.endswith('/otp') and state['limited']:
+      return r.fulfill(status=429,headers=headers,json={'error_code':'over_email_send_rate_limit'})
      calls.append((url.split('/')[-1],data))
      if '/token?' in url:
       if data.get('auth_code')=='bad':return r.fulfill(status=400,headers=headers,json={})
@@ -51,7 +57,24 @@ with sync_playwright() as pw:
     tap('demo');check();tap('out')
     assert not calls and not t.locator('.account11 input').count()
    else:
+    t.evaluate("localStorage['wr11.pkce']='prior'")
+    tap('login')
+    t.fill('form input','test@example.invalid')
+    t.click('form button[type=submit]')
+    t.get_by_text('測試站已達寄信上限',exact=False).wait_for()
+    assert t.evaluate("localStorage['wr11.pkce']==='prior'")
+    assert t.locator('form button[type=submit]').is_disabled()
+    check()
+    t.reload();tap('login')
+    assert t.locator('form button[type=submit]').is_disabled()
+    if w==390:
+     tap('google');t.wait_for_url(origin+'/pages/member.html*');t.locator('[data-account=out]').wait_for()
+     assert t.evaluate("localStorage['wr11.pkce']==='prior'")
+     with t.expect_request('**/logout*'):tap('out')
+    else:assert not t.locator('[data-account=google]').count()
+    state['limited']=False
     for mode in ['signup','login']:
+     t.evaluate("localStorage.removeItem('wr12.retry')")
      tap(mode);check()
      t.fill('form input','test@example.invalid')
      t.click('form button[type=submit]')
