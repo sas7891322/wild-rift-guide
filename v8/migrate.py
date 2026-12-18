@@ -15,7 +15,7 @@ def migrate(root,out,heroes):
   return '<title>'+escape(t)+'</title><link rel="canonical" href="'+origin+path+'"><meta name="description" content="'+escape(desc or t,quote=True)+'">'
  nav='<div class="readerNav"><a href="/">英雄攻略</a><a href="/articles/">原創文章</a><a href="/pages/patch.html">官方公告</a><a href="/pages/changelog.html">本站更新</a></div>'
  def wrap(path,t,body,desc=''):
-  return '<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">'+meta(path,t+'｜WRGuide',desc)+'<link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/core.css"></head><body class="reader"><header><a href="/" class="brand">WRGUIDE</a><small>8.0　BETA 2</small></header>'+nav+'<main>'+body+'</main><footer><a href="/pages/privacy.html">隱私權</a>　<a href="/pages/terms.html">服務條款</a>　<a href="#">回頂端 ↑</a></footer></body></html>'
+  return '<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">'+meta(path,t+'｜WRGuide',desc)+'<link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/core.css"></head><body class="reader"><header><a href="/" class="brand">WRGUIDE</a><small>8.0　BETA 3</small></header>'+nav+'<main>'+body+'</main><footer><a href="/pages/privacy.html">隱私權</a>　<a href="/pages/terms.html">服務條款</a>　<a href="#">回頂端 ↑</a></footer></body></html>'
  index=(out/'index.html').read_text()
  def shell(path):
   name='激鬥峽谷攻略' if path=='/' else title(doc(path))
@@ -66,7 +66,7 @@ def migrate(root,out,heroes):
    body='<h1>官方版本公告</h1><p>收錄至 7.3h，點選前往 Riot 原文。</p>'+links+'<details><summary>本站歷史版本整理</summary>'+body+'</details>'
   if path=='/pages/changelog.html':
    notes=read('assets/data/patch.json')['notes']
-   body='<h1>本站更新紀錄</h1><article><h3>8.0 Beta 2 · 測試站</h3>調整手機首頁、裝備順序與分頁導覽，保留返回前的分路及瀏覽位置。</article><article><h3>8.0 Beta 1 · 測試站</h3>整合原創文章、公告、舊連結及五路共用任務欄位。正式攻略仍為 7.3h。</article>'+''.join('<p class="story">'+escape(x)+'</p>' for x in notes)+'<details><summary>歷史更新全文</summary>'+body+'</details>'
+   body='<h1>本站更新紀錄</h1><article><h3>8.0 Beta 3 · 測試站</h3>補回技能、對局筆記、配裝檢查及標準 ARAM 平衡資訊。</article><article><h3>8.0 Beta 2 · 測試站</h3>調整手機首頁、裝備順序與分頁導覽，保留返回前的分路及瀏覽位置。</article><article><h3>8.0 Beta 1 · 測試站</h3>整合原創文章、公告、舊連結及五路共用任務欄位。正式攻略仍為 7.3h。</article>'+''.join('<p class="story">'+escape(x)+'</p>' for x in notes)+'<details><summary>歷史更新全文</summary>'+body+'</details>'
   if path in ['/pages/patch.html','/pages/changelog.html']:
    body=body.replace('<h1>','<h2>').replace('</h1>','</h2>').replace('<h2>','<h1>',1).replace('</h2>','</h1>',1)
   put(path,wrap(path,t,body,''.join(d.xpath('//meta[@name="description"]/@content'))))
@@ -85,3 +85,34 @@ def migrate(root,out,heroes):
   assert d.xpath('//meta[@name="robots" and contains(@content,"noindex")]')
   assert not d.xpath('//script[not(@src="/app.js" or @src="/ad-preview.js")]|//ins|//iframe')
  print('Sitemaps',[(k,len(v)) for k,v in urls.items()],'unique',len(allpaths),'share',len(share))
+ # Recover legacy pages which were intentionally excluded from sitemaps.
+ import shutil
+ test['redirects'].append(dict(source='/pages/hwei.html',destination='/pages/heroes.html?hero=hwei-mid',permanent=False))
+ put('vercel.json',json.dumps(test,ensure_ascii=False))
+ path='/pages/build-check.html'
+ m=doc(path).xpath('//main')[0]
+ for el in m.xpath('.//script|.//ins|.//noscript|.//iframe'):el.drop_tree()
+ for el in m.iter():
+  for attr in list(el.attrib):
+   if attr.startswith('on') or attr=='style':del el.attrib[attr]
+ body=html.tostring(m,encoding='unicode').replace('<main ','<div ',1).replace('</main>','</div>').replace('7.3e 五件成裝檢查','五件成裝檢查')
+ put(path,wrap(path,'五件成裝檢查',body+'<script src="/check.js"></script>'))
+ js=(src/'assets/js/build-check.js').read_text()
+ js=js[:js.index(' const paths=')]+""" const [db,rift,hwei,aram]=await (await fetch('/check-data.json')).json();
+ """+js[js.index(' const items='):]
+ js=js.replace("refreshHeroes();status.textContent=", """const params=new URLSearchParams(location.search);
+ if(params.get('mode')==='aram')mode.value='aram';
+ refreshHeroes();
+ if(pool().some(h=>h.id===params.get('hero'))){heroSelect.value=params.get('hero');load()}
+ status.textContent=""").replace('資料版本7.3e · 官方來源核對2026/11/04。','7.3h 配裝資料 · 沿用 7.3e 檢查規則。')
+ put('check.js',js)
+ path='/pages/hwei-demonstrations.html'
+ gallery=''
+ for e in doc(path).xpath('//main//img[contains(@src,"skill-")]'):
+  rel=e.get('src').lstrip('./')
+  assert rel.startswith('assets/images/heroes/hwei/') and '..' not in rel
+  import subprocess
+  subprocess.run(['convert',str(src/rel),'-thumbnail','1040x1040>','-strip','-quality','72',str(out/rel)],check=True)
+  gallery+='<a href="/'+rel+'"><img loading="lazy" src="/'+rel+'" alt="'+escape(e.get('alt','赫威技能示範'))+'"></a>'
+ put(path,wrap(path,'赫威技能示範','<h1>赫威技能示範</h1><p>早期實機畫面，非最新數值。點圖可放大。</p><a href="/pages/heroes.html?hero=hwei-mid">返回赫威攻略</a><section class="gallery">'+gallery+'</section>'))
+ print('Hwei gallery',gallery.count('<img'))

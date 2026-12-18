@@ -7,7 +7,7 @@ try{stars=JSON.parse(localStorage.wrStars||'[]')}catch{}
 const get=async path=>{let r=await fetch('/'+path+'.json');if(!r.ok)throw Error(path);return r.json()}
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const fmt=s=>Array.isArray(s)?s.map(fmt).join('、'):s&&typeof s==='object'?Object.values(s).map(fmt).join(' '):esc(s)
-const pic=(src,load='lazy')=>src?`<img src="/${src}" loading="${load}" alt="">`:''
+const pic=(src,load='lazy')=>src?`<img src="${src.startsWith('data:image/webp;base64,')?src:'/'+src}" loading="${load}" alt="">`:''
 const button=(key,id,label,on=false,cl='')=>`<button data-${key}="${id}" class="${cl} ${on?'on':''}" aria-pressed="${on}">${label}</button>`
 const map=(o,f)=>Object.entries(o||{}).map(([k,v])=>f(k,v)).join('')
 const bar=()=>'<div class="modes row">'+map(modes,(k,v)=>button('mode',k,v,k===mode))+'</div>'
@@ -87,6 +87,7 @@ function dbPage(){
  if(filter==='裝備')controls+=dropdown('stage','全部階段',[...new Set(rows.map(v=>v.stage))],stage)+dropdown('order','預設排序',['價格低到高','價格高到低'],order)
  main.innerHTML='<div class="title"><h2>資料庫</h2><small>7.3h 資料快照</small></div><div class="dbtabs">'+['裝備','符文','召喚師技能','增幅裝置','模式專用'].map(g=>button('filter',g,g,g===filter,'chip')).join('')+'</div>'+search()+'<div class="choices">'+controls+'</div><div id="results"></div>'
  $('input').placeholder='搜尋'+filter+'名稱或效果';$('input').value=query;$('input').oninput=e=>{query=e.target.value;dbRows()}
+ if(filter==='裝備')$('.choices').insertAdjacentHTML('beforebegin','<a class="toolLink" href="/pages/build-check.html">五件成裝檢查 ›</a>')
  main.querySelectorAll('select').forEach(s=>s.onchange=()=>{if(s.dataset.select==='tag')tag=s.value;else if(s.dataset.select==='order')order=s.value;else stage=s.value;dbRows()})
  dbRows()
 }
@@ -122,10 +123,54 @@ function home(focus=false){
  $('input').value=query;$('input').oninput=e=>{query=e.target.value;grid()};grid();if(focus)$('input').focus()
 }
 const gear=(arr,ordered=false)=>arr?.length?'<div class="gear">'+arr.map((id,i)=>button('ref',id,(ordered?'<span class="step">'+(i+1)+'</span>':'')+pic(book[id]?.icon,'eager')+'<span>'+esc(book[id]?.name||id)+'</span>')).join('')+'</div>':''
-const build=d=>group('起手裝備',gear(d.starterItems))+group('成裝順序',gear(d.items,true))+group('鞋子與附魔',gear(d.boots))+fmt(d.buildOrderNote)
+const build=d=>group('起手裝備',gear(d.starterItems))+group('成裝順序',gear(d.items,true))+group('鞋子與附魔',gear(d.boots))+fmt(d.buildOrderNote)+reasons(d,['starterItems','items','boots'])
 const fold=(title,body)=>`<details><summary>${esc(title)}</summary>${body}</details>`
 const sections=d=>map(d,(k,v)=>group(esc(k),fmt(v)))
 const skills=s=>fmt(s).replace(/[QWER]/g,c=>({Q:'1',W:'2',E:'3',R:'大絕'})[c])
+function notes(rows){
+ return (rows||[]).map(x=>group(esc(x.title||x.name),fmt(x.text||x.reason))).join('')
+}
+function reasons(d,fields){
+ let rows=fields.flatMap(k=>d.why?.[k]||[])
+ return rows.length?fold('選擇理由',notes(rows)):''
+}
+function skillsPanel(d){
+ if(!d.abilities?.length)return ''
+ return group('技能說明',d.abilities.map(x=>'<details class="ability"><summary>'+pic(x.icon)+'<span><small>'+esc(x.label)+'</small>'+esc(x.title)+'</span></summary><p>'+fmt(x.summary)+'</p>'+(x.details||[]).map(s=>'<p>'+fmt(s)+'</p>').join('')+'</details>').join(''))+
+ (hero?.id==='hwei'?'<a class="toolLink" href="/pages/hwei-demonstrations.html">赫威技能示範圖 ›</a>':'')+
+ (d.mechanics?.length?fold(d.mechanicsTitle||'英雄機制',notes(d.mechanics)):'')
+}
+function extras(d,content){
+ if(mode==='rift'){
+  content['配點']+=skillsPanel(d)
+  content['對線']+=(d.suitableSupports?.length?fold('推薦搭配輔助',notes(d.suitableSupports)):'')+(d.matchupNotes?.length?fold('對局應對筆記',notes(d.matchupNotes)):'')
+  content['替換']+=(d.buildVariants||[]).map(v=>fold(v.title,fmt(v.when)+build(v)+group('符文',gear(v.runes))+group('召喚師技能',gear(v.spells))+fmt(v.note))).join('')
+  if(d.ratings)content['總覽']+=fold('綜合評分 · 本站評估',map(d.ratings,(name,n)=>'<div class="metric"><span>'+esc(name)+'</span><b>'+fmt(n)+' / 5</b></div>'))
+  if(d.provisional)content['總覽']='<p class="gold">暫定評級，仍需更多實戰驗證。</p>'+content['總覽']
+ }
+ if(mode==='standard'&&d.balance){
+  const b=d.balance
+  content['總覽']+=fold('標準 ARAM 平衡倍率',map({damageDealt:'造成傷害',damageTaken:'承受傷害',healing:'治療',shielding:'護盾'},(k,v)=>'<div class="metric"><span>'+v+'</span><b>'+fmt(b[k])+'</b></div>')+'<p>'+fmt(b.note)+'</p>')+fold('評級依據',fmt(d.tierReason))
+ }
+ if(d.sourceNote)content['總覽']+=fold('資料說明',fmt(d.sourceNote))
+ content['符文']+=reasons(d,['runes','spells'])
+ if(hero&&mode!=='augment'){
+  let key=mode==='rift'?hero.legacy[role]:hero.id
+  content['出裝']+='<a class="toolLink" href="/pages/build-check.html?mode='+(mode==='rift'?'rift':'aram')+'&amp;hero='+encodeURIComponent(key)+'">檢查五件成裝 ›</a>'
+ }
+}
+async function shareCurrent(b){
+ const url=location.origin+location.pathname+location.search
+ try{
+  if(navigator.share){await navigator.share({title:document.title,url});return}
+  await navigator.clipboard.writeText(url);b.textContent='已複製'
+ }catch(e){
+  if(e.name==='AbortError')return
+  $('#info').innerHTML='<h2>複製攻略連結</h2><input aria-label="攻略連結" readonly>'
+  const field=$('#info input');field.value=url;dialog.showModal();field.select()
+ }
+}
+
 function guide(d){
  fastNav()
  let aug=mode==='augment',std=mode==='standard'
@@ -140,6 +185,7 @@ function guide(d){
  content['對線']=group('適合對付',fmt(d.matchups?.good))+group('須注意提防',fmt(d.matchups?.bad))
  }
  content['打法']=sections(d.playstyle)
+ extras(d,content)
  let labels=Object.keys(content);if(tab>=labels.length)tab=0
  $('#tabs').innerHTML='<div class="tabs">'+labels.map((s,i)=>button('tab',i,s,tab===i)).join('')+'</div><article>'+(content[labels[tab]]||'7.3h 原始攻略尚無此項資料，待補。')+'</article>'+(mode==='rift'?fold('8.0 位置任務',quest(role)):'')+previewAd('guide-end')
 }
@@ -148,7 +194,7 @@ async function detail(){
  const ticket=++seq,h=hero;data=null;fastNav()
  if(!h.roles[role])role=Object.keys(h.roles)[0]
  guideAddress()
- main.innerHTML='<div class="title">'+button('back','','‹ 返回列表')+button('star','',stars.includes(h.id)?'已收藏':'＋ 收藏',stars.includes(h.id))+'</div>'+bar()+'<div class="identity">'+pic(h.pic,'eager')+'<div><small>'+esc(h.en)+'　／　7.3h</small><h1>'+h.name+'</h1>'+(mode==='rift'?map(h.roles,(k,v)=>button('role',k,lanes[k]+' · '+v,k===role,'chip')):modes[mode]+(mode==='standard'?' · '+h.aram:''))+'</div></div><div id="tabs">載入中…</div>'
+ main.innerHTML='<div class="title">'+button('back','','‹ 返回列表')+button('share','','分享')+button('star','',stars.includes(h.id)?'已收藏':'＋ 收藏',stars.includes(h.id))+'</div>'+bar()+'<div class="identity">'+pic(h.pic,'eager')+'<div><small>'+esc(h.en)+'　／　7.3h</small><h1>'+h.name+'</h1>'+(mode==='rift'?map(h.roles,(k,v)=>button('role',k,lanes[k]+' · '+v,k===role,'chip')):modes[mode]+(mode==='standard'?' · '+h.aram:''))+'</div></div><div id="tabs">載入中…</div>'
  try{const res=await get(mode+'/'+h.id+(mode==='rift'?'-'+role:''));if(ticket!==seq)return;data=res;guide(res);remember()}catch(e){if(ticket===seq)$('#tabs').innerHTML='攻略載入失敗，請重新選擇模式。';console.error(e)}
 }
 if('scrollRestoration' in history)history.scrollRestoration='manual'
@@ -191,6 +237,7 @@ document.addEventListener('click',e=>{
  if('page'in a||'home'in a){newPage();page=+(a.page||0);query=tag=stage=order='';if(page!==5)lane='';if(page===0)mode='rift';sort=false;window.scrollTo(0,0);home(page===4);return}
  if('hero'in a){remember();hero=list.find(h=>h.id===a.hero);role=lane;tab=0;window.scrollTo(0,0);history.pushState({hero:hero.id,fromList:true},'',location.href);detail();return}
  if('back'in a||'return'in a){if(history.state?.fromList)history.back();else{history.replaceState(null,'','/');page=1;home();scrollTo(0,0)}return}
+ if('share'in a){shareCurrent(b);return}
  if('star'in a){stars=stars.includes(hero.id)?stars.filter(id=>id!==hero.id):[...stars,hero.id];try{localStorage.wrStars=JSON.stringify(stars)}catch{}b.textContent=stars.includes(hero.id)?'已收藏':'＋ 收藏';b.setAttribute('aria-pressed',String(stars.includes(hero.id)));return}
  if('top'in a){scrollTo(0,0);return}
  if('tab'in a||'jump'in a){
