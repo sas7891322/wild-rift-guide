@@ -12,3 +12,54 @@ body:not(.reader) .banner{
 .identity img{border:2px solid var(--gold);box-shadow:0 0 0 3px var(--bg),0 0 0 4px #98794966}
 .gear .step{background:linear-gradient(145deg,#ffe1a0,#bf924f);color:#111928}
 @media(max-width:600px){body:not(.reader) .banner{background-size:100% 100%,auto 102%,100% 100%;background-position:center,right -9px center,center}}
+
+/* Beta 6 — 蘇瑞瑪 */
+body:not(.reader) .banner{
+ background:linear-gradient(90deg,#0b1525 0%,#0d1c30ea 25%,#0d1c3033 57%,transparent 76%),url(sun.svg) right center/auto 105% no-repeat,linear-gradient(130deg,#112239 40%,#995a35);
+ box-shadow:inset 0 0 0 3px #101a2866,inset 0 0 32px #101a2855;
+ border-color:#9e7f4c
+}
+body:not(.reader) .banner:before{content:"";position:absolute;inset:5px;border:1px solid #e9c38442;border-radius:10px;pointer-events:none;clip-path:polygon(0 0,18% 0,18% 12%,3% 12%,3% 88%,18% 88%,18% 100%,0 100%)}
+.banner h1{color:#fff4dd;text-shadow:0 2px 7px #081324}
+body header small{background:#122536;border:1px solid #274557;border-radius:5px;padding:3px 8px;color:#87d8e5;font-size:11px}
+body header button svg{filter:drop-shadow(0 0 6px #e3ac4838)}
+main .quick button{background:linear-gradient(115deg,#282725,#151f2e 80%);border-color:#625239}
+main .quick button+button{background:linear-gradient(115deg,#122e3b,#151f2e 80%);border-color:#2c5665}
+.quick svg{margin-right:7px;color:var(--warm)}
+.quick button+button svg{color:var(--accent)}
+main .modes button.on{background:linear-gradient(120deg,#ebcb8d,#c9a66b 82%);box-shadow:inset 0 1px #ffe9b5}
+main .tabs button.on{background:linear-gradient(#242526,#362e23);color:#ffe0a1;border-color:#aa844d}
+main .identity{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(105deg,#222a37,#101d30 64%);border-color:#64543d}
+main .identity:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#12203800 20%,#101d30 42%,#101d3055),url(sun.svg) right -50px center/auto 135% no-repeat;opacity:.45;pointer-events:none}
+main .identity img{border:2px solid var(--gold);box-shadow:0 0 0 3px #0c1524,0 0 0 4px #9c7d47}
+main .identity .chip.on{background:#30271ef5;color:#ffe0a1}
+main .identity h1{text-shadow:0 2px 6px #09121f}
+main .grid .card{gap:0;border-radius:11px;background:linear-gradient(145deg,#1e3045,#121d2d);box-shadow:inset 0 0 0 1px #314054;overflow:hidden}
+main .grid .card img{border-radius:11px 11px 0 0;border:0;border-bottom:1px solid #61523d;box-shadow:none}
+main .grid .card>span{display:block;padding:3px 1px 2px;font-weight:600}
+main .grid .card:focus-visible{outline-offset:1px}
+main .grid .card:active,main .grid .card:hover{box-shadow:inset 0 0 0 1px var(--gold)}
+[data-tier]{--grade:#ccdaec}
+[data-tier="S+"]{--grade:#ffa994}
+[data-tier="S"]{--grade:#ffda8d}
+[data-tier="A"]{--grade:#90e3ee}
+[data-tier="B"]{--grade:#c4b9fa}
+main .card em[data-tier],main .rankLabel[data-tier] b{color:var(--grade);border:1px solid var(--grade);background:#091324f5}
+main .card em[data-tier]{border-radius:0 10px 0 9px;min-width:24px;padding:2px 5px}
+#tabs article{background:linear-gradient(130deg,#182536,#111b2a 75%);border-color:#324357}
+#tabs article>h3{display:flex;align-items:center;gap:10px}
+#tabs article>h3:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#99784a88,transparent)}
+#tabs .gear button:has(.step) img{border-color:#ac8a56;box-shadow:0 2px 8px #0005}
+#tabs .gear .step{background:linear-gradient(145deg,#ffe6ae,#d09d4e);font-weight:800}
+body nav .on{color:#ffe1a5}
+@media(max-width:767px){
+ body:not(.reader) .banner{min-height:112px;background-position:center,right -10px center,center}
+ main .quick{margin:6px 0}
+ main .search{margin:7px 0}
+ main .identity{margin:6px 0;padding-block:10px}
+}
+@media(max-width:360px){
+ body:not(.reader) .banner{min-height:106px;background-size:100% 100%,auto 96%,100% 100%}
+ main .quick button{font-size:13px}
+ .quick svg{width:16px;margin-right:4px}
+}

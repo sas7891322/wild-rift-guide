@@ -18,7 +18,10 @@ const norm=s=>s.toLowerCase().replace(/[\s'.・’\-]/g,'')
 const tier=h=>mode==='standard'?h.aram:mode==='rift'&&lane?h.roles[lane]:''
 const ref=(id,v)=>button('ref',id,pic(v.icon)+esc(v.name)+'<small>'+v.group+'</small>',false,'result')
 let tag='',stage='',order='',task='baron',trail=[]
-const shortcuts=()=>'<div class="quick">'+button('page',5,'<strong>Tier</strong> 英雄排行')+button('page',6,'<strong>8.0</strong> 玩法專區')+'</div>'
+const emblem=path=>'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>'
+const cup=emblem('M6 3H18V8A6 6 0 0 1 6 8ZM6 5H2Q2 12 8 12M18 5H22Q22 12 16 12M12 14V20M6 21H18M9 18H15')
+const compass=emblem('M12 2L21 12 12 22 3 12ZM12 7L15 12 12 17 9 12ZM1 12H6M18 12H23')
+const shortcuts=()=>'<div class="quick">'+button('page',5,cup+'<strong>Tier</strong> 英雄排行')+button('page',6,compass+'<strong>8.0</strong> 玩法專區')+'</div>'
 const laneBar=selected=>'<div class="row roles">'+map(lanes,(k,v)=>button('lane',k,pic('assets/images/roles/'+k+'.png')+v,selected===k))+'</div>'
 const rankTabs=()=>'<div class="row modes">'+map(modes,(k,v)=>button('mode',k,v,k===mode))+'</div>'
 function rankPage(){
@@ -36,7 +39,7 @@ function rankRows(){
  let html='<div class="title"><h2>'+(mode==='rift'?lanes[lane]:'標準 ARAM')+'<small>'+rows.length+' 位</small></h2><small>同級不分先後</small></div>'
  for(let t of ['S+','S','A','B','C','D']){
   let set=rows.filter(h=>tier(h)===t)
-  if(set.length)html+='<section class="rank"><div class="rankLabel"><b>'+t+'</b><small>'+set.length+' 位</small></div><div class="grid">'+set.map(h=>button('hero',h.id,pic(h.pic)+h.name,false,'card')).join('')+'</div></section>'
+  if(set.length)html+='<section class="rank"><div class="rankLabel" data-tier="'+t+'"><b>'+t+'</b><small>'+set.length+' 位</small></div><div class="grid">'+set.map(h=>button('hero',h.id,pic(h.pic)+'<span>'+esc(h.name)+'</span>',false,'card')).join('')+'</div></section>'
  }
  $('#results').innerHTML=html+(rows.length?'':'<p>沒有符合的英雄。</p>')+'<p class="note">依本站 7.3h 攻略分級，未使用即時勝率。點選英雄可查看該位置或模式的攻略。</p>'
 }
@@ -110,7 +113,7 @@ function grid(){
  let refs=showAll||page===2?map(book,(k,v)=>(showAll||v.group===filter)&&norm(v.name).includes(q)?ref(k,v):''):''
  if(showAll)refs+=stories.filter(x=>norm(x.title+x.summary).includes(q)).map(x=>'<a class="story" href="'+x.path+'"><small>原創攻略</small><b>'+esc(x.title)+'</b></a>').join('')
  let canSort=!q&&(mode==='standard'||mode==='rift'&&lane)
- $('#results').innerHTML=(rows.length?`<div class="title"><h2>${q?'搜尋結果':page===3?'我的收藏':mode==='rift'&&lane?lanes[lane]:'全部英雄'}<small>${rows.length} 位</small></h2>${canSort?button('sort','',sort?'依評級 ↓':'依評級排序'):'<small>7.3h 快照</small>'}</div><div class="grid">`+rows.map(h=>button('hero',h.id,pic(h.pic)+(tier(h)&&!showAll?'<em>'+tier(h)+'</em>':'')+h.name,false,'card')).join('')+'</div>':'')+refs+(!rows.length&&!refs?'<p class="note">'+(page===3&&!stars.length?'還沒有收藏。打開英雄攻略，點選「收藏」即可加入。':'找不到符合條件的資料，請換個關鍵字。')+'</p>':'')
+ $('#results').innerHTML=(rows.length?`<div class="title"><h2>${q?'搜尋結果':page===3?'我的收藏':mode==='rift'&&lane?lanes[lane]:'全部英雄'}<small>${rows.length} 位</small></h2>${canSort?button('sort','',sort?'依評級 ↓':'依評級排序'):'<small>7.3h 快照</small>'}</div><div class="grid">`+rows.map(h=>button('hero',h.id,pic(h.pic)+(tier(h)&&!showAll?'<em data-tier="'+tier(h)+'">'+tier(h)+'</em>':'')+'<span>'+esc(h.name)+'</span>',false,'card')).join('')+'</div>':'')+refs+(!rows.length&&!refs?'<p class="note">'+(page===3&&!stars.length?'還沒有收藏。打開英雄攻略，點選「收藏」即可加入。':'找不到符合條件的資料，請換個關鍵字。')+'</p>':'')
 }
 function home(focus=false){
  document.title='WRGuide｜激鬥峽谷攻略'
