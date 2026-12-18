@@ -1,0 +1,274 @@
+const $=s=>document.querySelector(s), main=$('main'),dialog=$('dialog')
+const modes={rift:'一般／積分',standard:'標準 ARAM',augment:'符文大亂鬥'}, lanes={baron:'巴龍路',jungle:'打野',mid:'中路',duo:'飛龍路',support:'輔助'}
+const symbols=['M3 10 12 3 21 10V21H15V14H9V21H3Z','M4 4H10V10H4ZM14 4H20V10H14ZM4 14H10V20H4ZM14 14H20V20H14Z','M12 21V6Q8 3 2 4V18Q9 17 12 21Q15 17 22 18V4Q16 3 12 6','M5 3H19V21L12 16 5 21Z','M17 17 22 22M19 11A8 8 0 1 1 3 11A8 8 0 1 1 19 11']
+const svg=i=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="${symbols[i]}"/></svg>`
+let list=[],book={},mode='rift',lane='',page=0,tab=0,hero=null,role='',seq=0,query='',sort=false,filter='裝備',stars=[]
+try{stars=JSON.parse(localStorage.wrStars||'[]')}catch{}
+const get=async path=>{let r=await fetch('/'+path+'.json');if(!r.ok)throw Error(path);return r.json()}
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const fmt=s=>Array.isArray(s)?s.map(fmt).join('、'):s&&typeof s==='object'?Object.values(s).map(fmt).join(' '):esc(s)
+const pic=(src,load='lazy')=>src?`<img src="${src.startsWith('data:image/webp;base64,')?src:'/'+src}" loading="${load}" alt="">`:''
+const button=(key,id,label,on=false,cl='')=>`<button data-${key}="${id}" class="${cl} ${on?'on':''}" aria-pressed="${on}">${label}</button>`
+const map=(o,f)=>Object.entries(o||{}).map(([k,v])=>f(k,v)).join('')
+const bar=()=>'<div class="modes row">'+map(modes,(k,v)=>button('mode',k,v,k===mode))+'</div>'
+const search=()=>'<label class="search">'+svg(4)+'<input type="search" aria-label="搜尋" placeholder="搜尋英雄、裝備、符文、技能、文章"></label>'
+const nav=()=>{$('nav').classList.remove('guideNav');$('nav').innerHTML=['首頁','英雄','資料庫','收藏','搜尋'].map((v,i)=>button('page',i,svg(i)+v,i===page)).join('')}
+const group=(t,s)=>s?`<h3>${t}</h3>${s}`:''
+const norm=s=>s.toLowerCase().replace(/[\s'.・’\-]/g,'')
+const tier=h=>mode==='standard'?h.aram:mode==='rift'&&lane?h.roles[lane]:''
+const ref=(id,v)=>button('ref',id,pic(v.icon)+esc(v.name)+'<small>'+v.group+'</small>',false,'result')
+let tag='',stage='',order='',task='baron',trail=[]
+const shortcuts=()=>'<div class="quick">'+button('page',5,'<strong>Tier</strong> 英雄排行')+button('page',6,'<strong>8.0</strong> 玩法專區')+'</div>'
+const laneBar=selected=>'<div class="row roles">'+map(lanes,(k,v)=>button('lane',k,pic('assets/images/roles/'+k+'.png')+v,selected===k))+'</div>'
+const rankTabs=()=>'<div class="row modes">'+map(modes,(k,v)=>button('mode',k,v,k===mode))+'</div>'
+function rankPage(){
+ if(mode==='rift'&&!lane)lane='baron'
+ main.innerHTML='<div class="title"><h2>英雄 Tier 排行榜</h2><small>7.3h 攻略評級</small></div>'+rankTabs()+(mode==='rift'?laneBar(lane):'')
+ if(mode==='augment'){
+  main.innerHTML+='<article><h3>符文大亂鬥</h3><p>目前只有增幅裝置的適配評級，沒有獨立的英雄 Tier 榜。選擇英雄後可查看增幅建議。</p>'+button('page',1,'查看英雄',false,'chip')+button('augdb','','查詢增幅',false,'chip')+'</article>';return
+ }
+ main.innerHTML+=search()+'<div id="results"></div>'
+ $('input').placeholder='在此排行搜尋英雄';$('input').value=query
+ $('input').oninput=e=>{query=e.target.value;rankRows()};rankRows()
+}
+function rankRows(){
+ let rows=list.filter(h=>tier(h)&&norm(h.name+h.en+h.id).includes(norm(query)))
+ let html='<div class="title"><h2>'+(mode==='rift'?lanes[lane]:'標準 ARAM')+'<small>'+rows.length+' 位</small></h2><small>同級不分先後</small></div>'
+ for(let t of ['S+','S','A','B','C','D']){
+  let set=rows.filter(h=>tier(h)===t)
+  if(set.length)html+='<section class="rank"><div class="rankLabel"><b>'+t+'</b><small>'+set.length+' 位</small></div><div class="grid">'+set.map(h=>button('hero',h.id,pic(h.pic)+h.name,false,'card')).join('')+'</div></section>'
+ }
+ $('#results').innerHTML=html+(rows.length?'':'<p>沒有符合的英雄。</p>')+'<p class="note">依本站 7.3h 攻略分級，未使用即時勝率。點選英雄可查看該位置或模式的攻略。</p>'
+}
+let stories=[]
+const questData=Object.fromEntries(Object.keys(lanes).map(k=>[k,{title:lanes[k]+'任務',conditions:null,reward:null,impact:null}]))
+function quest(k){
+ const q=questData[k]
+ if(!q)return ''
+ return '<h3>'+q.title+'</h3>'+(q.conditions?sections({'任務條件':q.conditions,'獎勵':q.reward,'對線影響':q.impact}):'<p>任務條件、完成獎勵及對線影響待確認。</p>')
+}
+const reading='<div class="readerNav"><a href="/articles/">原創攻略</a><a href="/pages/patch.html">官方公告</a><a href="/pages/changelog.html">本站更新</a></div>'
+const previewAd=id=>new URLSearchParams(location.search).get('ads')==='preview'?'<aside class="adslot" data-placement="'+id+'">廣告版位預覽 · 未載入廣告</aside>':''
+function openRoute(){
+ let path=location.pathname,p=new URLSearchParams(location.search)
+ let databases={'/pages/items.html':'裝備','/pages/runes.html':'符文','/pages/spells.html':'召喚師技能','/aram-augments.html':'增幅裝置'}
+ if(databases[path]){page=2;filter=databases[path];home();return}
+ let aram=path.startsWith('/share/aram/')||path.startsWith('/aram')
+ let key=path.startsWith('/share/')?path.split('/').pop().replace(/\.html$/,''):p.get(aram?'id':'hero')
+ mode=aram?(p.get('mode')==='aaa'?'augment':'standard'):'rift'
+ page=path==='/'||path==='/index.html'?0:1
+ lane=Object.hasOwn(lanes,p.get('role'))?p.get('role'):''
+ query=p.get('q')||''
+ if(key){
+  let h=list.find(x=>aram?x.id===key:Object.values(x.legacy).includes(key))||list.find(x=>x.id===key)
+  if(h){hero=h;role=Object.keys(h.legacy).find(r=>h.legacy[r]===key)||lane||Object.keys(h.roles)[0];nav();detail();return}
+ }
+ home()
+}
+function guideAddress(){
+ if(!hero)return
+ let path=mode==='rift'?'/pages/heroes.html?hero='+encodeURIComponent(hero.legacy[role]):'/aram-hero.html?id='+encodeURIComponent(hero.id)+(mode==='augment'?'&mode=aaa':'')
+ if(new URLSearchParams(location.search).get('ads')==='preview')path+='&ads=preview'
+ history.replaceState({...history.state,hero:hero.id,fromList:history.state?.fromList||false},'',path)
+ document.title=hero.name+'｜'+(mode==='rift'?lanes[role]:modes[mode])+'攻略｜WRGuide'
+}
+
+function newPlay(){
+ main.innerHTML='<section class="banner"><small>WRGUIDE　／　8.0</small><h1>玩法專區</h1><p>新版本內容待官方確認</p></section><div class="title"><h2>五路位置任務</h2><small>預留欄位</small></div>'+laneBar(task)+'<article>'+quest(task)+''+button('browse',task,'查看 7.3h '+lanes[task]+'攻略 ›',false,'chip')+'</article><h2>地圖與遊戲機制</h2>'+fold('地圖變動','地形、物件與刷新時間待正式公告確認。')+fold('模式規則','各模式的新增與移除機制待確認。')+'<p class="note">以上為開發中的資訊欄位。現有攻略尚未套用 8.0 玩法。</p>'
+}
+const tags=v=>v.categories||v.officialTags||(v.category?[v.category]:[])
+const price=v=>v.price==null?'':v.price.toLocaleString('zh-TW')+' 金'
+function dropdown(key,title,values,active){
+ return '<select aria-label="'+title+'" data-select="'+key+'"><option value="">'+title+'</option>'+values.map(v=>'<option '+(v===active?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select>'
+}
+function dbPage(){
+ let rows=Object.values(book).filter(v=>v.group===filter),keys=[...new Set(rows.flatMap(tags))]
+ let controls=keys.length?dropdown('tag',filter==='增幅裝置'?'全部標籤':'全部類別',keys,tag):''
+ if(filter==='裝備')controls+=dropdown('stage','全部階段',[...new Set(rows.map(v=>v.stage))],stage)+dropdown('order','預設排序',['價格低到高','價格高到低'],order)
+ main.innerHTML='<div class="title"><h2>資料庫</h2><small>7.3h 資料快照</small></div><div class="dbtabs">'+['裝備','符文','召喚師技能','增幅裝置','模式專用'].map(g=>button('filter',g,g,g===filter,'chip')).join('')+'</div>'+search()+'<div class="choices">'+controls+'</div><div id="results"></div>'
+ $('input').placeholder='搜尋'+filter+'名稱或效果';$('input').value=query;$('input').oninput=e=>{query=e.target.value;dbRows()}
+ if(filter==='裝備')$('.choices').insertAdjacentHTML('beforebegin','<a class="toolLink" href="/pages/build-check.html">五件成裝檢查 ›</a>')
+ main.querySelectorAll('select').forEach(s=>s.onchange=()=>{if(s.dataset.select==='tag')tag=s.value;else if(s.dataset.select==='order')order=s.value;else stage=s.value;dbRows()})
+ dbRows()
+}
+function dbRows(){
+ let rows=Object.entries(book).filter(([k,v])=>v.group===filter&&(!tag||tags(v).includes(tag))&&(!stage||v.stage===stage)&&norm([v.name,v.effect,v.description,v.stats,fmt(v.passives),...tags(v)].join(' ')).includes(norm(query)))
+ if(order)rows.sort(([,a],[,b])=>a.price==null?+(b.price!=null):b.price==null?-1:(a.price-b.price)*(order==='價格低到高'?1:-1))
+ $('#results').innerHTML='<div class="title"><h2>'+filter+'<small>'+rows.length+' 筆</small></h2>'+button('reset','','清除篩選')+'</div>'+rows.map(([k,v])=>button('ref',k,(pic(v.icon)||svg(1))+'<span>'+esc(v.name)+'<small>'+esc(v.stage||tags(v).join(' · '))+'</small></span><b>'+esc(price(v)||(v.cooldown?v.cooldown+' 秒':'›'))+'</b>',false,'result dbrow')).join('')+(rows.length?'':'<p>沒有符合的資料，請調整篩選條件。</p>')
+}
+function info(id){
+ let v=book[id];if(!v)return
+ $('#info').innerHTML=(trail.length>1?button('prev','','‹ 上一筆'):'')+pic(v.icon,'eager')+'<h2>'+esc(v.name)+'</h2><small>'+[v.group,v.stage,...tags(v)].filter(Boolean).map(esc).join(' · ')+'</small>'+group(price(v)|| (v.cooldown?'冷卻 '+v.cooldown+' 秒':''),v.cooldown||v.price!=null?' ':null)+'<p>'+fmt(v.description||v.effect||v.stats||'目前僅提供名稱與圖示。')+'</p>'+group('適用地圖',fmt(v.maps))+(v.passives||[]).map(p=>group(esc(p.name),fmt(p.description))).join('')+group('合成來源',gear(v.buildFrom))+group('可升級為',gear(v.upgrades))
+ if(!dialog.open)dialog.showModal()
+ dialog.scrollTop=0
+}
+
+function grid(){
+ let q=norm(query),showAll=q&&page!==2&&page!==3
+ let rows=page===2?[]:list.filter(h=>(page!==3||stars.includes(h.id))&&(showAll||mode!=='rift'||!lane||h.roles[lane])&&norm(h.name+h.en+h.id).includes(q))
+ if(sort&& !showAll)rows.sort((a,b)=>['S+','S','A','B','C','D'].indexOf(tier(a))-['S+','S','A','B','C','D'].indexOf(tier(b)))
+ let refs=showAll||page===2?map(book,(k,v)=>(showAll||v.group===filter)&&norm(v.name).includes(q)?ref(k,v):''):''
+ if(showAll)refs+=stories.filter(x=>norm(x.title+x.summary).includes(q)).map(x=>'<a class="story" href="'+x.path+'"><small>原創攻略</small><b>'+esc(x.title)+'</b></a>').join('')
+ let canSort=!q&&(mode==='standard'||mode==='rift'&&lane)
+ $('#results').innerHTML=(rows.length?`<div class="title"><h2>${q?'搜尋結果':page===3?'我的收藏':mode==='rift'&&lane?lanes[lane]:'全部英雄'}<small>${rows.length} 位</small></h2>${canSort?button('sort','',sort?'依評級 ↓':'依評級排序'):'<small>7.3h 快照</small>'}</div><div class="grid">`+rows.map(h=>button('hero',h.id,pic(h.pic)+(tier(h)&&!showAll?'<em>'+tier(h)+'</em>':'')+h.name,false,'card')).join('')+'</div>':'')+refs+(!rows.length&&!refs?'<p class="note">'+(page===3&&!stars.length?'還沒有收藏。打開英雄攻略，點選「收藏」即可加入。':'找不到符合條件的資料，請換個關鍵字。')+'</p>':'')
+}
+function home(focus=false){
+ document.title='WRGuide｜激鬥峽谷攻略'
+ seq++;hero=null;nav()
+ if(page===5)return rankPage()
+ if(page===6)return newPlay()
+ if(page===2)return dbPage()
+ main.innerHTML=(page===0?'<section class="banner"><small>WILD RIFT　／　蘇瑞瑪</small><h1>激鬥峽谷攻略</h1><p>144 位英雄　·　7.3h 攻略</p></section>':'<h2>'+['','英雄攻略','資料庫','我的收藏','全站搜尋'][page]+'</h2>')+(page===0?reading:'')+(page===0||page===1?shortcuts():'')+search()+(bar()+(mode==='rift'?'<div class="row roles">'+button('lane','',svg(1)+'全部',!lane)+map(lanes,(k,v)=>button('lane',k,pic('assets/images/roles/'+k+'.png')+v,lane===k))+'</div>':''))+'<div id="results"></div><p class="note">測試版僅供介面預覽。攻略沿用 7.3h，尚未完成 8.0 校正。</p>'
+ main.insertAdjacentHTML('beforeend',previewAd('list-end')+'<footer><a href="/pages/about.html">關於本站</a>　<a href="/pages/privacy.html">隱私權</a>　<a href="/pages/terms.html">服務條款</a>　<a href="/pages/contact.html">聯絡</a></footer>')
+ $('input').value=query;$('input').oninput=e=>{query=e.target.value;grid()};grid();if(focus)$('input').focus()
+}
+const gear=(arr,ordered=false)=>arr?.length?'<div class="gear">'+arr.map((id,i)=>button('ref',id,(ordered?'<span class="step">'+(i+1)+'</span>':'')+pic(book[id]?.icon,'eager')+'<span>'+esc(book[id]?.name||id)+'</span>')).join('')+'</div>':''
+const build=d=>group('起手裝備',gear(d.starterItems))+group('成裝順序',gear(d.items,true))+group('鞋子與附魔',gear(d.boots))+fmt(d.buildOrderNote)+reasons(d,['starterItems','items','boots'])
+const fold=(title,body)=>`<details><summary>${esc(title)}</summary>${body}</details>`
+const sections=d=>map(d,(k,v)=>group(esc(k),fmt(v)))
+const skills=s=>fmt(s).replace(/[QWER]/g,c=>({Q:'1',W:'2',E:'3',R:'大絕'})[c])
+function notes(rows){
+ return (rows||[]).map(x=>group(esc(x.title||x.name),fmt(x.text||x.reason))).join('')
+}
+function reasons(d,fields){
+ let rows=fields.flatMap(k=>d.why?.[k]||[])
+ return rows.length?fold('選擇理由',notes(rows)):''
+}
+function skillsPanel(d){
+ if(!d.abilities?.length)return ''
+ return '<section id="skillInfo">'+group('技能說明',d.abilities.map(x=>'<details class="ability"><summary>'+(pic(x.icon)||'<b class="skillMark" aria-hidden="true">'+esc(x.label)+'</b>')+'<span><small>'+esc(x.label)+'</small>'+esc(x.title)+'</span></summary><p>'+fmt(x.summary)+'</p>'+(x.details||[]).map(s=>'<p>'+fmt(s)+'</p>').join('')+'</details>').join(''))+
+ '</section>'+(hero?.id==='hwei'?'<a class="toolLink" href="/pages/hwei-demonstrations.html">赫威技能示範圖 ›</a>':'')+
+ (d.mechanics?.length?fold(d.mechanicsTitle||'英雄機制',notes(d.mechanics)):'')
+}
+function extras(d,content){
+ if(mode==='rift'){
+  content['配點']+=skillsPanel(d)
+  content['對線']+=(d.suitableSupports?.length?fold('推薦搭配輔助',notes(d.suitableSupports)):'')+(d.matchupNotes?.length?fold('對局應對筆記',notes(d.matchupNotes)):'')
+  content['替換']+=(d.buildVariants||[]).map(v=>fold(v.title,fmt(v.when)+build(v)+group('符文',gear(v.runes))+group('召喚師技能',gear(v.spells))+fmt(v.note))).join('')
+  if(d.ratings)content['總覽']+=fold('綜合評分 · 本站評估',map(d.ratings,(name,n)=>'<div class="metric"><span>'+esc(name)+'</span><b>'+fmt(n)+' / 5</b></div>'))
+  if(d.provisional)content['總覽']='<p class="gold">暫定評級，仍需更多實戰驗證。</p>'+content['總覽']
+ }
+ if(mode==='standard'&&d.balance){
+  const b=d.balance
+  content['總覽']+=fold('標準 ARAM 平衡倍率',map({damageDealt:'造成傷害',damageTaken:'承受傷害',healing:'治療',shielding:'護盾'},(k,v)=>'<div class="metric"><span>'+v+'</span><b>'+fmt(b[k])+'</b></div>')+'<p>'+fmt(b.note)+'</p>')+fold('評級依據',fmt(d.tierReason))
+ }
+ if(d.sourceNote)content['總覽']+=fold('資料說明',fmt(d.sourceNote))
+ content['符文']+=reasons(d,['runes','spells'])
+ if(hero&&mode!=='augment'){
+  let key=mode==='rift'?hero.legacy[role]:hero.id
+  content['出裝']+='<a class="toolLink" href="/pages/build-check.html?mode='+(mode==='rift'?'rift':'aram')+'&amp;hero='+encodeURIComponent(key)+'">檢查五件成裝 ›</a>'
+ }
+}
+async function shareCurrent(b){
+ const clean=new URL(location.href);clean.searchParams.delete('ads');const url=clean.href
+ try{
+  if(navigator.share){await navigator.share({title:document.title,url});return}
+  await navigator.clipboard.writeText(url);b.textContent='已複製'
+ }catch(e){
+  if(e.name==='AbortError')return
+  $('#info').innerHTML='<h2>複製攻略連結</h2><input aria-label="攻略連結" readonly>'
+  const field=$('#info input');field.value=url;dialog.showModal();field.select()
+ }
+}
+
+function guide(d){
+ fastNav()
+ let aug=mode==='augment',std=mode==='standard'
+ let content={'總覽':'<p>'+fmt(d.summary)+'</p>'+ (d.pilotNote?'<p>'+fmt(d.pilotNote)+'</p>':'')+group(aug?'預設路線 · 前三件成裝':'前三件成裝',gear((aug?d.plans?.[0]:d)?.items?.slice(0,3),true))+group('技能優先順序',skills(d.skillOrder)),
+ '出裝':aug?d.plans.map((p,i)=>(i?fold(p.title,fmt(p.trigger)+'<p>'+fmt(p.description)+'</p>'+build(p)):group(esc(p.title),fmt(p.trigger)+'<p>'+fmt(p.description)+'</p>'+build(p)))).join(''):build(d)}
+ if(aug)content['增幅']=(d.categories||[]).map(c=>fold(c.tag+' · '+c.level,fmt(c.note))).join('')+(d.ratings||[]).map(v=>fold((v.tier||'')+'　'+(book[v.id]?.name||v.id),fmt(v.reason))).join('')
+ else content['替換']=(d.situations||[]).map(s=>fold(s.label||s.name,fmt(s.trigger||s.condition)+fmt(s.reason)+(s.changes||[]).map(c=>group(esc(c.title),fmt(c.condition)+'<p>'+fmt(c.reason)+'</p>')).join('')+'<p>'+fmt(s.keepText)+'</p>'+fmt(s.warning))).join('')
+ content['符文']=group('推薦符文',gear(d.runes))+group('召喚師技能',gear(d.spells))+(aug?'<p>此模式的基礎符文與召喚師技能沿用 7.3h 標準 ARAM 配置。</p>':'')
+ content['配點']=aug?d.sharedWithStandard.map(s=>group(s.title,fmt(s.value)+'<p>'+fmt(s.note)+'</p>')).join(''):group('升級優先順序',skills(d.skillOrder))+fmt(d.skillNote)+(d.skillSequence?group('各等級配點','<div class="seq">'+d.skillSequence.map((s,i)=>'<b><small>'+(i+1)+'</small>'+skills(s)+'</b>').join('')+'</div>'):'')
+ if(!aug&&!std){
+ content['連招']=(d.combos||[]).map(c=>group(esc(c.name),(c.steps||[]).map(s=>fmt(s.label||s.key||s)).join(' → ')+'<p>'+fmt(c.note)+'</p>')).join('')
+ content['對線']=group('適合對付',fmt(d.matchups?.good))+group('須注意提防',fmt(d.matchups?.bad))
+ }
+ content['打法']=sections(d.playstyle)
+ extras(d,content)
+ if(d.abilities?.length&&content['配點'].includes('id="skillInfo"'))content['配點']='<div class="skillJump">'+button('skills','','技能說明 ↓')+'</div>'+content['配點']
+ let labels=Object.keys(content);if(tab>=labels.length)tab=0
+ $('#tabs').innerHTML='<div class="tabs">'+labels.map((s,i)=>button('tab',i,s,tab===i)).join('')+'</div><article>'+(content[labels[tab]]||'7.3h 原始攻略尚無此項資料，待補。')+'</article>'+(mode==='rift'?fold('8.0 位置任務',quest(role)):'')+previewAd('guide-end')
+}
+let data
+async function detail(){
+ const ticket=++seq,h=hero;data=null;fastNav()
+ if(!h.roles[role])role=Object.keys(h.roles)[0]
+ guideAddress()
+ main.innerHTML='<div class="title">'+button('back','','‹ 返回列表')+button('share','','分享')+button('star','',stars.includes(h.id)?'已收藏':'＋ 收藏',stars.includes(h.id))+'</div>'+bar()+'<div class="identity">'+pic(h.pic,'eager')+'<div><small>'+esc(h.en)+'　／　7.3h</small><h1>'+h.name+'</h1>'+(mode==='rift'?map(h.roles,(k,v)=>button('role',k,lanes[k]+' · '+v,k===role,'chip')):modes[mode]+(mode==='standard'?' · '+h.aram:''))+'</div></div><div id="tabs">載入中…</div>'
+ try{const res=await get(mode+'/'+h.id+(mode==='rift'?'-'+role:''));if(ticket!==seq)return;data=res;guide(res);remember()}catch(e){if(ticket===seq)$('#tabs').innerHTML='攻略載入失敗，請重新選擇模式。';console.error(e)}
+}
+if('scrollRestoration' in history)history.scrollRestoration='manual'
+function remember(){
+ if(!list.length)return
+ const snapshot={v:2,page,mode,lane,query,sort,filter,tag,stage,order,task,y:scrollY,hero:hero?.id||null,role,tab,fromList:!!hero&&!!history.state?.fromList}
+ history.replaceState(snapshot,'',location.href)
+}
+async function restore(s){
+ if(s?.v!==2){tab=0;openRoute();return}
+ ;({page,mode,lane,query,sort,filter,tag,stage,order,task,role,tab}=s)
+ hero=list.find(h=>h.id===s.hero)||null
+ if(hero){nav();await detail()}else home()
+ scrollTo(0,s.y||0)
+}
+function newPage(){
+ remember()
+ history.pushState(null,'',new URLSearchParams(location.search).get('ads')==='preview'?'/?ads=preview':'/')
+}
+window.addEventListener('pagehide',remember)
+window.addEventListener('pageshow',e=>{if(e.persisted&&history.state?.v===2)scrollTo(0,history.state.y)})
+document.addEventListener('click',e=>{if(e.target.closest('a[href]'))remember()},true)
+function fastNav(){
+ if(!hero)return
+ $('nav').classList.add('guideNav');$('nav').innerHTML=button('return','','<span aria-hidden="true">‹</span>列表')+
+ ['總覽','出裝','符文'].map((label,i)=>button('jump',[0,1,3][i],label,tab===[0,1,3][i])).join('')+
+ button('top','','↑ 頂端')
+}
+
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b||!list.length)return
+ let a=b.dataset
+ if('close'in a)return dialog.close()
+ if('ref'in a){if(!dialog.open)trail=[];trail.push(a.ref);info(a.ref);return}
+ if('prev'in a){trail.pop();info(trail.at(-1));return}
+ if('browse'in a){newPage();page=1;lane=a.browse;mode='rift';query='';home();scrollTo(0,0);return}
+ if('augdb'in a){newPage();page=2;a.filter='增幅裝置'}
+ if('filter'in a||'reset'in a){filter=a.filter||filter;tag=stage=order=query='';home();return}
+ if('lane'in a&&page===6){task=a.lane;newPlay();return}
+ if('page'in a&&+a.page===page&&!hero&&scrollY>0){
+  scrollTo(0,0);if(page===4)$('input').focus();remember();return
+ }
+ if('page'in a||'home'in a){newPage();page=+(a.page||0);query=tag=stage=order='';if(page!==5)lane='';if(page===0)mode='rift';sort=false;window.scrollTo(0,0);home(page===4);return}
+ if('hero'in a){remember();hero=list.find(h=>h.id===a.hero);role=lane;tab=0;window.scrollTo(0,0);history.pushState({hero:hero.id,fromList:true},'',location.href);detail();return}
+ if('back'in a||'return'in a){if(history.state?.fromList)history.back();else{history.replaceState(null,'',new URLSearchParams(location.search).get('ads')==='preview'?'/?ads=preview':'/');page=1;home();scrollTo(0,0)}return}
+ if('share'in a){shareCurrent(b);return}
+ if('star'in a){stars=stars.includes(hero.id)?stars.filter(id=>id!==hero.id):[...stars,hero.id];try{localStorage.wrStars=JSON.stringify(stars)}catch{}b.textContent=stars.includes(hero.id)?'已收藏':'＋ 收藏';b.setAttribute('aria-pressed',String(stars.includes(hero.id)));return}
+ if('skills'in a){
+  const panel=$('#skillInfo'),first=panel.querySelector('details')
+  first.open=true
+  first.querySelector('summary').focus({preventScroll:true})
+  scrollTo(0,scrollY+panel.getBoundingClientRect().top-$('.tabs').offsetHeight-8)
+  return
+ }
+ if('top'in a){scrollTo(0,0);return}
+ if('tab'in a||'jump'in a){
+  if(!data||!hero)return
+  let y=$('#tabs').getBoundingClientRect().top
+  tab=+(a.tab??a.jump);guide(data)
+  if(y<1||'jump'in a||innerHeight<680)$('#tabs').scrollIntoView({block:'start'})
+  remember();return
+ }
+ if('role'in a){role=a.role;scrollTo(0,0);detail();return}
+ if('mode'in a){if(page===5&&!hero)query='';mode=a.mode;tab=0;if(hero){detail();return}}
+ if('lane'in a){
+  lane=a.lane;query='';home()
+  if(innerWidth<768||scrollY>0){const modesRow=$('.roles').previousElementSibling;scrollTo(0,scrollY+modesRow.getBoundingClientRect().bottom)}
+  remember();return
+ }
+ 
+ if('sort'in a){sort=!sort;grid();return}
+ home()
+})
+window.addEventListener('pagehide',remember)
+window.onpopstate=e=>{if(dialog.open)dialog.close();restore(e.state)}
+Promise.all([get('catalog'),get('book'),get('stories')]).then(([l,b,a])=>{list=l;book=b;stories=a;restore(history.state)}).catch(()=>main.textContent='資料載入失敗，請重新整理。')

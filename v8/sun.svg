@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280">
+<defs>
+<radialGradient id="sky" cx=".69" cy=".55" r=".6"><stop stop-color="#fff6c6"/><stop offset=".25" stop-color="#e7a452"/><stop offset=".55" stop-color="#78534a"/><stop offset="1" stop-color="#172536"/></radialGradient>
+<linearGradient id="metal" x2=".4" y2="1"><stop stop-color="#fff7c2"/><stop offset=".4" stop-color="#dda04b"/><stop offset="1" stop-color="#553025"/></linearGradient>
+<path id="spire" d="M0 0 -29 190 27 190Z" fill="#322834"/><g id="tower"><use href="#spire"/><path d="M0 0 -29 190 -10 190Z" fill="url(#metal)"/><path d="M-18 50 0 80 18 50 11 96 0 108 -11 96Z" fill="#815032" stroke="#f2bf70"/></g>
+<path id="ray" d="M0 -121 -9 -76 0 -60 9 -76Z" fill="url(#metal)" stroke="#ffdb86"/>
+<g id="pair"><use href="#ray"/><use href="#ray" transform="rotate(180)"/></g>
+<g id="cross"><use href="#pair"/><use href="#pair" transform="rotate(90)"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H720V280H0Z"/>
+<g transform="translate(496 126)" fill="none" stroke="#ffe29a">
+<circle r="143" opacity=".4"/><circle r="128" stroke-dasharray="2 10"/><circle r="100" stroke-width="2"/><circle r="85" stroke="#693d26" stroke-width="16"/><circle r="86" stroke-dasharray="4 7" stroke-width="8"/>
+<use href="#cross"/><use href="#cross" transform="rotate(45)"/><use href="#cross" transform="rotate(22.5) scale(.85)"/><use href="#cross" transform="rotate(67.5) scale(.85)"/>
+<circle r="61" stroke-width="5"/><circle r="47" fill="#fff4b8" stroke="#ffcb68" stroke-width="8"/><path d="M-227 0H227M0 -126V126" opacity=".65"/>
+</g>
+<path d="M0 150 220 112 330 190 375 160 423 189 495 161 540 184 652 102 720 143V280H0" fill="#955436" opacity=".65"/>
+<path d="M240 280 496 151 680 280" fill="#e0a156"/><path d="M496 151 435 280H680Z" fill="#613729"/>
+<g><use href="#tower" transform="translate(496 103) scale(.63)"/><use href="#tower" transform="translate(413 142) scale(.58)"/><use href="#tower" transform="translate(583 142) scale(.58)"/><use href="#tower" transform="translate(637 66)"/><use href="#tower" transform="translate(345 66)"/></g>
+<path d="M0 160Q200 125 432 230Q598 275 720 162V280H0" fill="#6f402d"/><path d="M0 160Q200 125 432 230Q598 275 720 162" fill="none" stroke="#efb36c" stroke-width="3"/>
+<path d="M0 210 Q190 150 340 240 Q500 199 720 261V280H0" fill="#242432"/><path d="M0 256Q290 286 720 213V280H0" fill="#101c2a"/>
+</svg>

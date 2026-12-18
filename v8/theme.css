@@ -1,0 +1,14 @@
+:root{--bg:#0B111B;--panel:#151F2E;--gold:#C9A66B;--line:#273548;--accent:#55B9CC;--ink:#E8EDF4}
+.banner{background:linear-gradient(90deg,#0e1a2c 0%,#0e1a2cef 21%,#0e1a2c00 72%),url(sun.svg) right center/auto 110% no-repeat,#101c2a}
+:root{--muted:#9daec3;--warm:#f3d496}
+@media(max-width:360px){.banner{background-size:100% 100%,auto 94%,auto;background-position:center,right -12px center,center}.banner p{font-size:11px}}
+body:not(.reader) .banner{
+ background:linear-gradient(90deg,#0e1c30 0%,#0e1c30dd 26%,#0e1c3055 48%,#0e1c3000 70%),url(sun.svg) right center/auto 100% no-repeat,linear-gradient(130deg,#112239,#9d603c);
+ box-shadow:inset 0 0 0 3px #101a2866,inset 0 0 32px #101a284d;
+ border-color:#856940;position:relative;overflow:hidden
+}
+.banner:after{content:"";position:absolute;bottom:0;left:0;width:60%;height:2px;background:linear-gradient(90deg,transparent,#edbe75,transparent)}
+.identity{background:radial-gradient(ellipse at top left,#54433066,transparent 70%),linear-gradient(110deg,#19283c,#111e2e);border:1px solid #394659}
+.identity img{border:2px solid var(--gold);box-shadow:0 0 0 3px var(--bg),0 0 0 4px #98794966}
+.gear .step{background:linear-gradient(145deg,#ffe1a0,#bf924f);color:#111928}
+@media(max-width:600px){body:not(.reader) .banner{background-size:100% 100%,auto 102%,100% 100%;background-position:center,right -9px center,center}}
