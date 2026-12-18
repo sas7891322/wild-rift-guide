@@ -15,7 +15,7 @@ def migrate(root,out,heroes):
   return '<title>'+escape(t)+'</title><link rel="canonical" href="'+origin+path+'"><meta name="description" content="'+escape(desc or t,quote=True)+'">'
  nav='<div class="readerNav"><a href="/">英雄攻略</a><a href="/articles/">原創文章</a><a href="/pages/patch.html">官方公告</a><a href="/pages/changelog.html">本站更新</a></div>'
  def wrap(path,t,body,desc=''):
-  return '<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">'+meta(path,t+'｜WRGuide',desc)+'<link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/core.css"></head><body class="reader"><header><a href="/" class="brand">WRGUIDE</a><small>8.0　BETA 7</small></header>'+nav+'<main>'+body+'</main><footer><a href="/pages/privacy.html">隱私權</a>　<a href="/pages/terms.html">服務條款</a>　<a href="#">回頂端 ↑</a></footer></body></html>'
+  return '<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">'+meta(path,t+'｜WRGuide',desc)+'<link rel="icon" href="/assets/images/brand/favicon.svg"><link rel="apple-touch-icon" href="/assets/images/brand/apple-touch-icon.png"><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/core.css"></head><body class="reader"><header><a href="/" class="brand">WRGUIDE</a><small>8.0　BETA 8</small></header>'+nav+'<main>'+body+'</main><footer><a href="/pages/privacy.html">隱私權</a>　<a href="/pages/terms.html">服務條款</a>　<a href="#">回頂端 ↑</a></footer></body></html>'
  index=(out/'index.html').read_text()
  def shell(path):
   name='激鬥峽谷攻略' if path=='/' else title(doc(path))
@@ -30,7 +30,7 @@ def migrate(root,out,heroes):
  conf=read('vercel.json')
  test=json.loads((out/'vercel.json').read_text())
  test['redirects']=[dict(x,permanent=False) for x in conf['redirects']]
- test['rewrites']=[{'source':'/share/'+n+'/:slug.html','destination':'/index.html'} for n in ['heroes','aram']]
+ test['rewrites']=[]
  put('vercel.json',json.dumps(test,ensure_ascii=False))
  archive='/assets/data/logic-review-7.3f-v127.json'
  put(archive,(src/archive.lstrip('/')).read_text())
@@ -79,7 +79,7 @@ def migrate(root,out,heroes):
    body='<h1>官方版本公告</h1><a class="story" href="/pages/history.html#updates">歷史數值與校正紀錄 ›</a><p>收錄至 7.3h，點選前往 Riot 原文。</p>'+links+'<details><summary>本站歷史版本整理</summary>'+body+'</details>'
   if path=='/pages/changelog.html':
    notes=read('assets/data/patch.json')['notes']
-   body='<h1>本站更新紀錄</h1><article><h3>8.0 Beta 7 · 測試站</h3>英雄名單優先顯示，補回歷史校正 JSON 及五件成裝檢查連結。</article><article><h3>8.0 Beta 6 · 測試站</h3>調整首頁黑金主題、英雄評級標籤與攻略閱讀層次。</article><article><h3>8.0 Beta 5 · 測試站</h3>手機分路列固定、技能說明快速跳轉、分類定位與分路名稱調整。</article><article><h3>8.0 Beta 4 · 測試站</h3>恢復 7.3f、7.3g 紀錄搜尋，改善手機瀏覽及廣告預覽。</article><article><h3>8.0 Beta 3 · 測試站</h3>補回技能、對局筆記、配裝檢查及標準 ARAM 平衡資訊。</article><article><h3>8.0 Beta 2 · 測試站</h3>調整手機首頁、裝備順序與分頁導覽，保留返回前的分路及瀏覽位置。</article><article><h3>8.0 Beta 1 · 測試站</h3>整合原創文章、公告、舊連結及五路共用任務欄位。正式攻略仍為 7.3h。</article>'+''.join('<p class="story">'+escape(x)+'</p>' for x in notes)+'<details><summary>歷史更新全文</summary>'+body+'</details>'
+   body='<h1>本站更新紀錄</h1><article><h3>8.0 Beta 8 · 測試站</h3>新增三模式分享預覽、本機最近瀏覽與手機廣告版位模擬。</article><article><h3>8.0 Beta 7 · 測試站</h3>英雄名單優先顯示，補回歷史校正 JSON 及五件成裝檢查連結。</article><article><h3>8.0 Beta 6 · 測試站</h3>調整首頁黑金主題、英雄評級標籤與攻略閱讀層次。</article><article><h3>8.0 Beta 5 · 測試站</h3>手機分路列固定、技能說明快速跳轉、分類定位與分路名稱調整。</article><article><h3>8.0 Beta 4 · 測試站</h3>恢復 7.3f、7.3g 紀錄搜尋，改善手機瀏覽及廣告預覽。</article><article><h3>8.0 Beta 3 · 測試站</h3>補回技能、對局筆記、配裝檢查及標準 ARAM 平衡資訊。</article><article><h3>8.0 Beta 2 · 測試站</h3>調整手機首頁、裝備順序與分頁導覽，保留返回前的分路及瀏覽位置。</article><article><h3>8.0 Beta 1 · 測試站</h3>整合原創文章、公告、舊連結及五路共用任務欄位。正式攻略仍為 7.3h。</article>'+''.join('<p class="story">'+escape(x)+'</p>' for x in notes)+'<details><summary>歷史更新全文</summary>'+body+'</details>'
   if path in ['/pages/patch.html','/pages/changelog.html']:
    body=body.replace('<h1>','<h2>').replace('</h1>','</h2>').replace('<h2>','<h1>',1).replace('</h2>','</h1>',1)
   if main.xpath('.//input[@id="review-search"]'):
@@ -180,3 +180,26 @@ def migrate(root,out,heroes):
     e.set('href',('/pages/history.html#'+u.fragment if u.fragment else u.path+('?'+u.query if u.query else '')) if u.netloc=='www.wrguide.com' else u.geturl())
   archiveBody+=html.tostring(node,encoding='unicode')
  put('/pages/history.html',wrap('/pages/patch.html','7.3 系列歷史資料','<div class="archive">'+archiveBody+'</div>'))
+
+ # Static meta tags for clients which do not run JavaScript.
+ preview='https://wrguide-v8-development.vercel.app'
+ labels=dict(baron='巴龍路',jungle='打野',mid='中路',duo='飛龍路',support='輔助')
+ def card(h,path,label,file):
+  data=json.loads((out/(file+'.json')).read_text())
+  name=h['name']+'｜'+label+'攻略 · 7.3h'
+  desc=' '.join(str(data['summary']).split())[:120]
+  canonical=path if '/augment/' not in path else '/aram-hero.html?id='+h['id']+'&mode=aaa'
+  tags=meta(canonical,name+'｜WRGuide',desc)
+  for k,value in [('title',name),('description',desc),('image',preview+'/'+h['pic']),('url',preview+path),('type','article'),('site_name','WRGuide 測試站'),('locale','zh_TW')]:
+   tags+='<meta property="og:'+k+'" content="'+escape(value,quote=True)+'">'
+  tags+='<meta name="twitter:card" content="summary">'
+  put(path,re.sub('<title>.*?</title>',lambda _:tags,index))
+ for h in heroes:
+  for r,key in h['legacy'].items():card(h,'/share/heroes/'+key+'.html',labels[r],'rift/'+h['id']+'-'+r)
+  for k,label in [('aram','標準 ARAM'),('augment','符文大亂鬥')]:
+   card(h,'/share/'+k+'/'+h['id']+'.html',label,('standard' if k=='aram' else k)+'/'+h['id'])
+ put('/pages/member.html',re.sub('<title>.*?</title>',lambda _:meta('/pages/member.html','我的收藏｜WRGuide'),index))
+ for name in ['favicon.svg','apple-touch-icon.png']:
+  path='assets/images/brand/'+name
+  (out/path).parent.mkdir(exist_ok=True,parents=True)
+  shutil.copyfile(src/path,out/path)

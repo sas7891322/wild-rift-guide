@@ -5,7 +5,7 @@ from urllib.parse import urlsplit,urljoin,parse_qs
 from lxml import html
 from PIL import Image
 src=Path(__file__).resolve().parents[1]
-out=src.parent/'beta7-site'
+out=src.parent/'beta8-site'
 def read(f):return json.loads(f.read_text())
 cat=read(out/'catalog.json')
 book=read(out/'book.json')
@@ -14,7 +14,15 @@ legacy={k for h in cat for k in h['legacy'].values()}
 ids={h['id'] for h in cat}
 share={'/share/heroes/'+k+'.html' for k in legacy}|{'/share/aram/'+k+'.html' for k in ids}
 assert len(share)==349
-assert {x['source'] for x in conf['rewrites']}=={'/share/heroes/:slug.html','/share/aram/:slug.html'}
+share.update('/share/augment/'+k+'.html' for k in ids)
+assert len(share)==493 and not conf['rewrites']
+for url in share:
+ d=html.parse(str(out/url[1:]))
+ for prop in ['title','description','image','url']:
+  meta=d.xpath('//meta[@property=$key]/@content',key='og:'+prop)
+  assert len(meta)==1 and meta[0]
+  if prop=='url':assert urlsplit(meta[0]).path==url
+  if prop=='image':assert (out/urlsplit(meta[0]).path[1:]).is_file()
 assert all((out/urlsplit(r['destination']).path.lstrip('/')).is_file() for r in conf['redirects'])
 assert any(h['key']=='X-Robots-Tag' and 'noindex' in h['value'] for h in conf['headers'][0]['headers'])
 assert 'Disallow: /' in (out/'robots.txt').read_text()

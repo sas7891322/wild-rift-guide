@@ -44,3 +44,11 @@ main button:focus-visible,nav button:focus-visible,summary:focus-visible{outline
 .archive h3,.archive h4,.archive h5{margin:14px 0 7px;color:var(--warm);font-size:16px}
 .archive summary{cursor:pointer;padding:6px 0}
 .archive span+span,.archive b+b{margin-inline-start:.4em}
+.recentPanel{margin-top:24px;padding-top:8px;border-top:1px solid var(--line)}
+.recentPanel .note{margin:6px 0 12px}
+.recentPanel .title{margin:0}
+.recentLink{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);padding:8px 12px;margin:7px 0;color:var(--ink);border-radius:10px}
+.recentLink img{width:42px;height:42px;border-radius:9px}
+.recentLink small{margin-left:auto;color:var(--warm)}
+.adslot:not([hidden]){display:grid;place-items:center;min-height:100px;padding:12px;background:var(--panel);border-radius:10px}
+@media(min-width:768px){.adslot:not([hidden]){max-width:728px;margin-inline:auto;min-height:90px}}

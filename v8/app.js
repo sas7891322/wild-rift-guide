@@ -3,7 +3,48 @@ const modes={rift:'一般／積分',standard:'標準 ARAM',augment:'符文大亂
 const symbols=['M3 10 12 3 21 10V21H15V14H9V21H3Z','M4 4H10V10H4ZM14 4H20V10H14ZM4 14H10V20H4ZM14 14H20V20H14Z','M12 21V6Q8 3 2 4V18Q9 17 12 21Q15 17 22 18V4Q16 3 12 6','M5 3H19V21L12 16 5 21Z','M17 17 22 22M19 11A8 8 0 1 1 3 11A8 8 0 1 1 19 11']
 const svg=i=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="${symbols[i]}"/></svg>`
 let list=[],book={},mode='rift',lane='',page=0,tab=0,hero=null,role='',seq=0,query='',sort=false,filter='裝備',stars=[]
-try{stars=JSON.parse(localStorage.wrStars||'[]')}catch{}
+let recent=[],tracking=false,temporary=false
+function readLocal(){
+ try{
+  const saved=JSON.parse(localStorage.wrStars||'[]')
+  stars=Array.isArray(saved)?[...new Set(saved.filter(id=>typeof id==='string'))]:[]
+  tracking=localStorage.wrHistoryEnabled==='yes'
+  const rows=JSON.parse(localStorage.wrHistory||'[]')
+  recent=Array.isArray(rows)?rows.filter(x=>x&&typeof x.id==='string'&&['rift','standard','augment'].includes(x.mode)).slice(0,12):[]
+ }catch{temporary=true}
+}
+readLocal()
+function persist(key,value){
+ try{localStorage.setItem(key,value)}catch{temporary=true}
+}
+function sharePath(h,m,r){
+ const dir=m==='rift'?'heroes':m==='standard'?'aram':'augment'
+ return '/share/'+dir+'/'+encodeURIComponent(m==='rift'?h.legacy[r]:h.id)+'.html'
+}
+function recordGuide(){
+ if(!tracking||!hero)return
+ const entry={id:hero.id,mode,role:mode==='rift'?role:''}
+ recent=[entry,...recent.filter(x=>x.id!==entry.id||x.mode!==mode||x.role!==entry.role)].slice(0,12)
+ persist('wrHistory',JSON.stringify(recent))
+}
+function recentPanel(){
+ let links=''
+ for(const x of recent){
+  const h=list.find(y=>y.id===x.id)
+  if(!h||x.mode==='rift'&&!Object.hasOwn(h.legacy,x.role))continue
+  links+='<a class="recentLink" href="'+sharePath(h,x.mode,x.role)+'">'+pic(h.pic)+esc(h.name)+'<small>'+(x.mode==='rift'?lanes[x.role]:modes[x.mode])+'</small>›</a>'
+ }
+ return '<section class="recentPanel"><div class="title"><h2>最近瀏覽</h2>'+button('tracking','',tracking?'停止記錄':'開啟記錄',tracking)+'</div><p class="note">'+(tracking?'只在此瀏覽器保留最近 12 份攻略。':'目前未記錄新的瀏覽。開啟後可從這裡返回上次看的分路或模式。')+'</p>'+links+(links?button('clearrecent','','清除瀏覽紀錄',false,'chip'):'')+'</section>'
+}
+window.addEventListener('storage',e=>{
+ if(temporary||!list.length||e.key&&!['wrStars','wrHistory','wrHistoryEnabled'].includes(e.key))return
+ readLocal()
+ if(hero){
+  const b=$('[data-star]'),on=stars.includes(hero.id)
+  if(b){b.textContent=on?'已收藏':'＋ 收藏';b.setAttribute('aria-pressed',String(on))}
+ }else if(page===3)home()
+})
+
 const get=async path=>{let r=await fetch('/'+path+'.json');if(!r.ok)throw Error(path);return r.json()}
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const fmt=s=>Array.isArray(s)?s.map(fmt).join('、'):s&&typeof s==='object'?Object.values(s).map(fmt).join(' '):esc(s)
@@ -61,9 +102,10 @@ function openRoute(){
   if(id)loadBook().then(()=>{if(ticket===seq&&book[id]?.group===filter){trail=[id];info(id)}}).catch(()=>{})
   return
  }
- let aram=path.startsWith('/share/aram/')||path.startsWith('/aram')
+ if(path==='/pages/member.html'){page=3;home();return}
+ let aram=path.startsWith('/share/augment/')||path.startsWith('/share/aram/')||path.startsWith('/aram')
  let key=path.startsWith('/share/')?path.split('/').pop().replace(/\.html$/,''):p.get(aram?'id':'hero')
- mode=aram?(p.get('mode')==='aaa'?'augment':'standard'):'rift'
+ mode=aram?(path.startsWith('/share/augment/')||p.get('mode')==='aaa'?'augment':'standard'):'rift'
  page=path==='/'||path==='/index.html'?0:1
  lane=Object.hasOwn(lanes,p.get('role'))?p.get('role'):''
  query=p.get('q')||''
@@ -133,7 +175,12 @@ function home(focus=false){
  if(page===6)return newPlay()
  if(page===2)return dbPage()
  main.innerHTML=(page===0?'<section class="banner"><small>WILD RIFT　／　蘇瑞瑪</small><h1>激鬥峽谷攻略</h1><p>144 位英雄　·　7.3h 攻略</p></section>':'<h2>'+['','英雄攻略','資料庫','我的收藏','全站搜尋'][page]+'</h2>')+(page===0?reading:'')+(page===0||page===1?shortcuts():'')+search()+(bar()+(mode==='rift'?'<div class="row roles">'+button('lane','',svg(1)+'全部',!lane)+map(lanes,(k,v)=>button('lane',k,pic('assets/images/roles/'+k+'.png')+v,lane===k))+'</div>':''))+'<div id="results"></div><p class="note">測試版僅供介面預覽。攻略沿用 7.3h，尚未完成 8.0 校正。</p>'
- main.insertAdjacentHTML('beforeend',previewAd('list-end')+'<footer><a href="/pages/about.html">關於本站</a>　<a href="/pages/privacy.html">隱私權</a>　<a href="/pages/terms.html">服務條款</a>　<a href="/pages/contact.html">聯絡</a></footer>')
+ if(page===3){
+  $('input').placeholder='搜尋已收藏的英雄'
+  $('.search').insertAdjacentHTML('beforebegin','<p class="note">'+(temporary?'瀏覽器無法儲存，變更僅在本頁有效。':'收藏只存在此瀏覽器，未連結正式會員帳戶。')+'</p>')
+  main.insertAdjacentHTML('beforeend',recentPanel())
+ }
+ main.insertAdjacentHTML('beforeend',(page<2?previewAd('list-end'):'')+'<footer><a href="/pages/about.html">關於本站</a>　<a href="/pages/privacy.html">隱私權</a>　<a href="/pages/terms.html">服務條款</a>　<a href="/pages/contact.html">聯絡</a></footer>')
  $('input').value=query;$('input').oninput=e=>{query=e.target.value;grid()};grid();if(focus)$('input').focus()
 }
 const gear=(arr,ordered=false)=>arr?.length?'<div class="gear">'+arr.map((id,i)=>button('ref',id,(ordered?'<span class="step">'+(i+1)+'</span>':'')+pic(book[id]?.icon,'eager')+'<span>'+esc(book[id]?.name||id)+'</span>')).join('')+'</div>':''
@@ -174,7 +221,7 @@ function extras(d,content){
  }
 }
 async function shareCurrent(b){
- const clean=new URL(location.href);clean.searchParams.delete('ads');const url=clean.href
+ const url=location.origin+sharePath(hero,mode,role)
  try{
   if(navigator.share){await navigator.share({title:document.title,url});return}
   await navigator.clipboard.writeText(url);b.textContent='已複製'
@@ -211,7 +258,7 @@ async function detail(){
  if(!h.roles[role])role=Object.keys(h.roles)[0]
  guideAddress()
  main.innerHTML='<div class="title">'+button('back','','‹ 返回列表')+button('share','','分享')+button('star','',stars.includes(h.id)?'已收藏':'＋ 收藏',stars.includes(h.id))+'</div>'+bar()+'<div class="identity">'+pic(h.pic,'eager')+'<div><small>'+esc(h.en)+'　／　7.3h</small><h1>'+h.name+'</h1>'+(mode==='rift'?map(h.roles,(k,v)=>button('role',k,lanes[k]+' · '+v,k===role,'chip')):modes[mode]+(mode==='standard'?' · '+h.aram:''))+'</div></div><div id="tabs">載入中…</div>'
- try{const [res]=await Promise.all([get(mode+'/'+h.id+(mode==='rift'?'-'+role:'')),loadBook()]);if(ticket!==seq)return;data=res;guide(res)
+ try{const [res]=await Promise.all([get(mode+'/'+h.id+(mode==='rift'?'-'+role:'')),loadBook()]);if(ticket!==seq)return;data=res;guide(res);recordGuide()
  if(pendingJump){pendingJump=false;$('#tabs').scrollIntoView({block:'start'})}
  remember()}catch(e){if(ticket===seq)$('#tabs').innerHTML=retryBox();console.error(e)}
 }
@@ -233,7 +280,19 @@ function newPage(){
  history.pushState(null,'',new URLSearchParams(location.search).get('ads')==='preview'?'/?ads=preview':'/')
 }
 window.addEventListener('pagehide',remember)
-window.addEventListener('pageshow',e=>{if(e.persisted&&history.state?.v===2)scrollTo(0,history.state.y)})
+window.addEventListener('pageshow',e=>{
+ if(!e.persisted)return
+ if(!temporary){
+  readLocal()
+  if(page===3&&!hero)home()
+  if(hero&&$('[data-star]')){
+   const on=stars.includes(hero.id)
+   $('[data-star]').textContent=on?'已收藏':'＋ 收藏'
+   $('[data-star]').setAttribute('aria-pressed',String(on))
+  }
+ }
+ if(history.state?.v===2)scrollTo(0,history.state.y)
+})
 document.addEventListener('click',e=>{if(e.target.closest('a[href]'))remember()},true)
 function fastNav(){
  if(!hero)return
@@ -259,8 +318,13 @@ document.addEventListener('click',e=>{
  if('page'in a||'home'in a){newPage();page=+(a.page||0);query=tag=stage=order='';if(page!==5)lane='';if(page===0)mode='rift';sort=false;window.scrollTo(0,0);home(page===4);return}
  if('hero'in a){remember();hero=list.find(h=>h.id===a.hero);role=lane;tab=0;window.scrollTo(0,0);history.pushState({hero:hero.id,fromList:true},'',location.href);detail();return}
  if('back'in a||'return'in a){if(history.state?.fromList)history.back();else{history.replaceState(null,'',new URLSearchParams(location.search).get('ads')==='preview'?'/?ads=preview':'/');page=1;home();scrollTo(0,0)}return}
+ if('tracking'in a){tracking=!tracking;persist('wrHistoryEnabled',tracking?'yes':'no');home();return}
+ if('clearrecent'in a){
+  if(confirm('清除這個瀏覽器的最近瀏覽紀錄？已收藏的英雄會保留。')){recent=[];persist('wrHistory','[]');home()}
+  return
+ }
  if('share'in a){shareCurrent(b);return}
- if('star'in a){stars=stars.includes(hero.id)?stars.filter(id=>id!==hero.id):[...stars,hero.id];try{localStorage.wrStars=JSON.stringify(stars)}catch{}b.textContent=stars.includes(hero.id)?'已收藏':'＋ 收藏';b.setAttribute('aria-pressed',String(stars.includes(hero.id)));return}
+ if('star'in a){stars=stars.includes(hero.id)?stars.filter(id=>id!==hero.id):[...stars,hero.id];persist('wrStars',JSON.stringify(stars));b.textContent=stars.includes(hero.id)?'已收藏':'＋ 收藏';b.setAttribute('aria-pressed',String(stars.includes(hero.id)));return}
  if('skills'in a){
   const panel=$('#skillInfo'),first=panel.querySelector('details')
   first.open=true

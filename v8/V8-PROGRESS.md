@@ -1,5 +1,5 @@
-# WRGuide 8.0 Beta 7 ｜ 2026-12-18
-僅用 v8-development/v8。安裝 ImageMagick（convert）及 Python 套件 lxml 後，執行 python3 v8/build.py 讀取同一份原始碼的 assets，輸出至儲存庫外的 beta7-site 和 wrguide-v8-beta7.zip。獨立測試專案只用產出的 ZIP，不部署儲存庫根目錄。避免將本目錄的 robots.txt 或 vercel.json 套到正式網站。
+# WRGuide 8.0 Beta 8 ｜ 2026-12-18
+僅用 v8-development/v8。安裝 ImageMagick（convert）及 Python 套件 lxml 後，執行 python3 v8/build.py 讀取同一份原始碼的 assets，輸出至儲存庫外的 beta8-site 和 wrguide-v8-beta8.zip。獨立測試專案只用產出的 ZIP，不部署儲存庫根目錄。避免將本目錄的 robots.txt 或 vercel.json 套到正式網站。
 ## 完成
 7.3h 資料快照、三模式首頁、五路、分類攻略、搜尋、收藏、資料卡和固定導覽。五種視窗以 Chromium 測試。無廣告、統計及登入。僅提供 7.3h 資料，位置任務待確認。
 ## 待辦
@@ -75,3 +75,8 @@ Chromium 測試 320、390、430、768、1440 及 844×390 橫向視窗，另檢�
 ### 重新驗證
 
 在完整開發分支根目錄安裝 Python lxml、Pillow 與 ImageMagick convert，依序執行 `python3 v8/build.py`、`python3 v8/audit.py`。輸出僅供 wrguide-v8-development 使用。
+
+## Beta 8｜2026-12-18
+本機收藏沿用 wrStars。測試版 /pages/member.html 可自行開啟最近瀏覽，限此瀏覽器 12 份，可停用、清除並按分路或模式返回。未連接正式會員資料庫、驗證回呼或登入。未遷移正式帳戶資料。
+349 條舊分享路徑改用靜態分享頁，新增 144 條符文大亂鬥路徑。493 份分享頁帶標題、摘要、頭像、網址。加入既有 favicon 與 iOS 圖示。試站維持禁止索引，社群抓取效果待正式環境確認。正式切換前必須切換分享網域。藍寶與巴德兩張損壞原圖仍用編號。
+模擬廣告限 ?ads=preview。首頁與英雄名單末端、攻略分類內容後、文章結尾保留預覽。收藏、搜尋頁不顯示廣告。未載入 AdSense。實機 Safari、會員同步與 8.0 資料仍待驗證。
