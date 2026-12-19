@@ -1,1 +1,67 @@
-{"headers":[{"source":"/(.*)","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"},{"key":"Content-Security-Policy","value":"default-src 'self'; connect-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'"}]}]}
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; img-src 'self' data:; connect-src 'self' https://zpxdapfahllixloccwtd.supabase.co; script-src 'self'; object-src 'none'; base-uri 'none'"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/privacy",
+      "destination": "/pages/privacy.html",
+      "permanent": false
+    },
+    {
+      "source": "/terms",
+      "destination": "/pages/terms.html",
+      "permanent": false
+    },
+    {
+      "source": "/about",
+      "destination": "/pages/about.html",
+      "permanent": false
+    },
+    {
+      "source": "/contact",
+      "destination": "/pages/contact.html",
+      "permanent": false
+    },
+    {
+      "source": "/disclaimer",
+      "destination": "/pages/disclaimer.html",
+      "permanent": false
+    },
+    {
+      "source": "/editorial",
+      "destination": "/pages/editorial.html",
+      "permanent": false
+    },
+    {
+      "source": "/privacy.html",
+      "destination": "/pages/privacy.html",
+      "permanent": false
+    },
+    {
+      "source": "/terms.html",
+      "destination": "/pages/terms.html",
+      "permanent": false
+    },
+    {
+      "source": "/pages/hwei.html",
+      "destination": "/pages/heroes.html?hero=hwei-mid",
+      "permanent": false
+    }
+  ],
+  "rewrites": [],
+  "buildCommand": "python3 build_beta17.py",
+  "outputDirectory": "beta17-site"
+}
