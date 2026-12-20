@@ -1,0 +1,58 @@
+"""Build the WRGuide Beta 37 test site with Python 3, without dependencies."""
+import hashlib
+from pathlib import Path
+from zipfile import ZipFile
+
+root = Path(__file__).resolve().parent
+archive = root / 'wrguide-v8-desktop1.zip'
+output = root / 'desktop1-site'
+digest = '65a8caa8da495b70fe2e805398c5b03e59d21d3fe13dc4b4687fc3bff97891cf'
+if hashlib.sha256(archive.read_bytes()).hexdigest() != digest:
+    raise SystemExit('Unexpected Beta 37 archive checksum')
+with ZipFile(archive) as bundle:
+    if len(bundle.namelist()) != 1455 or bundle.testzip():
+        raise SystemExit('Incomplete Beta 37 package')
+    if b'BETA 37' not in bundle.read('index.html') or b'noindex' not in bundle.read('vercel.json'):
+        raise SystemExit('Missing beta marker or indexing protection')
+    if output.exists() and any(output.iterdir()):
+        raise SystemExit('Use an empty desktop1-site output directory')
+    bundle.extractall(output)
+
+
+
+
+import json,re
+p=output
+rev={}
+for h in json.loads((p/'catalog.json').read_text()):
+ i=h['id']
+ paths=[p/'rift'/f'{i}-{k}.json' for k in h['roles']]+[p/m/f'{i}.json' for m in ['standard','augment']]
+ rev[i]=hashlib.sha256(json.dumps([h]+[json.loads(f.read_text()) for f in paths if f.exists()],sort_keys=True).encode()).hexdigest()[:16]
+f=p/'app.js'
+f.write_text(re.sub(r'^const revisions30=.*$', 'const revisions30='+json.dumps(rev), f.read_text(),flags=re.M))
+
+from urllib.parse import urljoin,urlsplit,unquote
+def require(ok,message):
+ if not ok:raise SystemExit(message)
+for cfg in [root/'vercel.json',p/'vercel.json']:
+ require(any(x['source']=='/(.*)' and any(h['key'].lower()=='x-robots-tag' and 'noindex' in h['value'] for h in x['headers']) for x in json.loads(cfg.read_text())['headers']),str(cfg))
+require('Disallow: /' in (p/'robots.txt').read_text().splitlines(),'robots.txt')
+heroes=json.loads((p/'catalog.json').read_text())
+require(len(heroes)==len(rev)==144,'Hero count')
+paths=[]
+for h in heroes:
+ require(h['roles'] and set(h['roles'])==set(h['legacy']),h['id'])
+ paths.extend(['rift/'+h['id']+'-'+k+'.json' for k in h['roles']]+[m+'/'+h['id']+'.json' for m in ['standard','augment']])
+ require((p/h['pic']).is_file(),h['pic'])
+require(len(paths)==493,'Guide count')
+for key in paths:require(json.loads((p/key).read_text()),key)
+pages=list(p.rglob('*.html'))
+for page in pages:
+ html=page.read_text()
+ for v in re.findall(r'(?:src|href)="([^"]+)"',html):
+  target=urlsplit(urljoin('https://local/'+page.relative_to(p).as_posix(),v))
+  if target.hostname=='local':
+   dest=p/unquote(target.path).lstrip('/')
+   require((dest/'index.html' if dest.is_dir() else dest).is_file(),str(page)+' -> '+v)
+ require('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js' not in html,str(page))
+print('Beta 37 checks passed',len(pages),len(paths))
