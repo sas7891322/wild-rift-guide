@@ -681,19 +681,20 @@
   }
 
   function renderStructuredMatchups(hero){
-    if(!hero.matchups?.good?.length&&!hero.matchups?.bad?.length) return `<section class="hero-section"><div class="hero-section-title"><h3>對局</h3></div><p>${hero.matchupReview113?'本輪已複核，但沒有足夠依據列出特定優劣對手，暫不補造名單。':'對局優劣仍待實戰校正。'}</p>${hero.matchupReview113?`<p class="matchup-review-note">${safeText(hero.matchupReview113.note)}</p>`:''}${hero.matchupNotes?.length?`<details class="matchup-review-details"><summary>展開對局應對重點</summary>${hero.matchupNotes.map(n=>`<p><b>${safeText(n.title)}</b><br>${safeText(n.text)}</p>`).join('')}</details>`:''}</section>`;
+    if(!hero.matchups?.good?.length&&!hero.matchups?.bad?.length&&!hero.matchups?.conditional?.length) return `<section class="hero-section"><div class="hero-section-title"><h3>對局</h3></div><p>${hero.matchupReview113?'本輪已複核，但沒有足夠依據列出特定優劣對手，暫不補造名單。':'對局優劣仍待實戰校正。'}</p>${hero.matchupReview113?`<p class="matchup-review-note">${safeText(hero.matchupReview113.note)}</p>`:''}${hero.matchupNotes?.length?`<details class="matchup-review-details"><summary>展開對局應對重點</summary>${hero.matchupNotes.map(n=>`<p><b>${safeText(n.title)}</b><br>${safeText(n.text)}</p>`).join('')}</details>`:''}</section>`;
     return `<section class="hero-section">
       <div class="hero-section-title"><h3>對局</h3><span>${hero.matchupReview113?'7.3 機制複核 · 非勝率':'Matchup'}</span></div>
       <div class="matchup-grid yone-no-ban">
         <div class="matchup-box good">
           <span>${hero.matchupReview113?'較有利條件':'較好打'}</span>
-          <div>${(hero.matchups?.good||[]).map(matchupChip).join('')}</div>
+          <div>${(hero.matchups?.good||[]).map(matchupChip).join('')||'暫無固定名單'}</div>
         </div>
         <div class="matchup-box bad">
           <span>${hero.matchupReview113?'需注意的對手':'較難打'}</span>
-          <div>${(hero.matchups?.bad||[]).map(matchupChip).join('')}</div>
+          <div>${(hero.matchups?.bad||[]).map(matchupChip).join('')||'暫無固定名單'}</div>
         </div>
       </div>
+      ${hero.matchups?.conditional?.length?`<p class="matchup-review-note"><strong>看時機出手</strong>　${hero.matchups.conditional.map(safeText).join('、')}，請展開下方應對重點。</p>`:''}
       ${hero.matchupReview113?`<p class="matchup-review-note">${safeText(hero.matchupReview113.note)}</p>`:''}
       ${hero.matchupNotes?.length?`<details class="matchup-review-details"><summary>展開對局應對重點</summary>${hero.matchupNotes.map(n=>`<p><b>${safeText(n.title)}</b><br>${safeText(n.text)}</p>`).join('')}</details>`:''}
     </section>`;
@@ -941,7 +942,7 @@
       ${passive?`<section class="hero-section"><div class="hero-section-title"><h3>被動</h3><span>Passive</span></div><div class="passive-feature">${abilityMedia(passive,'passive-icon-placeholder')}<div><small>${safeText(passive.label)}</small><strong>${safeText(passive.title)}</strong>${abilityVariants(passive)}<p>${safeText(passive.summary)}</p>${renderEditorialWarnings(hero,'ability:P')}</div></div></section>`:''}
       <section class="hero-section"><div class="hero-section-title"><h3>技能介紹</h3><span>Q / W / E / R</span></div><div class="ability-grid">${abilityHTML}</div></section>`;
 
-    const defaultMatchupSection=`<section class="hero-section"><div class="hero-section-title"><h3>對局</h3><span>Matchup</span></div><div class="matchup-grid"><div class="matchup-box good"><span>較好打</span><div>${hero.matchups.good.map(matchupChip).join('')}</div></div><div class="matchup-box bad"><span>較難打</span><div>${hero.matchups.bad.map(matchupChip).join('')}</div></div><div class="matchup-box ban"><span>優先 Ban</span><div>${matchupChip(hero.matchups.ban)}</div></div></div></section>`;
+    const defaultMatchupSection=`<section class="hero-section"><div class="hero-section-title"><h3>對局</h3><span>Matchup</span></div><div class="matchup-grid"><div class="matchup-box good"><span>較好打</span><div>${hero.matchups.good.map(matchupChip).join('')||'暫無固定名單'}</div></div><div class="matchup-box bad"><span>較難打</span><div>${hero.matchups.bad.map(matchupChip).join('')||'暫無固定名單'}</div></div><div class="matchup-box ban"><span>優先 Ban</span><div>${matchupChip(hero.matchups.ban)}</div></div></div></section>`;
 
     const buildSection=useStructuredYone
       ? renderStructuredBuildSection(hero,items,boots)
@@ -1010,7 +1011,7 @@
     window.WRGAuth?.subscribe(()=>syncFavoriteButtons(document));
     try{
       const [heroData,runeData,itemData,spellData,hweiProfile,currentItems]=await Promise.all([
-        getJSON('../assets/data/heroes.json?v=133.0.0'), getJSON('../assets/data/runes.json?v=133.0.0'), getJSON('../assets/data/items.json?v=133.0.0'), getJSON('../assets/data/spells.json?v=133.0.0'), getJSON('../assets/data/hwei-profile.json?v=133.0.0'), getJSON('../assets/data/items-7.3.json?v=133.0.0')
+        getJSON('../assets/data/heroes.json?v=134.0.0'), getJSON('../assets/data/runes.json?v=133.0.0'), getJSON('../assets/data/items.json?v=133.0.0'), getJSON('../assets/data/spells.json?v=133.0.0'), getJSON('../assets/data/hwei-profile.json?v=134.0.0'), getJSON('../assets/data/items-7.3.json?v=133.0.0')
       ]);
       state.heroes=heroData.heroes||heroData||[]; state.heroCatalog=Array.isArray(heroData.heroCatalog)?heroData.heroCatalog:catalogFromLegacyLaneTiers(heroData.laneTiers||{}); state.laneMeta=heroData.laneMeta||{}; state.runes=flattenRunes(runeData); state.items=[...normalizeItems(itemData),...normalizeItems(currentItems)]; state.spells=spellData;
       // Include Hwei's standalone guide with the same editorial review UI.

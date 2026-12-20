@@ -56,7 +56,7 @@
 
   try{
     const [res,augmentRes]=await Promise.all([
-      fetch('assets/data/aram/heroes.json?v=133.0.0',{cache:'no-store'}),
+      fetch('assets/data/aram/heroes.json?v=134.0.0',{cache:'no-store'}),
       fetch('assets/data/aram/augments.json?v=133.0.0',{cache:'no-store'})
     ]);
     if(!res.ok)throw new Error('ARAM data load failed');
@@ -219,9 +219,9 @@
       <section class="aram-detail-section aaa-decision-section">
         <div class="aram-detail-section-head"><div><span>CATEGORY FIRST</span><h2>${esc(hero.name)}增幅分類</h2></div><small>先看分類，再看單卡</small></div>
         <div class="aaa-category-howto"><b>遊戲看到 3 張增幅</b><span>${(compatibility.ratings||[]).length?'看卡片下方分類 → 點下面相同分類 → 左側分級越高越優先':'新英雄尚未完成逐卡評級；下列分類先提供玩法方向，選擇前仍須確認卡片效果。'}</span></div>
-        <div class="aaa-category-grid" data-aaa-category-grid>${categoryCards}</div>
+        <div class="aaa-category-grid" data-aaa-category-grid>${categoryCards}<button type="button" class="aaa-category-card level-fit" data-aaa-category="全部建議"><span>搜尋</span><strong>全部建議</strong><b>${compatibilityRows ? compatibility.ratings.length : 0} 張</b><small>不限分類，可直接搜尋卡名。</small></button></div>
         <div class="aaa-category-results" data-aaa-category-results>
-          <div class="aaa-category-empty" data-aaa-category-empty><strong>先點一個分類</strong><span>例如卡片寫「暴擊」，就直接點「暴擊」。</span></div>
+          <div class="aaa-category-empty" data-aaa-category-empty><strong>先點一個分類</strong><span>找不到分類時，點「全部建議」搜尋卡名。</span></div>
           <div class="aaa-fit-block" data-aaa-fit-root hidden>
             <div class="aaa-fit-title"><div><strong data-aaa-category-title>分類增幅</strong><span data-aaa-category-note></span></div><small data-aaa-fit-state></small></div>
             <div class="aaa-fit-tools">
@@ -339,7 +339,7 @@
         const visibleCards=[];
         cards.forEach(card=>{
           const tags=(card.dataset.officialTags||'').split('|').filter(Boolean);
-          const categoryMatch=activeCategory&&tags.includes(activeCategory);
+          const categoryMatch=activeCategory==='全部建議'||(activeCategory&&tags.includes(activeCategory));
           const queryMatch=!query||(card.dataset.searchText||'').includes(query);
           card.hidden=!(categoryMatch&&queryMatch);
           if(!card.hidden)visibleCards.push(card);
@@ -347,14 +347,14 @@
         visibleCards.sort((a,b)=>(tierWeight[b.dataset.tier]||0)-(tierWeight[a.dataset.tier]||0));
         const grid=fitRoot.querySelector('.aaa-fit-grid');
         visibleCards.forEach(card=>grid?.appendChild(card));
-        if(state)state.textContent=activeCategory?(visibleCards.length?`${visibleCards.length} 張 · 本站適配建議`:'本英雄已提供分類策略；此分類尚無逐卡評級，請依上方觸發條件與卡片完整效果判斷。'):'';
+        if(state)state.textContent=activeCategory?(visibleCards.length?`${visibleCards.length} 張 · 本站適配建議`:'沒有符合的建議，請清除關鍵字或切換至「全部建議」。'):'';
       };
       categoryButtons.forEach(button=>button.addEventListener('click',()=>{
         activeCategory=button.dataset.aaaCategory||'';
         categoryButtons.forEach(item=>item.classList.toggle('is-active',item===button));
         const info=categoryInfo.get(activeCategory)||{};
         if(title)title.textContent=`${activeCategory}｜${hero.name}`;
-        if(note)note.textContent=info.note||'';
+        if(note)note.textContent=info.note||'依當局陣容和觸發條件選擇，未列出的卡片不代表低評級。';
         if(search)search.value='';
         if(empty)empty.hidden=true;
         fitRoot.hidden=false;

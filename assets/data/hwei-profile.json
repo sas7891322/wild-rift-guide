@@ -84,7 +84,7 @@
     "ban": "犽宿"
   },
   "playstyle": {
-    "前期": "用一技清線與消耗，三技保留應付突進；二級可依控制或續航需求先學三技或二技。 基礎生命及回魔下降，前期容錯和連續施法資源縮減；保留回魔及技能循環路線，選位優先，不過度消耗魔力。",
+    "前期": "基礎生命降至 600、回魔降至 10，先決定這波要清兵還是換血，保留折磨主題退敵。用一技清線與消耗，三技保留應付突進；二級可依控制或續航需求先學三技或二技。",
     "中期": "黑焰火炬 → 無限寶珠 → 黎安卓的折磨為預設前三件。黑焰與寶珠後第三件黎安卓，幽魂之花補穿透，帽子末件；全部情境配置同步五件基準，不再重複建議買已裝備的黎安卓。",
     "後期": "先看敵方控制與進場技能，再選傷害、增益或控制主題；不要急著交掉自保。"
   },
@@ -607,7 +607,7 @@
     "scope": "配裝、符文、召喚師技能、15級建議加點、機制對局；勝率與部分完整技能成長值尚待實機資料"
   },
   "reviewStatus": "7.3g-patch-diff-and-field-review",
-  "reviewedAt": "2026-12-14",
+  "reviewedAt": "2026-12-20",
   "guideContentAudit": {
     "version": "v131",
     "date": "2026-12-06",
@@ -970,8 +970,8 @@
       {
         "field": "playstyle",
         "title": "前中後期策略",
-        "status": "editorial-retained",
-        "detail": "前期：用一技清線與消耗，三技保留應付突進；二級可依控制或續航需求先學三技或二技。 中後期延續遠距法師／三主題施法任務；多種範圍技能兼顧清線、封路與反開；沒有可靠位移，技能選擇與站位錯誤的代價高。",
+        "status": "editorial-updated",
+        "detail": "基礎生命降至 600、回魔降至 10，先決定這波要清兵還是換血，保留折磨主題退敵。",
         "sources": []
       },
       {
@@ -1788,8 +1788,8 @@
   ],
   "patch73hReview": {
     "patch": "7.3h",
-    "version": "v133",
-    "date": "2026-12-14",
+    "version": "v134",
+    "date": "2026-12-20",
     "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3h/",
     "officialSource": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3h/",
     "externalRankingsUsed": false,
@@ -1862,8 +1862,8 @@
       {
         "key": "playstyle",
         "label": "實戰節奏",
-        "reason": "保留前中後期策略；基礎生命及回魔下降，前期容錯和連續施法資源縮減；保留回魔及技能循環路線，選位優先，不過度消耗魔力。",
-        "status": "structural-checked"
+        "reason": "基礎生命降至 600、回魔降至 10，先決定這波要清兵還是換血，保留折磨主題退敵。",
+        "status": "editorial-updated"
       },
       {
         "key": "situational",
