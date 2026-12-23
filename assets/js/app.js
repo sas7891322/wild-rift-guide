@@ -24,7 +24,7 @@ async function getJSON(path){const r=await fetch(path);if(!r.ok)throw new Error(
 
   const input=shell.querySelector('#homeHeroSearchInput');
   const results=shell.querySelector('#homeHeroSearchResults');
-  const dataPath=shell.dataset.json||'assets/data/heroes.json?v=134.0.0';
+  const dataPath=shell.dataset.json||'assets/data/heroes.json?v=135.0.0';
   let heroes=[];
   let activeIndex=-1;
 
@@ -139,7 +139,7 @@ async function getJSON(path){const r=await fetch(path);if(!r.ok)throw new Error(
 
   Promise.all([
     getJSON(dataPath),
-    getJSON('assets/data/hwei-profile.json?v=134.0.0').catch(()=>null)
+    getJSON('assets/data/hwei-profile.json?v=135.0.0').catch(()=>null)
   ]).then(([data,hwei])=>{
     heroes=uniqueSearchHeroes(data);
     if(hwei && !heroes.some(hero=>hero.id==='hwei')){
@@ -235,7 +235,7 @@ async function getJSON(path){const r=await fetch(path);if(!r.ok)throw new Error(
 
   async function loadCatalog() {
     try {
-      const response = await fetch('assets/data/heroes.json?v=134.0.0', { cache: 'force-cache' });
+      const response = await fetch('assets/data/heroes.json?v=135.0.0', { cache: 'force-cache' });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
       catalog = Array.isArray(data.heroCatalog) ? data.heroCatalog : [];
@@ -250,3 +250,26 @@ async function getJSON(path){const r=await fetch(path);if(!r.ok)throw new Error(
   Promise.all([auth.ready, loadCatalog()]).then(render);
 })();
 
+
+// Keep existing direct links to archived announcement sections usable.
+(() => {
+  function revealArchive() {
+    if (!location.hash || !document.querySelector('[data-wrg-archive]')) return;
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    const target = document.getElementById(id);
+    if (!target?.closest('[data-wrg-archive]')) return;
+    for (let node=target; node; node=node.parentElement) {
+      if (node.tagName === 'DETAILS') node.open = true;
+    }
+    const entry = target.querySelector(':scope > details');
+    if (entry) entry.open = true;
+    requestAnimationFrame(() => target.scrollIntoView({block: 'start'}));
+  }
+  addEventListener('hashchange',revealArchive);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded',revealArchive,{once:true});
+  } else {
+    revealArchive();
+  }
+})();

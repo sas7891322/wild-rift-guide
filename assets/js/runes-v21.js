@@ -17,7 +17,7 @@ function detailMarkup(x){
     <h2>${x.name}</h2>
     <div class="detail-meta rune-accent-${current}">${x.tag || labels[current]}</div>
     <div class="detail-description">${Array.isArray(x.details) && x.details.length ? x.details.map(line=>`<p>${runeEscape(line)}</p>`).join('') : runeEscape(x.description || "待補資料")}</div>
-    ${x.patch73gReview?.rows?.length?runePatchMarkup(x.patch73gReview,'7.3g',false):''}
+    ${x.patch73gReview?.rows?.length?runePatchMarkup(x.patch73gReview,'7.3g',true):''}
     ${runePatchMarkup(x.patch73bChange)}
     <div class="detail-chips"><span class="chip rune-chip-${current}">${labels[current]}</span></div>`;
 }
@@ -63,7 +63,7 @@ function render(){
   showDetail(initial);
 }
 (async()=>{
-  DATA=await getJSON("../assets/data/runes.json?v=133.0.0");
+  DATA=await getJSON("../assets/data/runes.json?v=135.0.0");
   document.querySelectorAll(".rune-tab").forEach(btn=>btn.addEventListener("click",()=>{
     document.querySelectorAll(".rune-tab").forEach(x=>x.classList.remove("active"));
     btn.classList.add("active"); current=btn.dataset.key; selectedId=null; render();

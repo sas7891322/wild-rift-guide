@@ -32,7 +32,7 @@
     if (item.evolvesFrom) evolution = `<p>${escape(item.evolutionCondition)}後，由下列裝備自動進化。</p><div class="tree-level tree-materials">${node(item.evolvesFrom)}</div>`;
     if (item.evolvesTo?.length) evolution += item.evolvesTo.map(id => `<p>${escape(find(id).evolutionCondition)}後進化：</p><div class="tree-level tree-materials">${node(id)}</div>`).join('');
     return `${history.length ? '<button type="button" class="equipment-back" data-detail-back>← 返回上一件裝備</button>' : ''}
-      <div class="equipment-detail-brand"><span class="brand-mark">WR</span><span>Wild Rift Guide · 7.3h</span></div>
+      <div class="equipment-detail-brand"><span class="brand-mark">WR</span><span>Wild Rift Guide · 7.3i</span></div>
       <header class="equipment-detail-header">
         <div class="equipment-detail-icon"><img src="${escape(item.icon)}" alt="${escape(item.name)}"></div>
         <div class="equipment-detail-title"><h2 tabindex="-1">${escape(item.name)}</h2><div class="detail-meta">${escape(item.stage)}</div><div class="detail-categories">${item.categories.map(c => `<span>${escape(c)}</span>`).join('')}</div></div>
@@ -40,7 +40,8 @@
       </header>
       ${section('能力值', `<ul class="item-stats">${stats}</ul>`, 'stats-section')}
       ${section('裝備效果', effects ? `<div class="item-passives">${effects}</div>` : '<p class="detail-empty-note">此裝備僅提供上述能力值。</p>', 'passive-section')}
-      ${item.patch73h ? section('7.3h 官方調整', patchMarkup({groups:[{title:'本次數值',rows:item.patch73h.rows}],source:item.patch73h.source,note:item.patch73h.note})) : ''}
+      ${item.patch73i ? section('7.3i 官方調整', patchMarkup({groups:[{title:'本次數值',rows:item.patch73i.rows}],source:item.patch73i.source,note:item.patch73i.note})) : ''}
+      ${item.patch73h ? section('7.3h 歷史調整', patchMarkup({groups:[{title:'當時數值',rows:item.patch73h.rows}],source:item.patch73h.source,note:item.patch73h.note})) : ''}
       ${item.patch73g ? section('7.3g 官方調整（歷史）', patchMarkup({groups:[{title:'本次數值',rows:item.patch73g.rows}],source:item.patch73g.source,note:item.patch73g.note})) : ''}
       ${item.patch73f ? section('7.3f 官方調整（歷史）', patchMarkup({groups:[{title:'歷史數值',rows:item.patch73f.rows}],source:item.patch73f.source,note:[item.patch73f.note,'與較新版本重疊的項目，以本頁上方能力值、效果及最新調整為準。'].filter(Boolean).join(' ')})) : ''}
       ${item.patch73d ? section('7.3d 官方調整（歷史）', patchMarkup({groups:[{title:'歷史數值',rows:item.patch73d.rows}],source:item.patch73d.source,note:'本段為7.3d歷史值；本頁上方能力值、效果及較新版本調整優先。'})) : ''}
@@ -104,7 +105,7 @@
   $('#item-search').oninput = render;
   async function load() {
     try {
-      const response = await fetch('../assets/data/items-7.3.json?v=133.0.0');
+      const response = await fetch('../assets/data/items-7.3.json?v=135.0.0');
       if (!response.ok) throw new Error('無法讀取裝備資料');
       data = await response.json();
       if (!Array.isArray(data.items) || !data.items.length) throw new Error('裝備資料格式錯誤');

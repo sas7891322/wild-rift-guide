@@ -56,8 +56,8 @@
 
   try{
     const [res,augmentRes]=await Promise.all([
-      fetch('assets/data/aram/heroes.json?v=134.0.0',{cache:'no-store'}),
-      fetch('assets/data/aram/augments.json?v=133.0.0',{cache:'no-store'})
+      fetch('assets/data/aram/heroes.json?v=135.0.0',{cache:'no-store'}),
+      fetch('assets/data/aram/augments.json?v=135.0.0',{cache:'no-store'})
     ]);
     if(!res.ok)throw new Error('ARAM data load failed');
     const data=await res.json();
@@ -199,7 +199,7 @@
         </div>
       </details>`).join('');
       const aaaRunes=renderRunes(aaa.runeReuse?.runes||hero.runes||[]);
-      return `${window.WRGReview130?.render(aaa.patch73hReview,[...(aaa.patch73hCommonNumbers||[]),...(aaa.patch73hNumbers||[])],'')||''}${window.WRGReview130?.render(aaa.patch73gReview,aaa.patch73gNumbers,'')||''}${aaa.patch73fNote ? '<section class="aram-detail-section"><h2>7.3f 歷史增幅選用提醒</h2><p>' + esc(aaa.patch73fNote) + '</p></section>' : ''}${aaa.officialBalanceUpdate?`<section class="aram-detail-section"><h2>最近官方符文大亂鬥調整（依來源版本）</h2>${aaa.officialBalanceUpdate.rows.map(r=>`<p>${esc(r.label)}：${esc(r.before)} → <strong>${esc(r.after)}</strong></p>`).join('')}<p>${esc(aaa.officialBalanceUpdate.note)}</p><a href="${esc(aaa.officialBalanceUpdate.source)}" target="_blank" rel="noopener noreferrer">官方來源</a></section>`:''}<section class="aram-detail-section aaa-overview-section">
+      return `${window.WRGReview130?.render(aaa.patch73iReview,aaa.patch73iCommonNumbers,'')||''}${window.WRGReview130?.render(aaa.patch73hReview,[...(aaa.patch73hCommonNumbers||[]),...(aaa.patch73hNumbers||[])],'')||''}${window.WRGReview130?.render(aaa.patch73gReview,aaa.patch73gNumbers,'')||''}${aaa.patch73fNote ? '<section class="aram-detail-section"><h2>7.3f 歷史增幅選用提醒</h2><p>' + esc(aaa.patch73fNote) + '</p></section>' : ''}${aaa.officialBalanceUpdate?`<section class="aram-detail-section"><h2>最近官方符文大亂鬥調整（依來源版本）</h2>${aaa.officialBalanceUpdate.rows.map(r=>`<p>${esc(r.label)}：${esc(r.before)} → <strong>${esc(r.after)}</strong></p>`).join('')}<p>${esc(aaa.officialBalanceUpdate.note)}</p><a href="${esc(aaa.officialBalanceUpdate.source)}" target="_blank" rel="noopener noreferrer">官方來源</a></section>`:''}<section class="aram-detail-section aaa-overview-section">
         <details class="aaa-shared-disclosure">
           <summary>
             <div class="aram-detail-section-head"><div><span>AAA ARAM</span><h2>哪些資料可以共用？</h2></div><small>標準 ARAM 為基底</small></div>
@@ -392,7 +392,7 @@
         robots:'noindex,follow'
       });
       renderHeader(currentMode);
-      contentRoot.innerHTML=isAaa?renderAaa():(renderStandard()+(window.WRGReview130?.render(hero.patch73hReview,hero.patch73hNumbers,'')||'')+(window.WRGReview130?.render(hero.patch73gReview,hero.patch73gNumbers,'')||'')+render73f()+render73e()+render73d());
+      contentRoot.innerHTML=isAaa?renderAaa():(renderStandard()+(window.WRGReview130?.render(hero.patch73iReview,hero.patch73iNumbers,'')||'')+(window.WRGReview130?.render(hero.patch73hReview,hero.patch73hNumbers,'')||'')+(window.WRGReview130?.render(hero.patch73gReview,hero.patch73gNumbers,'')||'')+render73f()+render73e()+render73d());
       if(isAaa){bindAaaSectionJumps();bindAugmentCompatibility();}
     };
 

@@ -1,0 +1,259 @@
+{
+  "patch": "7.3i",
+  "published": "2026-12-23",
+  "publishedAt": "2026-12-23T10:00:00Z",
+  "publishedAtTaipei": "2026-12-23T18:00:00+08:00",
+  "effectiveAt": null,
+  "effectiveNote": "台灣時間 12 月 23 日 18:00 為公告時間。Riot 說明內容會陸續推出，未列統一生效時刻。",
+  "reviewedAt": "2026-12-23",
+  "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3i/",
+  "crossCheckSource": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3i/",
+  "heroes": [
+    {
+      "id": "fizz",
+      "name": "飛斯",
+      "siteImpact": "被動的野怪倍率降低。第一輪清野後先比兩邊線權，再決定要不要搶河蟹。",
+      "groups": [
+        {
+          "key": "P",
+          "title": "被動｜海神三叉戟",
+          "rows": [
+            {
+              "label": "對野怪傷害",
+              "before": "100%",
+              "after": "85%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ezreal",
+      "name": "伊澤瑞爾",
+      "siteImpact": "一技的物攻收益轉低，二技更常可用。先標記再引爆，三技保留給突進威脅。",
+      "groups": [
+        {
+          "key": "Q",
+          "title": "一技｜祕術射擊",
+          "rows": [
+            {
+              "label": "命中傷害",
+              "before": "25/55/85/115 ＋ 135% 物攻 ＋ 30% 魔攻",
+              "after": "25/55/85/115 ＋ 125% 物攻 ＋ 40% 魔攻"
+            }
+          ]
+        },
+        {
+          "key": "W",
+          "title": "二技｜精華躍動",
+          "rows": [
+            {
+              "label": "冷卻",
+              "before": "10 秒",
+              "after": "7 秒"
+            },
+            {
+              "label": "引爆傷害",
+              "before": "80/155/230/305 ＋ 60% 額外物攻 ＋ 75/80/85/90% 魔攻",
+              "after": "80/155/230/305 ＋ 85% 額外物攻 ＋ 90% 魔攻"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kayle",
+      "name": "凱爾",
+      "siteImpact": "兩個射程成長階段各多 25。五級後用射程差補刀，十三級後在前排後方走打。",
+      "groups": [
+        {
+          "key": "P",
+          "title": "被動｜聖域之梯",
+          "rows": [
+            {
+              "label": "5 級起的攻擊距離",
+              "before": "525",
+              "after": "550"
+            },
+            {
+              "label": "13 級起的攻擊距離",
+              "before": "575",
+              "after": "600"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "milio",
+      "name": "米里歐",
+      "siteImpact": "三技護盾隨魔攻成長更好。第一層擋換血，第二層留給追擊或撤退。",
+      "groups": [
+        {
+          "key": "E",
+          "title": "三技｜溫暖擁抱",
+          "rows": [
+            {
+              "label": "護盾的魔攻係數",
+              "before": "30%",
+              "after": "40%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ziggs",
+      "name": "希格斯",
+      "siteImpact": "升級後較能承受物理傷害。炸藥包仍要留給近身突襲。",
+      "groups": [
+        {
+          "key": "base",
+          "title": "基礎屬性",
+          "rows": [
+            {
+              "label": "每級增加的物防",
+              "before": "4",
+              "after": "5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seraphine",
+      "name": "瑟菈紛",
+      "siteImpact": "一技前兩級冷卻變短，第三級持平，點滿多等一秒但傷害提高。三技緩速延長，方便接回音。",
+      "groups": [
+        {
+          "key": "Q",
+          "title": "一技｜樂音高亢",
+          "rows": [
+            {
+              "label": "冷卻",
+              "before": "11/9/7/5 秒",
+              "after": "9/8/7/6 秒"
+            },
+            {
+              "label": "技能傷害",
+              "before": "60/75/90/105 ＋ 45% 魔攻",
+              "after": "60/85/110/135 ＋ 45% 魔攻"
+            }
+          ]
+        },
+        {
+          "key": "E",
+          "title": "三技｜迷人節奏",
+          "rows": [
+            {
+              "label": "緩速時間",
+              "before": "1 秒",
+              "after": "1.2 秒"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alistar",
+      "name": "亞歷斯塔",
+      "siteImpact": "跑速和自補提升。友軍治療的低等端下降、高等端提高，前幾波換血先看射手血量。",
+      "groups": [
+        {
+          "key": "base",
+          "title": "基礎屬性",
+          "rows": [
+            {
+              "label": "跑速",
+              "before": "3.4",
+              "after": "3.45"
+            }
+          ]
+        },
+        {
+          "key": "P",
+          "title": "被動｜勝利怒吼",
+          "rows": [
+            {
+              "label": "自身回復量（隨等級）",
+              "before": "27–160",
+              "after": "30–226"
+            },
+            {
+              "label": "友軍回復量（隨等級）",
+              "before": "54–320",
+              "after": "45–339"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diana",
+      "name": "黛安娜",
+      "siteImpact": "二技第一級護盾持平，後續每級增加的護盾更多。先掛月光，再開盾貼身。",
+      "groups": [
+        {
+          "key": "W",
+          "title": "二技｜蒼白月瀑",
+          "rows": [
+            {
+              "label": "基礎護盾",
+              "before": "50/70/90/110",
+              "after": "50/80/110/140"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "wr73-9179",
+      "name": "雷霆風暴",
+      "rows": [
+        {
+          "label": "總價",
+          "before": "2800 金幣",
+          "after": "2900 金幣"
+        }
+      ],
+      "siteImpact": "首件晚 100 金幣。回城先看下一場資源團的時間，再決定要不要多留一波。"
+    },
+    {
+      "id": "wr73-9288",
+      "name": "聖光美德",
+      "rows": [
+        {
+          "label": "指路明光每秒回復",
+          "before": "最大生命的 2.5%",
+          "after": "最大生命的 2%"
+        }
+      ],
+      "siteImpact": "仍適合能用大絕帶隊打持久戰的前排。第一輪爆發很高時先考慮護盾或抗性。"
+    },
+    {
+      "id": "wr73-9278",
+      "name": "騎士誓願",
+      "rows": [
+        {
+          "label": "犧牲轉移的傷害",
+          "before": "12%",
+          "after": "10%"
+        }
+      ],
+      "siteImpact": "靠近單一主力仍有分攤價值。多人同時受傷或主力經常離開範圍時，先補團隊保護。"
+    }
+  ],
+  "spells": [],
+  "runes": [],
+  "standardAramBalance": [],
+  "aaa": {
+    "heroes": [],
+    "items": [],
+    "augments": []
+  },
+  "battlefield": [],
+  "visualOnly": [],
+  "note": "公告未列一般符文、召喚師技能或兩種大亂鬥專屬改值。以下攻略區分一般規則和模式專屬效果。"
+}

@@ -1,5 +1,5 @@
 {
-  "version": "7.2e-v94-official-delta-calibration",
+  "version": "7.3i",
   "notes": "校正輔助高階裝備共 17 件：新增 7 件輔助專屬裝備，10 件沿用物理／魔法／防禦既有資料並加入輔助分類；補齊官方圖示、屬性、效果、合成與輔助分類排序。｜v79.4：納入 7.2b 寒冰霸拳、盧登回音、磁性雷射槍、多明尼克的問候與那歐疾刃調整。｜v89：同步官方 7.2c 的 11 件裝備數值與合成路徑，包括鞋類、步履破壞者、日炎聖盾、米凱的祝福與凱尼克欺瞞者。｜v90：同步官方 7.2d 夜色緣界物理穿透 8→12、雷霆風暴價格 2900→2800。｜v92：裝備數值沿用 v90 已完成的 7.2d 官方校正，本次未改動裝備內容。｜v94：依 7.2e 官方校正 4 件道具；雄心之鋼無已公布數值異動。",
   "items": [
     {
@@ -3205,14 +3205,15 @@
       "categories": [
         "魔法"
       ],
-      "price": 2800,
+      "price": 2900,
       "stats": [
         "+90 魔法攻擊",
         "+15 魔法穿透",
         "+6% 跑速"
       ],
       "passives": [
-        "暴風突襲者：短時間內對英雄造成大量傷害時附加暴風並提升跑速；延遲後落下雷擊，擊殺時會引發範圍爆炸。"
+        "暴風突襲者　在 2.5 秒內對英雄造成相當於其最大生命 25% 的傷害時附加暴風，並獲得 25% 額外跑速，持續 2.5 秒。冷卻 25 秒。",
+        "暴風　2 秒後雷擊目標，造成 125＋10% 魔法攻擊的魔法傷害。若目標在雷擊前被擊殺，立即引發大範圍爆炸，並獲得 25 金幣。"
       ],
       "icon": "../assets/images/items/official-v107/wr73-9179.webp",
       "buildFrom": [
@@ -3220,7 +3221,19 @@
         "intermediate-31"
       ],
       "upgrades": [],
-      "order": 9
+      "order": 9,
+      "patch73i": {
+        "rows": [
+          {
+            "label": "總價",
+            "before": "2800 金幣",
+            "after": "2900 金幣"
+          }
+        ],
+        "note": "首件晚 100 金幣。回城先看下一場資源團的時間，再決定要不要多留一波。",
+        "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3i/"
+      },
+      "canonicalId": "wr73-9179"
     },
     {
       "id": "magic-high-10",
@@ -3777,15 +3790,16 @@
         "防禦",
         "輔助"
       ],
-      "price": 2600,
+      "price": 2450,
       "stats": [
-        "+400 最大生命",
+        "+200 最大生命",
         "+100% 生命回復",
         "+40 物理防禦",
         "+10 技能加速"
       ],
       "passives": [
-        "犧牲：與指定友軍互許；替其承受部分傷害，並依該友軍對敵方英雄造成的傷害回復生命。"
+        "犧牲　互許友軍在附近時，將對方受到的 10% 傷害轉移至自身，並回復相當於互許友軍對敵方英雄所造成傷害 10% 的生命。",
+        "宣誓　購買或再次購買此道具時，指定一位友軍作為互許對象。"
       ],
       "icon": "../assets/images/items/official-v107/wr73-9278.webp",
       "buildFrom": [
@@ -3796,7 +3810,19 @@
       ],
       "upgrades": [],
       "order": 7,
-      "supportOrder": 6
+      "supportOrder": 6,
+      "patch73i": {
+        "rows": [
+          {
+            "label": "犧牲轉移的傷害",
+            "before": "12%",
+            "after": "10%"
+          }
+        ],
+        "note": "靠近單一主力仍有分攤價值。多人同時受傷或主力經常離開範圍時，先補團隊保護。",
+        "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3i/"
+      },
+      "canonicalId": "wr73-9278"
     },
     {
       "id": "defense-high-06",
@@ -4277,15 +4303,15 @@
         "防禦",
         "輔助"
       ],
-      "price": 2850,
+      "price": 2650,
       "stats": [
-        "+350 最大生命",
+        "+300 最大生命",
         "+30 物理防禦",
         "+30 魔法防禦",
-        "+15 技能加速"
+        "+10 技能加速"
       ],
       "passives": [
-        "聖光：施放大絕時強化自身並治療附近友軍。"
+        "指路明光　施放大絕後進入超凡狀態，增加 10% 最大生命，持續 6 秒；期間自身與 1,200 距離單位內的友方英雄，每秒回復相當於你最大生命 2% 的生命。冷卻 60 秒；遠程英雄的回復效果減少 50%。"
       ],
       "icon": "../assets/images/items/official-v107/wr73-9288.webp",
       "buildFrom": [
@@ -4295,7 +4321,19 @@
       ],
       "upgrades": [],
       "order": 30,
-      "supportOrder": 17
+      "supportOrder": 17,
+      "patch73i": {
+        "rows": [
+          {
+            "label": "指路明光每秒回復",
+            "before": "最大生命的 2.5%",
+            "after": "最大生命的 2%"
+          }
+        ],
+        "note": "仍適合能用大絕帶隊打持久戰的前排。第一輪爆發很高時先考慮護盾或抗性。",
+        "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3i/"
+      },
+      "canonicalId": "wr73-9288"
     },
     {
       "id": "support-high-01",
@@ -4522,5 +4560,14 @@
       "order": 211,
       "supportOrder": 11
     }
-  ]
+  ],
+  "updated": "2026-12-23",
+  "review73i": {
+    "patch": "7.3i",
+    "version": "v135",
+    "date": "2026-12-23",
+    "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3i/",
+    "crossCheckSource": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3i/",
+    "scope": "核對雷霆風暴、聖光美德、騎士誓願。其他裝備保留原始資料版本。"
+  }
 }

@@ -1,5 +1,5 @@
 {
-  "version": "7.3g",
+  "version": "7.3i",
   "updatedAt": "2026-11-30",
   "source": "使用者提供的七類遊戲內截圖",
   "screenshotCount": 560,
@@ -8923,7 +8923,7 @@
         "法師"
       ],
       "stage": "高階裝備",
-      "price": 2800,
+      "price": 2900,
       "orderByCategory": {
         "法師": 34
       },
@@ -8982,7 +8982,7 @@
           "description": "2 秒後雷擊目標，造成 125＋10% 魔法攻擊的魔法傷害。若目標在雷擊前被擊殺，立即引發大範圍爆炸，並獲得 25 金幣。"
         }
       ],
-      "dataVersion": "7.3c",
+      "dataVersion": "7.3i",
       "buildFrom": [
         "wr73-9126",
         "wr73-9134"
@@ -8993,14 +8993,25 @@
         "IMG_9179.PNG",
         "IMG_9180.PNG"
       ],
-      "lastReviewedPatch": "7.3c",
-      "lastReviewedAt": "2026-10-25",
+      "lastReviewedPatch": "7.3i",
+      "lastReviewedAt": "2026-12-23",
       "sourceDataVersion": "7.3",
       "review73g": {
         "date": "2026-11-30",
         "status": "no-general-change-announced",
         "scope": "核對本版公告差異與資料結構；其他數值沿用既有來源，非重新逐件遊戲內實測。",
         "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3g/"
+      },
+      "patch73i": {
+        "rows": [
+          {
+            "label": "總價",
+            "before": "2800 金幣",
+            "after": "2900 金幣"
+          }
+        ],
+        "note": "首件晚 100 金幣。回城先看下一場資源團的時間，再決定要不要多留一波。",
+        "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3i/"
       }
     },
     {
@@ -11720,14 +11731,14 @@
       "passives": [
         {
           "name": "犧牲",
-          "description": "互許友軍在附近時，將對方受到的 12% 傷害轉移至自身，並回復相當於互許友軍對敵方英雄所造成傷害 10% 的生命。"
+          "description": "互許友軍在附近時，將對方受到的 10% 傷害轉移至自身，並回復相當於互許友軍對敵方英雄所造成傷害 10% 的生命。"
         },
         {
           "name": "宣誓",
           "description": "購買或再次購買此道具時，指定一位友軍作為互許對象。"
         }
       ],
-      "dataVersion": "7.3c",
+      "dataVersion": "7.3i",
       "buildFrom": [
         "wr73-9130",
         "wr73-9231"
@@ -11737,14 +11748,25 @@
       "descriptionSources": [
         "IMG_9278.PNG"
       ],
-      "lastReviewedPatch": "7.3c",
-      "lastReviewedAt": "2026-10-25",
+      "lastReviewedPatch": "7.3i",
+      "lastReviewedAt": "2026-12-23",
       "sourceDataVersion": "7.3",
       "review73g": {
         "date": "2026-11-30",
         "status": "no-general-change-announced",
         "scope": "核對本版公告差異與資料結構；其他數值沿用既有來源，非重新逐件遊戲內實測。",
         "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3g/"
+      },
+      "patch73i": {
+        "rows": [
+          {
+            "label": "犧牲轉移的傷害",
+            "before": "12%",
+            "after": "10%"
+          }
+        ],
+        "note": "靠近單一主力仍有分攤價值。多人同時受傷或主力經常離開範圍時，先補團隊保護。",
+        "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3i/"
       }
     },
     {
@@ -12119,10 +12141,10 @@
       "passives": [
         {
           "name": "指路明光",
-          "description": "施放大絕後進入超凡狀態，增加 10% 最大生命，持續 6 秒；期間自身與 1,200 距離單位內的友方英雄，每秒回復相當於你最大生命 2.5% 的生命。冷卻 60 秒；遠程英雄的回復效果減少 50%。"
+          "description": "施放大絕後進入超凡狀態，增加 10% 最大生命，持續 6 秒；期間自身與 1,200 距離單位內的友方英雄，每秒回復相當於你最大生命 2% 的生命。冷卻 60 秒；遠程英雄的回復效果減少 50%。"
         }
       ],
-      "dataVersion": "7.3c",
+      "dataVersion": "7.3i",
       "buildFrom": [
         "wr73-9239",
         "wr73-9225",
@@ -12134,14 +12156,25 @@
         "IMG_9288.PNG",
         "IMG_9289.PNG"
       ],
-      "lastReviewedPatch": "7.3c",
-      "lastReviewedAt": "2026-10-25",
+      "lastReviewedPatch": "7.3i",
+      "lastReviewedAt": "2026-12-23",
       "sourceDataVersion": "7.3",
       "review73g": {
         "date": "2026-11-30",
         "status": "no-general-change-announced",
         "scope": "核對本版公告差異與資料結構；其他數值沿用既有來源，非重新逐件遊戲內實測。",
         "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3g/"
+      },
+      "patch73i": {
+        "rows": [
+          {
+            "label": "指路明光每秒回復",
+            "before": "最大生命的 2.5%",
+            "after": "最大生命的 2%"
+          }
+        ],
+        "note": "仍適合能用大絕帶隊打持久戰的前排。第一輪爆發很高時先考慮護盾或抗性。",
+        "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3i/"
       }
     },
     {
@@ -15486,7 +15519,7 @@
   ],
   "purchaseItemCount": 171,
   "evolvedItemCount": 6,
-  "updated": "2026-12-14",
+  "updated": "2026-12-23",
   "patch73eReview": {
     "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3e/",
     "date": "2026-11-11",
@@ -15497,5 +15530,13 @@
     "date": "2026-12-14",
     "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3h/",
     "scope": "2件官方差異；其餘沿用原始資料，不冒稱重新逐件實測。"
+  },
+  "review73i": {
+    "patch": "7.3i",
+    "version": "v135",
+    "date": "2026-12-23",
+    "source": "https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3i/",
+    "crossCheckSource": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3i/",
+    "scope": "核對雷霆風暴、聖光美德、騎士誓願。其他裝備保留原始資料版本。"
   }
 }
