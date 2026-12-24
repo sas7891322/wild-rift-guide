@@ -29,7 +29,17 @@ for h in json.loads((p/'catalog.json').read_text()):
  paths=[p/'rift'/f'{i}-{k}.json' for k in h['roles']]+[p/m/f'{i}.json' for m in ['standard','augment']]
  rev[i]=hashlib.sha256(json.dumps([h]+[json.loads(f.read_text()) for f in paths if f.exists()],sort_keys=True).encode()).hexdigest()[:16]
 f=p/'app.js'
-f.write_text(re.sub(r'^const revisions30=.*$', 'const revisions30='+json.dumps(rev), f.read_text(),flags=re.M))
+# RC1.1: only the fixed HTTPS preview origin may use the independent test Auth project.
+# Retain the original, checksum-verified A1 bundle and existing data.
+js = f.read_text()
+old_gate = "const enabled=config && location.hostname==='wrguide-v8-development.vercel.app'"
+new_gate = "const enabled=config && location.origin==='https://wild-rift-guide-git-v8-development-zk98.vercel.app'"
+if js.count(old_gate) != 1 or 'https://zpxdapfahllixloccwtd.supabase.co' not in js:
+    raise SystemExit('Unexpected preview membership configuration')
+js = js.replace(old_gate, new_gate, 1)
+js = re.sub(r'^const revisions30=.*$', 'const revisions30='+json.dumps(rev), js, flags=re.M)
+f.write_text(js)
+print('RC1.1 membership origin check passed')
 
 from urllib.parse import urljoin,urlsplit,unquote
 def require(ok,message):
