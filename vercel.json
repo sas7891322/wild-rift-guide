@@ -1,108 +1,69 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; img-src 'self' data:; connect-src 'self' https://zpxdapfahllixloccwtd.supabase.co; script-src 'self'; object-src 'none'; base-uri 'none'"
+        }
+      ]
+    }
+  ],
   "redirects": [
     {
       "source": "/privacy",
       "destination": "/pages/privacy.html",
-      "permanent": true
+      "permanent": false
     },
     {
       "source": "/terms",
       "destination": "/pages/terms.html",
-      "permanent": true
+      "permanent": false
     },
     {
       "source": "/about",
       "destination": "/pages/about.html",
-      "permanent": true
+      "permanent": false
     },
     {
       "source": "/contact",
       "destination": "/pages/contact.html",
-      "permanent": true
+      "permanent": false
     },
     {
       "source": "/disclaimer",
       "destination": "/pages/disclaimer.html",
-      "permanent": true
+      "permanent": false
     },
     {
       "source": "/editorial",
       "destination": "/pages/editorial.html",
-      "permanent": true
+      "permanent": false
     },
     {
       "source": "/privacy.html",
       "destination": "/pages/privacy.html",
-      "permanent": true
+      "permanent": false
     },
     {
       "source": "/terms.html",
       "destination": "/pages/terms.html",
-      "permanent": true
-    }
-  ],
-  "headers": [
-    {
-      "source": "/share/heroes/:path*",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, follow"
-        }
-      ]
-    },
-    {
-      "source": "/share/aram/:path*",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, follow"
-        }
-      ]
-    },
-    {
-      "source": "/aram-hero.html",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, follow"
-        }
-      ]
+      "permanent": false
     },
     {
       "source": "/pages/hwei.html",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, follow"
-        }
-      ]
-    },
-    {
-      "source": "/pages/hwei-demonstrations.html",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, follow"
-        }
-      ]
-    },
-    {
-      "source": "/pages/heroes.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "hero"
-        }
-      ],
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, follow"
-        }
-      ]
+      "destination": "/pages/heroes.html?hero=hwei-mid",
+      "permanent": false
     }
-  ]
+  ],
+  "rewrites": [],
+  "buildCommand": "python3 v8/build_a1.py",
+  "outputDirectory": "v8/a1-site"
 }
