@@ -21,6 +21,67 @@ with ZipFile(archive) as bundle:
 
 
 
+# RC1.9: reproducible data/UI overlay against the checksum-verified original A1 archive.
+# Only v8 preview files are changed; preserve original app authentication and security config.
+import base64, gzip, zlib, json, re
+parts=sorted((root/'rc19').glob('patchset.part*'))
+if len(parts)!=6:
+    raise SystemExit('Incomplete RC1.9 patch parts')
+delta=b''.join(x.read_bytes() for x in parts)
+if hashlib.sha256(delta).hexdigest()!='5a5c41cc3885c27d996ff9fee4e0e6d2f1e6dca008236543f5e530c8c1742f07':
+    raise SystemExit('Unexpected RC1.9 patch digest')
+patches=json.loads(gzip.decompress(delta))
+if len(patches)!=1003:
+    raise SystemExit('Unexpected patch count')
+for relative,prior_sha,expected_sha,compressed in patches:
+    target=(output/relative).resolve()
+    if not target.is_relative_to(output.resolve()) or relative in {'app.js','ad-preview.js','vercel.json','robots.txt'}:
+        raise SystemExit('Unsafe patch path')
+    before=target.read_bytes() if target.exists() else b''
+    if prior_sha is not None:
+        if hashlib.sha256(before).hexdigest()!=prior_sha:
+            raise SystemExit('Wrong patch base: '+relative)
+        d=zlib.decompressobj(zdict=before[-32768:])
+        data=d.decompress(base64.b64decode(compressed))+d.flush()
+    else:
+        if target.exists():
+            raise SystemExit('Unexpected pre-existing patch file')
+        data=zlib.decompress(base64.b64decode(compressed))
+    if hashlib.sha256(data).hexdigest()!=expected_sha:
+        raise SystemExit('Wrong patch output: '+relative)
+    target.parent.mkdir(parents=True,exist_ok=True)
+    target.write_bytes(data)
+app=output/'app.js'
+original=app.read_text()
+test_config=re.search(r'const account11=\(\(\)=>\{\s*const config=(\{[^\n]+\})',original)
+if not test_config:
+    raise SystemExit('Missing A1 Auth configuration')
+cfg=json.loads(test_config.group(1))
+if cfg.get('url')!='https://zpxdapfahllixloccwtd.supabase.co' or not cfg.get('key','').startswith('sb_publishable_'):
+    raise SystemExit('RC1.9 must use independent preview publishable key')
+# Keep the player source reviewable in Git. Patch no longer needs to be regenerated for future UI edits.
+for source,dest in [('players-client.js','players-rc19.js'),('players-client.css','players-rc19.css'),('players-page.html','pages/players.html')]:
+    src=root/'rc19'/source
+    if not src.is_file():
+        raise SystemExit('Missing readable RC1.9 source '+source)
+    (output/dest).write_bytes(src.read_bytes())
+player=output/'players-rc19.js'
+if player.read_text().count('__RC19_AUTH_CONFIG__')!=1:
+    raise SystemExit('Unexpected player client template')
+player.write_text(player.read_text().replace('__RC19_AUTH_CONFIG__',json.dumps(cfg)))
+# Preserve all established A1 login, favorites, premium and ad behaviors.
+oldlink='<a href="/pages/changelog.html">本站更新 <b>Beta 37</b> ›</a></div>'
+newlink='<a href="/pages/changelog.html">本站更新 <b>RC1.9</b> ›</a><a href="/pages/players.html">玩家找隊友 ›</a></div>'
+account='<div class="accountActions"></div><div class="authStage"></div>'
+if original.count(oldlink)!=1 or original.count(account)!=1:
+    raise SystemExit('Unexpected A1 navigation')
+app.write_text(original.replace('7.3h','7.3i').replace(oldlink,newlink).replace(account,account+'<a class="toolLink" href="/pages/players.html">玩家找隊友 ›</a>'))
+for f in output.rglob('*.html'):
+    html=f.read_text()
+    newer=html.replace('/app.js?v=37a1"','/app.js?v=37a1-rc19"').replace('8.0　BETA 37','8.0　RC1.9')
+    if newer!=html: f.write_text(newer)
+print('RC1.9 synchronized preview patch',len(patches))
+
 import json,re
 p=output
 rev={}
@@ -84,4 +145,9 @@ for page in pages:
    dest=p/unquote(target.path).lstrip('/')
    require((dest/'index.html' if dest.is_dir() else dest).is_file(),str(page)+' -> '+v)
  require('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js' not in html,str(page))
-print('Beta 37 checks passed',len(pages),len(paths))
+print('RC1.9 checks passed',len(pages),len(paths))
+require(not (p/'ads.txt').exists() and not (p/'sitemap.xml').exists(),'Preview must not publish production index/ads')
+require('location.origin==='+repr('https://wild-rift-guide-git-v8-development-zk98.vercel.app') in (p/'app.js').read_text(),'Preview Auth gate')
+require(all('noindex' in x.read_text() for x in pages),'missing noindex')
+
+
