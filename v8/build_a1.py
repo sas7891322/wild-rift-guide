@@ -41,6 +41,25 @@ js = re.sub(r'^const revisions30=.*$', 'const revisions30='+json.dumps(rev), js,
 f.write_text(js)
 print('RC1.1 membership origin check passed')
 
+# RC1.4: the independent static article/share pages use the same test Auth origin.
+ad_script=p/'ad-preview.js'
+ad_js=ad_script.read_text()
+if ad_js.count(old_gate) != 1 or 'https://zpxdapfahllixloccwtd.supabase.co' not in ad_js:
+    raise SystemExit('Unexpected static-page preview membership configuration')
+ad_script.write_text(ad_js.replace(old_gate, new_gate, 1))
+# Change only the resource version to invalidate cached copies of the old gate.
+ad_refs=0
+for html_file in p.rglob('*.html'):
+    html=html_file.read_text()
+    updated=html.replace('/ad-preview.js?v=37a1"', '/ad-preview.js?v=37a1-rc14"')
+    if updated != html:
+        html_file.write_text(updated)
+        ad_refs+=1
+if ad_refs == 0:
+    raise SystemExit('No static-page ad preview script references found')
+print('RC1.4 static-page membership origin check passed',ad_refs)
+
+
 from urllib.parse import urljoin,urlsplit,unquote
 def require(ok,message):
  if not ok:raise SystemExit(message)
